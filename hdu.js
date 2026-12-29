@@ -91,11 +91,12 @@ const HDU=(()=>{
       repeat(times?'Zazní krátká melodie. Zahraj ji zpaměti na klaviatuře i se správným rytmem.':'Zazní krátká melodie. Zahraj ji zpaměti na klaviatuře.',seq(ns,times),ns,times))
     if(i===13) return [[0,5],[5,0],[0,7],[7,5]].map(([a,b])=>
       repeat('Zazní tři tóny a po pauze jeden nový. Zahraj stejnou melodii tak, aby začínala tím novým tónem.',seq([a,a+2,a],[0,.6,1.2]).concat([[b,2.65]]),[b,b+2,b]))
-    return pairs(i).flatMap(([term,answer],j)=>(i===3?[false,true]:[false]).map(rest=>{
+    const spans=i===6?[[0,1],[0,2],[4,5],[4,6]].map(s=>exercise('Je z ['+keyName(s[0])+'] na ['+keyName(s[1])+'] půltón, nebo celý tón?',null,distance(s),seq(s,[0,.9]),piano(false,s))):[]
+    return spans.concat(pairs(i).flatMap(([term,answer],j)=>(i===3?[false,true]:[false]).map(rest=>{
       const question={3:'Jak se jmenuje tahle '+(rest?'pomlka':'nota')+' a kolik dob trvá?',4:j<4?'Jak se jmenuje tenhle takt a jaké noty se do něj vejdou?':'Co znamená tahle značka?',6:j<3?'Jak se jmenuje značka před notou a co dělá?':'Jak se jmenuje tenhle tón?',14:'Jak se tahle značka řekne italsky a co znamená?',15:'Co znamená tohle tempo?',16:'Co znamená „'+term+'“?'}[i]
       const name=i===14?Noty.italian(term):i===4?['Dvoučtvrťový takt','Tříčtvrťový takt','Čtyřčtvrťový takt','Šestiosminový takt','Začátek repetice','Konec repetice'][j]:i===3?term.replace(/^\S+/,w=>w+(rest?' pomlka':' nota')):i===6&&j>=3?Noty.text(term.replace(/ ([a-h])$/,' [$1]')):term
       return exercise(question,null,name+' · '+Noty.option(i,answer),null,i===16?'':Noty.diagram(i,j,false,rest))
-    }))
+    })))
   }
   function counts(grid){
     return '<div class="count">'+['raz','a','dva','a','tři','a','čtyři'].map((s,k)=>grid.includes(k)?'<b>'+s+'</b>':s).join(' ')+'</div>'

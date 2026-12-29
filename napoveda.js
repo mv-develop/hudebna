@@ -27,6 +27,7 @@ const Help=(()=>{
   function reason(x){
     const {i,c,term,ans,audio}=x
     const j=pairs(i).findIndex(row=>row[0]===term)
+    if(x.span) return distance(x.span)
     const a=audio.map(e=>e[0])
     // E major is the only generated chord whose black key is a sharp named gis.
     const spell=s=>c?.[0]===4&&c[1]===8?s.replaceAll('[as¹]','[gis¹]'):s
@@ -85,7 +86,7 @@ const Help=(()=>{
     return '<p>'+Noty.text(reason(x))+'</p>'+listen(x)+(x.i===5?'':'<div class="worked">Řešení · '+Noty.option(x.i,x.ans)+'</div>')
   }
   function coach(x,opened=false){
-    return '<details class="tip" '+(opened?'open':'')+'><summary>Jak na to?</summary><p>'+Noty.text(hints[x.i])+'</p>'+
+    return '<details class="tip" '+(opened?'open':'')+'><summary>Jak na to?</summary><p>'+Noty.text(x.span?'Leží mezi vyznačenými klávesami ještě nějaká další, bílá nebo černá? Když ne, je to půltón. Když jednu přeskočíš, je to celý tón.':hints[x.i])+'</p>'+
       '<details><summary>Ukázat řešení s vysvětlením</summary>'+solution(x)+'</details></details>'
   }
   function review(x,j){

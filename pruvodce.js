@@ -102,21 +102,24 @@ const Guide=(()=>{
       page('Jak se čte takt','Skladba je svislými čarami rozdělená na takty. Dvě čísla na začátku říkají, co se do jednoho taktu vejde. Horní je počet not, spodní jejich druh. Čtyřka znamená čtvrťovou notu, osmička osminovou.',items,'Klavír zahraje každý takt dvakrát, první dobu silněji. Počítej nahlas a na každé „raz“ tleskni.')
   }
   function accidentals(next){
-    const data=[
-      ['Křížek','Křížek zvýší tón o půltón. Z [f] je [fis], nejbližší klávesa vpravo.',[5,6],['[f]','[fis]'],0],
-      ['Béčko','Béčko sníží tón o půltón. Snížené [h] se česky jmenuje [b] a je to nejbližší klávesa vlevo.',[11,10],['[h]','[b]'],1],
-      ['Odrážka','Odrážka zruší předchozí křížek nebo béčko. Z [fis] je zase [f].',[6,5],['[fis]','[f]'],2],
-      ['Zvýšené [c]','Zvýšené [c] se jmenuje [cis]. Je to černá klávesa hned vpravo od [c].',[0,1],['[c]','[cis]'],6],
-      ['Snížené [e]','Snížené [e] se jmenuje [es]. Je to černá klávesa hned vlevo od [e].',[4,3],['[e]','[es]'],5],
-      ['Půltón','Mezi [e] a [f] není černá klávesa, takže jsou od sebe jen půltón. Stejně tak [h] a [c²].',[4,5,11,12],['[e]','[f]','[h]','[c²]']],
-      ['Celý tón','Mezi [c] a [d] leží černá klávesa [cis]. Z [c] na [d] jsou proto dva půltóny, tedy celý tón.',[0,1,2],['[c]','[cis]','[d]']]
-    ]
-    const items=(next?[0,1,2,3,4]:[5,6]).map(k=>{
-      const [name,why,keys,names,j]=data[k]
-      return item(name,why,run(keys,names),j==null?'':Noty.diagram(6,j),k===1||k===4)
-    })
-    return next?page('Křížek, béčko a odrážka','Tyhle značky se jmenují posuvky a stojí před notou. Křížek tón o půltón zvýší a béčko ho o půltón sníží. Zvýšený tón má v názvu „is“, snížený většinou „es“. Výjimka je snížené [h], které se jmenuje [b].',items,'U každé ukázky nejdřív najdi na klaviatuře původní tón a potom změněný. Pak si pusť přehrání a zkontroluj se. Jedna černá klávesa může mít dvě jména, třeba [dis] a [es].',true):
-      page('Půltón a celý tón','Půltón je vzdálenost mezi dvěma nejbližšími klávesami. Počítají se bílé i černé. Dva půltóny dohromady jsou celý tón.',items,'Zahraj [e] a [f]. Mezi nimi žádná klávesa není, je to půltón. Pak zahraj [c] a [d]. Jednu černou klávesu jsi přeskočila, je to celý tón.',true)
+    // Exactly the two compared keys sound; the key in between is only shown.
+    const step=(name,why,[from,to],image='',flats=false)=>({
+      ...item(name,why,run([from,to],[from,to].map(k=>'['+keyName(k,flats)+']'),.9),image,flats),marks:[from,to]})
+    const change=(n,label,sign)=>Noty.sequence([n,n],[note[n],label],0,{1:sign})
+    if(next) return page('Křížek, béčko a odrážka','Tyhle tři značky se jmenují posuvky. Píšou se před notu a mění ji o půltón. Křížek ji zvýší, na klaviatuře jdeš o jednu klávesu doprava. Béčko ji sníží, jdeš o jednu klávesu doleva. Nota přitom v osnově zůstane na stejném místě.',[
+      step('Křížek u [f¹]','Místo [f¹] zahraješ nejbližší klávesu vpravo. Jmenuje se [fis].',[5,6],change(6,'fis¹','sharp')),
+      step('Křížek u [c¹]','Místo [c¹] zahraješ nejbližší klávesu vpravo. Jmenuje se [cis].',[0,1],change(3,'cis¹','sharp')),
+      step('Béčko u [e¹]','Místo [e¹] zahraješ nejbližší klávesu vlevo. Jmenuje se [es].',[4,3],change(5,'es¹','flat'),true),
+      step('Béčko u [h¹]','Místo [h¹] zahraješ nejbližší klávesu vlevo. Česky se jmenuje [b], ne „hes“.',[11,10],change(9,'b¹','flat'),true),
+      step('Odrážka','Odrážka zruší křížek nebo béčko, které platily předtím. Po [fis] tak zahraješ zase obyčejné [f¹].',[6,5],Noty.sequence([6,6],['fis¹','f¹'],0,{0:'sharp',1:'natural'}))
+    ],'Vyber si ukázku a najdi na klaviatuře první notu. Pak podle značky zahraj druhou. Potom si pusť přehrání a zkontroluj se. Ke zvýšené notě se v názvu přidá „is“, ke snížené většinou „es“.',true)
+    return page('Půltón a celý tón','Půltón a celý tón říkají, jak daleko jsou od sebe dva tóny. Půltón je krok na nejbližší klávesu, bílou nebo černou. Celý tón jsou dva půltóny, takže jednu klávesu přeskočíš.',[
+      step('Půltón [c¹] [cis]','Nejbližší klávesa vpravo od [c¹] je černá [cis]. Je to půltón.',[0,1]),
+      step('Půltón [e¹] [f¹]','Mezi [e¹] a [f¹] žádná černá klávesa není. Nejbližší klávesa je tedy rovnou bílá [f¹] a je to také půltón. Stejné je to mezi [h¹] a [c²].',[4,5]),
+      step('Celý tón [c¹] [d¹]','Mezi [c¹] a [d¹] leží ještě černá [cis]. Tu přeskočíš, proto je to celý tón.',[0,2]),
+      step('Celý tón [e¹] [fis]','Mezi [e¹] a [fis] leží ještě bílá [f¹]. Tu přeskočíš, proto je to celý tón.',[4,6]),
+      item('Porovnat','Nejdřív zazní půltón a po pauze celý tón. Oba začínají na [c¹]. Druhý krok je větší.',[...run([0,1],['[c¹]','[cis]'],.9),pause(.7),...run([0,2],['[c¹]','[d¹]'],.9)])
+    ],'Zahraj [g¹] a potom nejbližší klávesu vpravo. To je půltón. Zahraj znovu [g¹], ale teď jednu klávesu přeskoč. To je celý tón.',true)
   }
   function rhythmPage(next){
     const patterns=next?[[0,2,3,4,6],[0,1,2,4,6],[0,2,4,5,6]]:[[0,2,4,6],[0,1,2,3,4,5,6,7]]
@@ -380,14 +383,14 @@ const Guide=(()=>{
     selection[stage]=j
     active=model.items[j]
     document.querySelectorAll('.samplesMenu button').forEach((el,k)=>el.setAttribute('aria-pressed',j===k))
-    const {cells,image,why,flats}=active
+    const {cells,image,why,flats,marks}=active
     const strip=cells.map((cell,n)=>{
       const rest=!cell.keys.length
       return '<button class="slice'+(rest?' quietStep':'')+'" data-slot="'+n+'" '+(rest?'disabled':'onclick="Guide.single('+n+')"')+'>'+tag(cell.label)+'</button>'
     }).join('')
     $('#work').innerHTML=image+'<div class="reason">'+tag(why)+'</div>'+
       (cells.length?'<div class="player"><button id="guideListen" onclick="Guide.play()">▶ Přehrát</button><div class="strips '+(cells.length>8?'long':'')+'" style="--cells:'+cells.length+'">'+strip+'</div></div>':'')+
-      (model.keys?piano(flats)+'<div class="keyPractice"><button id="playAlong" onclick="Guide.tryKeys()">Zahrát si s nápovědou</button><span id="keyHint" role="status"></span></div>':'')
+      (model.keys?piano(flats,marks,true)+'<div class="keyPractice"><button id="playAlong" onclick="Guide.tryKeys()">Zahrát si s nápovědou</button><span id="keyHint" role="status"></span></div>':'')
     if(demo&&cells.length)play()
   }
   function light(n){

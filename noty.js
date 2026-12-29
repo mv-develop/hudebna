@@ -82,7 +82,7 @@ const Noty = (() => {
     return staff(14.5,signature(index),key(index),11)
   }
   function sequence(indices,labels,keyIndex=0,alterations={}) {
-    const start=keyIndex?6.6:5,step=indices.length>5?2.45:3.3
+    const start=keyIndex?6.6:alterations[0]?6.6:5,step=indices.length>5?2.45:indices.length===2?4.6:3.3
     let ink=signature(keyIndex)
     indices.forEach((n,j)=>{
       const x=start+j*step

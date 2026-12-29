@@ -9,7 +9,7 @@ const Study=(()=>{
     ['Celá, půlová a čtvrťová','Navíc osminová a šestnáctinová','Navíc noty a pomlky s tečkou'],
     ['Takty 2/4, 3/4 a 4/4','Navíc takt 6/8','Všechny takty a repetice'],
     ['Pomalu, tři nebo čtyři údery','Pomalu, čtyři nebo pět úderů','Rychleji, pět nebo šest úderů'],
-    ['Co dělá křížek, béčko a odrážka','Názvy zvýšených a snížených tónů','Obojí dohromady'],
+    ['Půltón, nebo celý tón','Křížek, béčko, odrážka a názvy tónů','Všechno dohromady'],
     ['[C dur], [G dur] a [F dur]','Navíc [D dur] a [B dur]','Všech 15 durových stupnic'],
     ['Akordy jen od [c¹], se vzorem k porovnání','Akordy od různých tónů, se vzorem k porovnání','Akordy od různých tónů, vzor si otevřeš jen v nouzi'],
     ['Tóny si můžeš pustit i po jednom','Různé souzvuky, tóny si můžeš pustit i po jednom','Různé souzvuky, tóny zazní jen najednou'],
@@ -43,7 +43,7 @@ const Study=(()=>{
   const groups={
     3:[[0,1,2],[0,1,2,3,4],[0,1,2,3,4,5,6]],
     4:[[0,1,2],[0,1,2,3],[0,1,2,3,4,5]],
-    6:[[0,1,2],[3,4,5,6],[0,1,2,3,4,5,6]],
+    6:[null,null,null],
     7:[[0,1,8],[0,1,8,2,9],null],
     14:[[0,1,2,3,4,5],[6,7,8,9,10,11],null],
     15:[[1,3,6],[0,1,2,3,5,6,8],null],
@@ -74,7 +74,7 @@ const Study=(()=>{
   function generate(i,level,prev){
     const exam=idx===17
     const a=pick([0,2,4,5]),b=pick([3,4])
-    let c=[a,a+b,a+7],term,t='',ans,opts=[],audio=[],visual='',extra='',rhythm
+    let c=[a,a+b,a+7],term,t='',ans,opts=[],audio=[],visual='',extra='',rhythm,span
     const ch=ns=>ns.map(n=>[n,0]), speed=[.82,.67,.55][level]
     const seq=(ns,t=0)=>ns.map((n,j)=>[n,t+j*speed])
     const p=pairs(i)
@@ -99,6 +99,14 @@ const Study=(()=>{
         t=ex.prompt;visual=ex.visual
         if(i===6) opts=(j<3?p.slice(0,3):p.slice(3)).map(x=>x[1])
       }
+    }
+    if(i===6&&(!level||level===2&&Math.random()<.4)){
+      const all=[[0,1],[4,5],[5,6],[7,8],[11,12],[0,2],[2,4],[4,6],[5,7],[9,11]]
+      const whole=Math.random()<.5
+      span=pick(all.filter(s=>(s[1]-s[0]===2)===whole&&s.join()!==prev?.span?.join()))
+      term=undefined;opts=['půltón','celý tón'];ans=opts[whole?1:0]
+      t='Jak daleko je to z '+Noty.name(keyName(span[0]))+' na '+Noty.name(keyName(span[1]))+'?'
+      visual=piano(false,[...span]);audio=[[span[0],0],[span[1],.9]]
     }
     if(i===0){
       const [x,y]=pitchPair(level)
@@ -154,7 +162,7 @@ const Study=(()=>{
       t=i===12?'Zazní melodie a po pauze znovu. Byla stejná?':'Je druhá melodie stejná jako první, jen od jiného tónu?';audio=seq(m).concat(r)
     }
     if(i!==8)opts=mix([ans,...mix(opts.filter(x=>x!==ans)).slice(0,level===0?2:3)])
-    return {i,term,ans,audio,c,t,visual,opts,extra,level,rhythm}
+    return {i,term,ans,audio,c,t,visual,opts,extra,level,rhythm,span}
   }
   function begin(){
     items=[];cursor=-1;pinned=null;finished=false;round=0;q=null
@@ -219,7 +227,7 @@ const Study=(()=>{
     }
     $('#test').innerHTML=(examMode?'':'<div id="levels">'+levels()+'</div>')+
       '<small>'+progress+'</small><h2>'+t+'</h2>'+
-      (examMode||locked||!instructions[i]?'':'<p class="doThis">'+Noty.text(instructions[i])+'</p>')+
+      (examMode||locked||!instructions[i]?'':'<p class="doThis">'+Noty.text(q.span?'Na klaviatuře jsou vyznačené dvě klávesy. Vyber, jestli je mezi nimi půltón, nebo celý tón.':instructions[i])+'</p>')+
       (locked&&(i===5||idx===8)?'':visual)+listen+work+nav()
     if(i===5&&!locked) Rhythm.draw()
     if(move) $('#test').scrollIntoView({block:'start'})

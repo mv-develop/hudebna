@@ -67,10 +67,19 @@ function save(){S.start??=day();S.log[day()]??=remain();persist();pace()}
 function btn(t,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+t+'</button>'}
 function home(){Guide.stop();Chords.stop();Major.stop();Rhythm.stop();silence();clearTimeout(timer);let n=L.filter((_,i)=>done(i)).length,next=S.last!=null&&!done(S.last)?S.last:L.findIndex((_,i)=>!done(i));if(next<0)next=17
 main.innerHTML='<section class=hero><svg viewBox="0 0 300 210">'+[0,1,2,3,4].map(i=>'<path d="M0 '+(80+i*15)+'h310" stroke="#8475be"/>').join('')+'<path d="M86 145V50L208 32V127" stroke="#ccbbff" stroke-width="8" fill="none"/><path d="M86 56L208 38" stroke="#ccbbff" stroke-width="18"/><ellipse cx="70" cy="145" rx="21" ry="15" fill="#cdf394"/><ellipse cx="192" cy="127" rx="21" ry="15" fill="#cdf394"/></svg><div class=tag>Pražská konzervatoř · HDU · 2. etapa</div><h1>Hudební nauka<br>a sluch</h1>'+btn(n===18?'Zopakovat zkoušku':S.last==null?'Začít první lekci →':'Pokračovat →','openL('+next+')')+'<progress max=18 value="'+L.reduce((a,_,i)=>a+ratio(i),0)+'"></progress><div class=row><span>Splněno '+n+' z 18</span><span>Odhad zbývající práce · '+remain()+' min</span></div></section>'+HDU.map()+'<details><summary>Hlídání tempa · '+S.budget+' min denně</summary><p>Kolik minut denně máš na přípravu? <input type=number min=1 max=1440 value="'+S.budget+'" onchange="S.budget=Math.max(1,Math.min(1440,Math.round(+this.value)));save();home()"></p>Aplikace počítá, jestli do 10. ledna stihneš zbývající lekce. Pokud ti to nevychází, nahoře se objeví upozornění. Sleduje splněné úlohy, ne čas strávený u obrazovky.</details><h2>Všechny lekce</h2><p>V každé lekci je nejdřív vysvětlení s ukázkami a pak procvičování s otázkami. V části „U zkoušky“ najdeš zadání podobná těm, která můžeš dostat od komise. Lekce můžeš procházet v libovolném pořadí.</p><div class=grid>'+L.map((l,i)=>btn('<span class="badge '+(done(i)?'ok':'')+'">'+(done(i)?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+l[0]+'<small class=subject>'+HDU.area(i)+'</small><small>'+l[1]+' min · '+(done(i)?'Zvládnuto':S.marks[i]?.ok?'Správně '+S.marks[i].ok+'/5':Guide.goals[i])+'</small></span>','openL('+i+')','card')).join('')+'</div>';scrollTo(0,0);pace()}
-function piano(flats=false){
-  const white=steps.map((v,i)=>`<button data-note="${v}">${i===7?'c²':names[i]+'¹'}</button>`)
-  const black=[1,3,6,8,10].map((v,i)=>`<button class=black data-note="${v}" style="left:${[1,2,4,5,6][i]*12.5-4}%">${(flats?['des','es','ges','as','b']:['cis','dis','fis','gis','ais'])[i]}</button>`)
+const keyName=(n,flats=false)=>steps.includes(n)?n===12?'c²':names[steps.indexOf(n)]+'¹':(flats?{1:'des',3:'es',6:'ges',8:'as',10:'b'}:{1:'cis',3:'dis',6:'fis',8:'gis',10:'ais'})[n]
+// Mark two compared keys and the single key skipped between them.
+function piano(flats=false,marks=[],showSkipped=false){
+  const [low,high]=[...marks].sort((a,b)=>a-b)
+  const mark=n=>marks.includes(n)?'marked':showSkipped&&n>low&&n<high?'skipped':''
+  const white=steps.map(v=>`<button class="${mark(v)}" data-note="${v}">${keyName(v)}</button>`)
+  const black=[1,3,6,8,10].map((v,i)=>`<button class="black ${mark(v)}" data-note="${v}" style="left:${[1,2,4,5,6][i]*12.5-4}%">${keyName(v,flats)}</button>`)
   return '<div class=keys>'+white.concat(black).join('')+'</div>'
+}
+function distance([from,to]){
+  const between=to-from===2?keyName(from+1):''
+  return between?'Mezi ['+keyName(from)+'] a ['+keyName(to)+'] leží ještě jedna klávesa, ['+between+']. Jsou to dva půltóny, tedy celý tón.':
+    'Mezi ['+keyName(from)+'] a ['+keyName(to)+'] už žádná klávesa neleží. Je to půltón.'
 }
 function pairs(i){return i===7?scales.map((x,j)=>[x+' dur',key(j)]):L[i][4]?.split(';').map(x=>x.split('|'))||[]}
 function openL(i){Guide.stop();Chords.stop();Major.stop();silence();clearTimeout(timer);Study.begin();HDU.reset();locked=false;idx=S.last=i;Rhythm.stop();S.marks[i]??={ok:0};save();let [name,m]=L[i];exam=i===17?[pick([1,2]),pick([3,4]),5,7,8,pick([11,13]),12,10,pick([14,15]),16]:[];score=0;miss=[]
