@@ -3,16 +3,12 @@ const Rhythm=(()=>{
   let mic=null,method='clap'
   const step=()=>q.rhythm.slow?.5:.34
   const notes=r=>r.grid.map(k=>[0,k*(r.slow?.5:.34)])
-  function create(level,previous,exam){
-    const patterns=[
-      [[0,2,4,6],[0,2,6],[0,4,6]],
-      [[0,2,3,4,6],[0,1,2,4,6],[0,2,4,5,6],[0,1,4,6],[0,2,5,6]],
-      [[0,1,3,4,6],[0,1,2,3,5,6],[0,2,3,5,6],[0,1,2,4,5,6],[0,1,3,5,6],[0,1,2,3,4,6]]
-    ]
-    const available=patterns[level].filter(ns=>ns.join()!==previous?.grid.join())
-    const grid=!previous&&!level?patterns[0][0]:pick(available)
-    return {grid,slow:!exam&&level!==2}
-  }
+  // Every rhythm of eight quavers that starts on the first beat. Off-beat claps
+  // without the preceding beat are harder, so each level limits their number.
+  const patterns=[[3,4,1,6],[4,5,1,7],[5,6,2,7]].map(([least,most,offbeats,end])=>
+    Array.from({length:128},(_,bits)=>[0,...[1,2,3,4,5,6,7].filter(k=>bits>>(k-1)&1)]).filter(grid=>
+      grid.length>=least&&grid.length<=most&&grid.at(-1)<=end&&grid.filter(k=>k%2&&!grid.includes(k-1)).length<=offbeats))
+  const create=(level,exam)=>({grid:pick(patterns[level]),slow:!exam&&level!==2})
   function stop(){
     revision++
     listening=false
@@ -208,5 +204,5 @@ const Rhythm=(()=>{
     if(e.target.closest?.('input,select,textarea,summary,button:not(#tapPad)'))return
     e.preventDefault();hit()
   })
-  return {stop,slowDemo,draw,speed,play,hit,create,notes,way,clap,judge,message:()=>error}
+  return {stop,slowDemo,draw,speed,play,hit,create,notes,way,clap,judge,patterns,message:()=>error}
 })()

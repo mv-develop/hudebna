@@ -37,8 +37,8 @@ const Noty = (() => {
   }
   const tone=(x,y,...rest)=>heads(x,[y],...rest)
   const pitchY=n=>6.5-n/2
-  function pitch(n) {
-    return staff(15,tone(9,pitchY(n)),'Nota v houslovém klíči',17,-3,7.5)
+  function pitch(n,unit=17) {
+    return staff(15,tone(9,pitchY(n)),'Nota v houslovém klíči',unit,-3,7.5)
   }
   function meter(term,example=false) {
     if(term==='repeatStart'||term==='repeatEnd'){
@@ -61,6 +61,30 @@ const Noty = (() => {
     }
     return staff(21,ink+line(20.92,0,20.92,4,.16),'Takt s ukázkou rytmu',11)
   }
+  // One bar with the given note lengths, optionally with a time signature.
+  function bar(lengths,term=''){
+    let x=term?8:5.6
+    let ink=term?sign(term[0],5.05,1,true)+sign(term[1],5.05,3,true):''
+    for(const n of lengths){
+      ink+=tone(x,3,[1,2,4,8,16,2,4][n],'',n>4)
+      x+=[4.4,3.6,2.8,2.4,2.4,4,3.2][n]
+    }
+    return staff(x,ink+line(x-.08,0,x-.08,4,.16),'Takt s notami',15)
+  }
+  // Numbered bars with one repeated section.
+  function repeats(count,from,to){
+    const width=4.4
+    let ink=''
+    for(let k=1;k<=count;k++){
+      const x=4.2+(k-1)*width
+      if(k===from) ink+=sign('repeatStart',x-.1,4)
+      if(k===to) ink+=sign('repeatEnd',x+width-1.5,4)
+      else if(k+1!==from) ink+=line(x+width-.08,0,x+width-.08,4,.16)
+      ink+=`<text x="${x+width/2}" y="7" font-size="2.1" font-weight="700" text-anchor="middle" fill="#42238a">${k}</text>`
+    }
+    return staff(4.2+count*width,ink,'Takty '+from+' až '+to+' mezi značkami repetice, celkem '+count,15,-1.85,7.6)
+  }
+  const altered=(n,accidental)=>staff(12,tone(8,pitchY(n),4,accidental),'Nota s posuvkou',17,-3,7.5)
   function length(index,rest=false,example=false) {
     const value=[1,2,4,8,16,2,4][index],dotted=index>4
     let ink=rest?sign('rest'+value,6.6,value===1?1:2,true):tone(6.6,3, value,'',dotted)
@@ -176,18 +200,6 @@ const Noty = (() => {
     if(i===13) return group(sample('Původní melodie',run(3,5)),sample('O celý tón výš',sequence([4,5,6],['d¹','e¹','fis¹'],0,{2:'sharp'})))
     return ''
   }
-  function quiz(i,index){
-    if(i===14){
-      const term=pairs(i)[index][0]
-      return {prompt:'Co znamená '+italian(term)+'?',visual:diagram(i,index)}
-    }
-    const rest=i===3 && Math.random()<.5
-    const prompt=i===3?'Kolik dob trvá tato '+(rest?'pomlka':'nota')+' ve čtyřčtvrťovém taktu?':
-      i===4?'Co znamená toto označení?':
-      i===6?(index<3?'Co dělá značka před notou?':'Jak se jmenuje tento tón?'):
-      i===15?'Co znamená tohle tempo?':'Co znamená tato značka?'
-    return {prompt,visual:diagram(i,index,false,rest)}
-  }
   function option(i,value){
     if(i===1||i===2||(i===6&&['fis','b','es','cis'].includes(value))) return name(value)
     if(i!==7) return value
@@ -202,5 +214,5 @@ const Noty = (() => {
       return ledger(x,y)+sign('black',x,y,true)+line(x-.53,y+.16,x-.53,y+3.45)+tone(x,2+j*.5,4,'',false,-1.5+j*.5)
     }).join(''),'Dvě současné melodie',16,-2,9)
   }
-  return {pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,quiz,option,name,text}
+  return {pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,option,name,text,bar,repeats,altered,keySignature:keyStaff}
 })()

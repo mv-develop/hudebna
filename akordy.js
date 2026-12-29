@@ -24,7 +24,7 @@ const Chords=(()=>{
   }
   function exercise(ok){
     const advice=ok<2?'Pusť si neznámý akord. Potom ho porovnej s oběma vzory. Ten, který zní stejně, je správná odpověď.':
-        ok===2?'Akord teď může začínat na jiném tónu než minule. Oba vzory začínají na stejném tónu jako on, takže je můžeš přímo porovnat.':
+        ok===2?'Oba vzory začínají na stejném tónu jako neznámý akord, takže je můžeš přímo porovnat. Všímej si hlavně prostředního tónu.':
         'Zkus odpovědět hned po poslechu. Když si nejsi jistá, otevři si porovnání se vzorem.'
     return `<div class="chordTask">
       <p>${advice}</p>
