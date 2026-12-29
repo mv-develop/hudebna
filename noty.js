@@ -81,17 +81,15 @@ const Noty = (() => {
   function keyStaff(index) {
     return staff(14.5,signature(index),key(index),11)
   }
-  function sequence(indices,labels,keyIndex=0,alterations={},values=[],split=0) {
-    const start=keyIndex?6.6:alterations[0]?6.6:5,step=split?3:indices.length>5?2.45:indices.length===2?4.6:3.3,gap=split?1.6:0
+  function sequence(indices,labels,keyIndex=0,alterations={}) {
+    const start=keyIndex?6.6:alterations[0]?6.6:5,step=indices.length>5?2.45:indices.length===2?4.6:3.3
     let ink=signature(keyIndex)
     indices.forEach((n,j)=>{
-      const x=start+j*step+(split&&j>=split?gap:0)
-      ink+=tone(x,pitchY(n),values[j]??4,alterations[j])
+      const x=start+j*step
+      ink+=tone(x,pitchY(n),4,alterations[j])
       ink+=`<text x="${x}" y="8.45" font-size="1.37" text-anchor="middle" fill="#534199">${labels[j]}</text>`
     })
-    // A bar line keeps two compared phrases apart.
-    if(split) ink+=line(start+step*(split-.5)+gap/2,0,start+step*(split-.5)+gap/2,4,.16)
-    return staff(start+step*(indices.length-1)+gap+1.55,ink,labels.join(' '),14,-2.85,9.1)
+    return staff(start+step*(indices.length-1)+1.55,ink,labels.join(' '),14,-2.85,9.1)
   }
   // Key signatures occupy additional horizontal space before the first note.
   function scaleStaff(index,first,labels) {
@@ -141,7 +139,9 @@ const Noty = (() => {
     if(i===14||i===15) return dynamics(term,example,i===15)
     return ''
   }
-  function exampleRows(i) {
+  // An image of movement helps to remember an unfamiliar tempo word.
+  const walk=['Jako smuteční průvod','Jako dlouhé pomalé kroky','Jako když se ti nikam nechce','Jako klidná procházka','Jako běžná chůze','Jako svižná chůze','Jako když pospícháš','Jako poskakování','Jako běh na tramvaj']
+  function exampleRows(i,extra) {
     const rows=pairs(i)
     if(!rows.length) return ''
     return '<div class="examples">'+rows.map(([term,answer],j)=>{
@@ -150,6 +150,7 @@ const Noty = (() => {
       const title=i===4?['Dvoučtvrťový takt','Tříčtvrťový takt','Čtyřčtvrťový takt','Šestiosminový takt','Začátek repetice','Konec repetice'][j]:term
       let heading=title, description=answer
       if(i===14) heading=italian(term)
+      if(i===15) description+='<small>'+walk[j]+'</small>'
       if(i===6 && j>=3) {
         heading=term.replace(/ [fhce]$/,s=>' '+name(s.trim()))
         description=name(answer)
@@ -158,7 +159,7 @@ const Noty = (() => {
         heading=name(term)
         if(j>0) description=answer.split(', ').map(name).join(' ')
       }
-      return `<div class="example">${picture}<div><b>${heading}</b><div class="meaning">${description}</div></div></div>`
+      return `<div class="example">${picture}<div><b>${heading}</b><div class="meaning">${description}</div></div>${extra(j)}</div>`
     }).join('')+'</div>'
   }
   function intro(i){
@@ -168,7 +169,10 @@ const Noty = (() => {
     if(i===0) return run(3,10)
     if(i===1) return group(sample('Na linkách',sequence([5,7,9,11,13],['e¹','g¹','h¹','d²','f²'])),sample('V mezerách',sequence([6,8,10,12],['f¹','a¹','c²','e²'])))
     if(i===2) return group(sample('Spodní část rozsahu',run(0,8)),sample('Horní část rozsahu',run(9,17)))
+    if(i===5) return HDU.counts([0,2,3,4,6])
+    if(i===6) return '<div class="keyPair">'+[['Půltón z [e¹] na [f¹]',[4,5]],['Celý tón z [c¹] na [d¹], [cis] přeskočíš',[0,2]]].map(([title,ns])=>'<figure>'+piano(false,ns,true)+'<figcaption>'+text(title)+'</figcaption></figure>').join('')+'</div>'
     if(i===8) return Chords.lesson()
+    if(i===11) return group(sample('Vrchní melodie klesá, spodní stoupá',duet()))
     if(i===13) return group(sample('Původní melodie',run(3,5)),sample('O celý tón výš',sequence([4,5,6],['d¹','e¹','fis¹'],0,{2:'sharp'})))
     return ''
   }
@@ -191,9 +195,6 @@ const Noty = (() => {
     const index=scales.findIndex((_,j)=>key(j)===value)
     return keyStaff(index)
   }
-  function repeat(){
-    return staff(16,sign('repeatStart',4.2,4)+tone(8,3)+tone(11.5,3)+sign('repeatEnd',14.5,4),'Repetice dvou not',16)
-  }
   function duet(){
     return staff(16,[0,1,2].map(j=>{
       const x=5+j*4
@@ -201,8 +202,5 @@ const Noty = (() => {
       return ledger(x,y)+sign('black',x,y,true)+line(x-.53,y+.16,x-.53,y+3.45)+tone(x,2+j*.5,4,'',false,-1.5+j*.5)
     }).join(''),'Dvě současné melodie',16,-2,9)
   }
-  function chordExample(minor,two=false){
-    return staff(11,(minor?sign('flat',4.55,4):'')+heads(7,two?[5,3]:[5,4,3]),two?'Dvojzvuk':minor?'c moll':'C dur',13)
-  }
-  return {chordExample,repeat,duet,pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,quiz,option,name,text}
+  return {pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,quiz,option,name,text}
 })()

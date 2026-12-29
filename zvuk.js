@@ -92,7 +92,7 @@ function playNote(buffer, note, start, hold, release, level) {
   source.stop(start + hold + release + .005)
 }
 
-async function sound(events, {manual = false, rhythm = false, follow = false, chords = false, clap = rhythm} = {}) {
+async function sound(events, {manual = false, rhythm = false, follow = false, chords = false} = {}) {
   if (!manual || !playingKeys) silence()
   playingKeys = manual
   const request = generation
@@ -103,18 +103,18 @@ async function sound(events, {manual = false, rhythm = false, follow = false, ch
   }, 250)
   try {
     ctx ??= new AudioContext({latencyHint: 'interactive'})
-    const [, buffer] = await Promise.all([ctx.resume(), clap ? loadClaps() : loadPiano()])
+    const [, buffer] = await Promise.all([ctx.resume(), rhythm ? loadClaps() : loadPiano()])
     if (request !== generation) return
     status.textContent = ''
     const start = ctx.currentTime + ((rhythm || follow) && !manual ? .08 : .006)
     const times = [...new Set(events.map(e => e[1]))].sort((a,b) => a-b)
     for (const [note, time, duration, level] of events) {
-      if (clap) {
+      if (rhythm) {
         const turn = manual ? clapTurn++ : times.indexOf(time)
         playClap(buffer, turn, start + time, level ?? (manual || time ? .8 : 1))
         continue
       }
-      // Guided examples specify the sounding duration and dynamics per key.
+      // Overview examples specify the sounding duration and dynamics per key.
       if (duration != null) {
         playNote(buffer,note,start+time,Math.max(.035,duration-.07),.065,level??.9)
         continue
@@ -152,7 +152,6 @@ async function sound(events, {manual = false, rhythm = false, follow = false, ch
 
 function playKey(key){
   const pitch=Number(key.dataset.note)
-  Guide.touch(pitch)
   sound([[pitch,0]],{manual:true})
 }
 

@@ -11,7 +11,7 @@
 .requirement .outline{margin-top:5px}
 .requirement b{display:block;margin-bottom:4px}
 .source{font-size:.93rem;color:#554e6a}
-.why{margin:-6px 0 18px;padding:14px 18px;border-left:4px solid #9acc63;border-radius:0 12px 12px 0;background:#f4f9eb;color:#303d27}
+.why{margin:18px 0;padding:14px 18px;border-left:4px solid #9acc63;border-radius:0 12px 12px 0;background:#f4f9eb;color:#303d27}
 .why small{color:#46543b}
 .why>b{display:block;font-size:1.1rem}
 #lesson .why p{margin:5px 0 10px;max-width:68ch}
@@ -41,8 +41,6 @@
 .examSteps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .examSteps button{text-align:left}
 .examSteps button.todo{background:#f6f3ff;border-color:#c3b4ed;color:#412484}
-.ear{border:1px solid #d5cced;border-radius:16px;background:#f8f6ff;padding:16px;margin:18px auto}
-.ear>b{color:#46308a}
 #earResult:not(:empty){margin-top:14px}
 .ways{margin-bottom:12px}
 .ways button{flex:auto}

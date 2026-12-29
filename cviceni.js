@@ -169,7 +169,7 @@ const Study=(()=>{
   }
   const automatic=()=>Math.min(2,Math.floor(S.marks[idx].ok/2))
   function stop(){
-    clearTimeout(timer);Guide.unlock();Guide.stop();Chords.stop();Rhythm.stop();silence()
+    clearTimeout(timer);Guide.unlock();Chords.stop();Rhythm.stop();silence()
   }
   function start(move=false){
     if(idx===17&&!items.length)items=exam.map(i=>generate(i,2))
@@ -201,7 +201,7 @@ const Study=(()=>{
     draw(move)
   }
   function step(dir){
-    if(cursor===0&&dir<0){stop();draw(false);return Guide.show(idx===7||idx===17?0:1)}
+    if(cursor===0&&dir<0){stop();draw(false);return Guide.show(0)}
     go(cursor+dir)
   }
   function nav(){
@@ -236,7 +236,7 @@ const Study=(()=>{
     stop();locked=true
     const pending=items.findIndex(x=>!x.solved)
     $('#test').innerHTML='<h2>Lekce splněna</h2><p>'+Noty.text(Guide.reflect[idx])+'</p>'+
-      '<div class="choices">'+btn('Vyzkoušet ústně','Guide.show(3)','go')+
+      '<div class="choices">'+btn('Vyzkoušet ústně','Guide.show(2)','go')+
       btn('Dál procvičovat','Study.go('+items.length+')')+'</div>'+
       (pending<0?'':btn('Vrátit se k přeskočené úloze '+(pending+1),'Study.go('+pending+')','plain'))+
       btn('Prohlédnout poslední úlohu','Study.go('+cursor+')','plain')
@@ -262,7 +262,7 @@ const Study=(()=>{
   }
   function answer(j){
     if(locked||finished||!q||q.solved)return
-    locked=true;Guide.lock();Guide.stop();Chords.stop();Rhythm.stop()
+    locked=true;Guide.lock();Chords.stop();Rhythm.stop()
     if(q.i!==5)silence()
     S.log[day()]??=remain()
     const right=q.opts[j]===q.ans,m=S.marks[idx],examMode=idx===17

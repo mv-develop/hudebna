@@ -45,7 +45,7 @@ const HDU=(()=>{
     topics.map(([area,description,entries])=>'<details class="topic"><summary><b>'+area+'</b><small>'+description+'</small></summary>'+
       entries.map(([i,t,goal,support])=>'<div class="requirement"><div><b>'+Noty.text(t)+'</b><div>'+Noty.text(goal)+'</div></div>'+
         '<div>'+btn((support?'Pomůcka ':'Lekce ')+number(i)+' · '+L[i][0],'openL('+i+')')+
-        btn('Zkusit zadání','openL('+i+');Guide.show(3);HDU.focusTask('+JSON.stringify(taskStart[t]??0)+')','outline')+'</div></div>').join('')+'</details>').join('')+
+        btn('Zkusit zadání','openL('+i+');Guide.show(2);HDU.focusTask('+JSON.stringify(taskStart[t]??0)+')','outline')+'</div></div>').join('')+'</details>').join('')+
     '<p class="source">Okruhy odpovídají požadavkům školy pro 2. etapu. Konkrétní příklady jsou cvičné, u zkoušky budou jiné.</p>'+
     '<a href="https://prazskakonzervator.cz/pro-uchazece/" target="_blank" rel="noopener">Požadavky Pražské konzervatoře ↗</a></details>'
   }
@@ -75,7 +75,7 @@ const HDU=(()=>{
     return '<section class="why"><small>'+area(i)+'</small><b>K čemu je tahle lekce</b><p>'+Noty.text(purpose[i])+'</p>'+
       (i===17?'':'<details><summary>'+(list[0][3]?'Jak souvisí se zkouškou':'Co přesně máš u zkoušky umět')+'</summary>'+
       list.map(r=>'<p><strong>'+Noty.text(r[1])+'.</strong> '+Noty.text(r[2])+'</p>').join('')+
-      btn('Vyzkoušet zadání','Guide.show(3)')+' '+btn('Všechny požadavky','HDU.overview()','outline')+'</details>')+'</section>'
+      btn('Vyzkoušet zadání','Guide.show(2)')+' '+btn('Všechny požadavky','HDU.overview()','outline')+'</details>')+'</section>'
   }
   function overview(){home();$('#examMap').open=true;$('#examMap').scrollIntoView()}
   const taskStart={'Trojzvuk':4,'Melodie s rytmem':1,'Repetice':4,'Italské názvosloví · způsob hry':8,'Seskupení interpretů':6}

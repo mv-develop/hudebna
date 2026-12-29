@@ -20,18 +20,7 @@ const Chords=(()=>{
         <span>Jako když kamarádka na rok odjíždí.</span>
       </button>
     </div>
-    <p>Teď si je pusť za sebou. Zazní dur, moll a znovu dur. Nálada je jen pomůcka a každý ji může slyšet trochu jinak. Důležité je, že poznáš, který akord je který.</p>
-    <div class="chordRow"><button onclick="Chords.demo('both')">▶ Dur, moll, dur</button>
-    <span id="demoNow" class="nowPlaying" role="status"></span></div>
-    <details class="chordDetail"><summary>Čím se dur a moll liší?</summary>
-      <p>${Noty.text('Liší se jen prostředním tónem. V dur je to [e], v moll o půltón nižší [es]. Tóny [c] a [g] jsou v obou stejné. V ukázce zazní nejdřív po jednom a pak všechny tři najednou.')}</p>
-      <div class="chordSplit">
-      ${['dur','moll'].map((type,i)=>`<div>${Noty.chordExample(i)}
-        <button onclick="Chords.demo('${type}',true)">▶ ${i?'Moll':'Dur'} po tónech</button>
-      </div>`).join('')}
-      </div>
-      <div id="partsNow" class="nowPlaying" role="status"></div>
-    </details>`
+    <div id="demoNow" class="nowPlaying" role="status"></div>`
   }
   function exercise(ok){
     const advice=ok<2?'Pusť si neznámý akord. Potom ho porovnej s oběma vzory. Ten, který zní stejně, je správná odpověď.':
@@ -73,19 +62,8 @@ const Chords=(()=>{
     }
     update()
   }
-  function demo(type,split=false){
-    if(split){
-      const notes=tones(0,type)
-      const labels=['c',type==='dur'?'e':'es','g']
-      return play('#partsNow',[
-        ...notes.map((n,j)=>({notes:[n],at:j*.68,label:(j+1)+'. tón · ['+labels[j]+']'})),
-        {notes,at:2.25,label:type==='dur'?'Celý akord · dur':'Celý akord · moll'}
-      ])
-    }
-    const list=type==='both'?['dur','moll','dur']:[type]
-    return play('#demoNow',list.map((name,i)=>({
-      notes:tones(0,name),at:i*1.55,label:name==='dur'?'Dur':'Moll',highlight:'#'+name+'Demo'
-    })))
+  function demo(type){
+    return play('#demoNow',[{notes:tones(0,type),at:0,label:type==='dur'?'Dur':'Moll',highlight:'#'+type+'Demo'}])
   }
   function compare(type){
     if(locked || idx!==8) return
