@@ -40,7 +40,7 @@ const HDU=(()=>{
   const title=i=>i===17?'Ústní nácvik a kontrolní kvíz':Noty.text(rows(i).map(r=>r[1]).join(' · '))
   const number=i=>String(i+1).padStart(2,'0')
   function map(){
-    return '<details class="examMap" id="examMap"><summary><span>2. etapa HDU · Pražská konzervatoř</span><b>Co mě čeká u zkoušky?</b></summary>'+
+    return '<details class="examMap" id="examMap" open><summary><span>2. etapa HDU · Pražská konzervatoř</span><b>Co mě čeká u zkoušky?</b></summary>'+
     '<p>Zkouška je jen ústní, písemný test z teorie nebude. Tady je pět okruhů, které aplikace procvičuje. Tóny a melodie v ní zpíváš. Písně, které si máš ke zkoušce připravit, neobsahuje.</p>'+
     topics.map(([area,description,entries])=>'<details class="topic"><summary><b>'+area+'</b><small>'+description+'</small></summary>'+
       entries.map(([i,t,goal,support])=>'<div class="requirement"><div><b>'+Noty.text(t)+'</b><div>'+Noty.text(goal)+'</div></div>'+
