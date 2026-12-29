@@ -1,0 +1,38 @@
+.rhythmControls,.rhythmActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.rhythmControls [role=group]{display:flex;padding:4px;gap:3px;background:#f0edf8;border-radius:14px}
+.rhythmControls button{flex:1 0 auto;font-size:.95rem;background:transparent;color:#4f4769;padding:8px 13px;border:0;border-radius:10px}
+.rhythmControls button[aria-pressed=true]{background:white;color:#442b9b;box-shadow:0 1px 5px #31295826}
+.timeline{position:relative;background:#f8f6ff;border-radius:18px;margin:18px 0;padding:14px 20px 10px 16px}
+.clock{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:#615979}
+#elapsed{font:600 1rem system-ui;font-variant-numeric:tabular-nums;color:#4a3299}
+.tracks{display:grid;grid-template-columns:52px 1fr;gap:8px}
+.trackNames{display:grid;grid-template-rows:1fr 1fr;align-items:center;padding-top:24px;font-weight:600;font-size:.91rem;color:#543aba}
+.trackNames span:last-child{color:#08725e}
+.lanes{height:116px;position:relative;isolation:isolate}
+.lane{position:absolute;height:2px;left:0;right:0;background:#d7d1e9}
+.targetLane{top:46px}.tapLane{top:92px}
+.gridBeat{position:absolute;top:24px;bottom:6px;border-left:1px dashed #bdb5d7}
+.gridBeat span{position:absolute;top:-23px;transform:translateX(-50%);font:500 .875rem system-ui;color:#625b79}
+.target,.myHit{position:absolute;top:1px;width:15px;height:15px;background:#5b3cc4;border:2px solid #fff;box-shadow:0 0 0 1px #5b3cc4;border-radius:50%;transform:translate(-50%,-50%)}
+.myHit{background:#08725e;box-shadow:0 0 0 1px #08725e}
+.target.pulse{box-shadow:0 0 0 6px #cebefc;background:#301581;transform:translate(-50%,-50%) scale(1.2)}
+#cursor{position:absolute;top:24px;bottom:6px;width:2px;background:#623bcc;transform:translateX(-50%);z-index:-1}
+#cursor:before{content:'';position:absolute;left:-4px;top:-2px;border:5px solid transparent;border-top:7px solid #623bcc}
+.rhythmActions{margin:16px 0 12px;justify-content:flex-start}
+#actionHint{font-size:.95rem;color:#524969}
+#tapPad{display:flex;align-items:center;justify-content:center;gap:18px;min-height:84px;font-size:1.16rem;touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%}
+#tapPad:active{background:#382390}
+#tapPad:disabled{background:#e8e4f2;color:#686378;cursor:default}
+#tapCount{font:600 1rem system-ui;font-variant-numeric:tabular-nums;padding:3px 12px;background:#ffffff30;border-radius:20px}
+#rhythm + #answers{display:none}
+#rhythm ~ #feedback:not(:empty){margin-top:12px}
+@media(max-width:600px){
+ .rhythmControls [role=group]{width:100%}
+ .rhythmControls button{padding:9px 5px;font-size:.875rem}
+ .timeline{padding:12px 14px 6px 10px}
+ .tracks{grid-template-columns:44px 1fr;gap:9px}
+ .target,.myHit{width:13px;height:13px}
+ .rhythmActions{gap:7px}
+ #listen{width:100%}
+ #actionHint{min-height:1.6em}
+}

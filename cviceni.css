@@ -1,0 +1,83 @@
+.subject{color:#5943a8;font-weight:600!important;margin-top:3px}
+.card small{line-height:1.45}
+.examMap{background:#fff;border:1px solid #e6e1d8;border-radius:20px;padding:17px 23px}
+.examMap>summary{color:#352771;font-size:1rem}
+.examMap>summary b{display:block;font:normal 1.6rem/1.2 Georgia;margin-top:4px}
+.topic{border-top:1px solid #e6e2ed;padding:12px 0;margin:0}
+.topic summary{font-size:1rem;color:#352771}
+.topic small,.examLink summary b,.examSteps small{display:block}
+.requirement{display:grid;grid-template-columns:1fr minmax(180px,34%);gap:18px;margin:10px 0;padding:14px;background:#f8f6ff;border-radius:13px;font-size:.95rem;align-items:center}
+.requirement button{display:block;width:100%;font-size:.92rem;padding:9px}
+.requirement .outline{margin-top:5px}
+.requirement b{display:block;margin-bottom:4px}
+.source{font-size:.93rem;color:#554e6a}
+.examLink{margin:-6px 0 16px;padding:10px 14px;border-left:4px solid #9acc63;border-radius:0 12px 12px 0;background:#f4f9eb}
+.examLink>summary{font-size:.9rem;color:#46543b}
+.examLink b{font-size:1rem;color:#303d27;display:block}
+.examLink[open] summary{margin-bottom:10px}
+.examLink button{margin-top:5px}
+#oral{scroll-margin:20px}
+.oralTop,.levelRow,.levelWhy,.stepNav,.ways,.earChoices,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oralTop,.levelRow,.levelWhy,.stepNav{justify-content:space-between}
+.oralTop{margin-top:20px}
+#oral>svg{margin:10px auto 16px}
+#oral .tip p{line-height:1.9}
+.stepNav{border-top:1px solid #e7e2ee;margin:22px 0 10px;padding-top:14px}
+.stepNav button:last-child,.outline{color:#52369e;border:1px solid #cdc0f2;background:#f6f3ff}
+.stepNav button{min-width:9rem}
+.plain{border:0;color:#52369e;font-size:.94rem;padding:8px 0;text-decoration:underline;background:none}
+#levels{background:#f8f6ff;padding:12px 16px;border:1px solid #e6defb;border-radius:16px;margin-bottom:16px}
+.levelRow>span{font-size:.93rem;color:#493b7a;font-weight:600}
+.levelRow div{display:flex;gap:5px}
+.levelRow button,.ways button{padding:9px 14px;font-size:.94rem;min-height:42px}
+.levelRow button[aria-pressed=true],.ways button[aria-pressed=true]{color:white;background:#5135ab;border-color:#5135ab}
+.levelWhy{margin-top:9px;font-size:.93rem;gap:4px}
+.levelWhy .plain{font-size:.88rem;padding:2px}
+.doThis{color:#534d68;line-height:1.5;max-width:65ch}
+.past{border-radius:12px;background:#f3f1fa;padding:14px;margin:14px auto}
+.examSteps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.examSteps button{text-align:left}
+.examSteps button.todo{background:#f6f3ff;border-color:#c3b4ed;color:#412484}
+.ear{border:1px solid #d5cced;border-radius:16px;background:#f8f6ff;padding:16px;margin:18px auto}
+.ear>b{color:#46308a}
+#earResult:not(:empty){margin-top:14px}
+.ways{margin-bottom:12px}
+.ways button{flex:auto}
+.earChoices{align-items:stretch}
+.earChoices>div{flex:1}
+.earChoices button{width:100%;margin-bottom:5px}
+.earChoices button[disabled],#clapButton[disabled]{opacity:.54;cursor:default}
+#clapButton{width:100%;margin:0 0 9px}
+#clapButton+small{display:block}
+#actionHint{font-weight:550}
+#rhythm .rhythmControls button{padding:8px 10px}
+#rhythm .rhythmActions{gap:9px}
+#rhythm button{touch-action:manipulation}
+#test .replay button{flex:auto}
+#test .replay>.go{background:#583dc2;color:white}
+@media(max-width:750px){
+ .stepTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stepTabs:has(>button:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stepTabs button{flex-direction:row;font-size:.9rem;padding:10px 1px}
+ .stepTabs:has(>button:last-child:nth-child(3)) button{flex-direction:column;font-size:.82rem}
+ .requirement{grid-template-columns:1fr;gap:10px}
+ .examMap{padding:14px}
+ .examMap>summary span{font-size:.9rem}
+ .examSteps{grid-template-columns:1fr}
+ .levelRow div{width:100%}
+ .levelRow button,.ways button{flex:1;padding:8px 3px;font-size:.9rem}
+ .levelRow>span{font-size:.9rem}
+ .levelWhy{line-height:1.4}
+ .levelWhy small{font-size:.86rem}
+ .stepNav button{min-width:0;flex:auto;padding-inline:9px;font-size:.94rem}
+ #levels{padding:10px;margin-inline:-5px}
+ .earChoices button{padding-inline:3px}
+}
+@media(max-width:380px){
+ .stepTabs button{font-size:.8rem}
+ .stepTabs button span{display:none}
+ .stepTabs:has(>button:last-child:nth-child(3)) button{font-size:.72rem}
+ .ways{gap:4px}
+ .ways button{font-size:.84rem}
+ .stepNav button{font-size:.87rem}
+}

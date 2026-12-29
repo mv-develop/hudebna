@@ -1,0 +1,28 @@
+.moods,.chordSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px auto}
+.moods button{display:flex;flex-direction:column;text-align:left;gap:8px;padding:20px;border:2px solid transparent;border-radius:20px;font-weight:400}
+#durDemo{background:#fff1cf;color:#613700}
+#mollDemo{background:#e8e8fc;color:#302768}
+.moods strong{font:normal 1.7rem Georgia}
+.moods b{font-size:1.04rem}
+.moods em{margin-top:auto;font-size:.95rem}
+.moods button:hover,.moods button.chordPlaying{border-color:currentColor}
+.moods button.chordPlaying{box-shadow:0 0 0 3px #8f7fee33}
+.chordRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chordSplit{text-align:center}
+.chordSplit button{width:100%;padding:10px 6px}
+.chordDetail,.chordTask details{border-radius:16px;background:#f6f3ff;padding:14px 18px}
+.chordDetail summary,.chordTask summary{font-size:1rem;font-weight:600;color:#463393}
+.chordTask .chordRow button{flex:auto}
+.chordTask .go{width:100%}
+.nowPlaying{min-height:1.6em;color:#493297;font-weight:600}
+.chordTask .nowPlaying{margin-bottom:10px}
+@media(max-width:550px){
+ .moods{grid-template-columns:1fr;gap:10px}
+ .moods button{padding:14px;gap:4px;display:grid;grid-template-columns:1fr auto;align-items:center}
+ .moods button strong{font-size:1.3rem}
+ .moods span,.moods em{grid-column:1/-1}
+ .chordDetail,.chordTask details{padding:12px}
+ .chordSplit{gap:7px}
+}
+
+#partsNow{display:flex;align-items:center;justify-content:center;gap:6px;min-height:2em}

@@ -1,0 +1,95 @@
+<!doctype html><html lang=cs><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Hudebna · HDU</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;background:#faf8f2;color:#27263f;font:16px/1.55 system-ui;padding:0 5% 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:21px 0}strong{font: bold 26px Georgia}small,summary{font-size:14px;color:#625f77}button,a,input{font:inherit;color:inherit}button,summary{cursor:pointer}button,input{background:white;border:1px solid #dfdce5;border-radius:13px;padding:11px 16px;font-weight:600}button:hover{border-color:#6654bc;background:#eeeaff;color:#342381}button:active{transform:translateY(1px)}.hero,article{padding:clamp(20px,4vw,36px);border-radius:24px;background:white;border:1px solid #ebe7de}.hero{background:#312958;color:white;position:relative;overflow:hidden;border:0}.hero svg{position:absolute;right:-20px;top:-15px;width:43%;transform:rotate(-12deg)}.hero>*:not(svg){position:relative}h1,h2{font:normal clamp(32px,5vw,48px)/1.12 Georgia;margin:13px 0 20px;letter-spacing:-1px}h2{font-size:29px;margin-top:30px}label,.tag{font:bold 12px system-ui;letter-spacing:1.5px;text-transform:uppercase}.hero .tag{color:#d6cef9}.go{background:#583dc2;color:white;border:0}.hero button{background:#cdf394;color:#26203f;border:0}progress{width:100%;height:10px;display:block;margin:20px 0 8px;accent-color:#bde988}progress::-webkit-progress-bar{background:#635988;border-radius:10px}progress::-webkit-progress-value{background:#cdf394;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{display:flex;align-items:center;gap:13px;text-align:left;padding:15px}.card small{display:block;font-weight:400}.badge{background:#eee9ff;padding:11px;border-radius:12px;color:#534199}.ok{background:#def4cb;color:#25522b}.warn{background:#ffe5cb;padding:15px;border-radius:12px;margin:12px 0}details{margin:16px 0}a{color:#5136ab}article{margin:14px 0}article p{white-space:pre-line}.choices[hidden]{display:none}.choices{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.choices button{flex:auto}#feedback{padding:13px;border-radius:12px}#feedback:empty{display:none}.keys{display:flex;position:relative;height:130px;margin:15px 0}.keys button{touch-action:manipulation;user-select:none;width:12.5%;padding:70px 0 0;border-radius:0 0 8px 8px}.keys .black{background:#29283e;color:white;position:absolute;width:8%;height:60%;padding:0;font-size:12px}.keys button:active{background:#ab94ff}svg{display:block;max-width:100%;margin:auto}input{width:85px}#alert:empty{display:none}footer{margin-top:30px;font-size:14px}@media(max-width:650px){.grid{grid-template-columns:1fr}.hero svg{opacity:.24;width:65%}header small{font-size:12px}.row{flex-wrap:wrap}}
+nav.choices button{flex:1 1 8.5rem}
+</style>
+<link rel=stylesheet href="noty.css">
+<link rel=stylesheet href="rytmus.css">
+<link rel=stylesheet href="stupnice.css">
+<link rel=stylesheet href="akordy.css">
+<link rel=stylesheet href="pruvodce.css">
+<link rel=stylesheet href="cviceni.css">
+<header><strong onclick="home()" style="cursor:pointer">♫ Hudebna</strong><small>HDU · Zkouška 11. 1. 2027</small></header><div id=alert class=warn></div><div id=soundStatus role=status></div><main></main><footer><span id="storageHint">Pokrok se ukládá v tomto prohlížeči.</span> · <a target=_blank href="https://prazskakonzervator.cz/pro-uchazece/">Požadavky školy ↗</a><br>Klavír · <a target=_blank rel=noopener href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> od Alexandera Holma · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · zkráceno, vyrovnána hlasitost a upraveno ladění<br>Tlesknutí · <a target=_blank rel=noopener href="https://freesound.org/s/404550/">Clap, Single 3, 8, 11 a 13</a> od InspectorJ (jshaw.co.uk), Freesound.org · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · zkráceno a vyrovnána hlasitost<br>Notové písmo · <a href="Bravura-LICENSE.txt" target="_blank" rel="noopener">Bravura · Steinberg · SIL OFL</a></footer>
+<script src="bravura.js"></script>
+<script src="noty.js"></script>
+<script src="zvuk.js"></script>
+<script src="tleskani.js"></script>
+<script src="rytmus.js"></script>
+<script src="stupnice.js"></script>
+<script src="akordy.js"></script>
+<script src="pruvodce.js"></script>
+<script src="napoveda.js"></script>
+<script src="hdu.js"></script>
+<script src="cviceni.js"></script>
+<script>
+const $=s=>document.querySelector(s), main=$('main'),pick=a=>a[Math.floor(Math.random()*a.length)],mix=a=>[...a].sort(()=>Math.random()-.5)
+function readProgress(){
+  try{return localStorage.getItem('hdu27')}catch{return null}
+}
+function persist(){
+  try{localStorage.setItem('hdu27',JSON.stringify(S))}
+  catch{document.querySelector('#storageHint').textContent='Pokrok zůstane jen do zavření nebo obnovení této stránky.'}
+}
+let S=JSON.parse(readProgress()||'{"budget":90,"marks":{},"bad":[],"log":{}}'),idx,q,locked,exam=[],score=0,miss=[],timer,round=0,lastChord
+const names='c d e f g a h c²'.split(' '),steps=[0,2,4,5,7,9,11,12],note='g a h c¹ d¹ e¹ f¹ g¹ a¹ h¹ c² d² e² f² g² a² h² c³'.split(' ')
+const scales='C G D A E H Fis Cis F B Es As Des Ges Ces'.split(' '),sharp='fis cis gis dis ais eis his'.split(' '),flat='b es as des ges ces fes'.split(' ')
+function key(i){return i===0?'bez předznamenání':(i<8?sharp.slice(0,i):flat.slice(0,i-7)).join(', ')}
+const L=[
+['Opakování tónu',30,'V osnově vidíš tóny bílých kláves od [c¹] po [c²]. Vyšší tón leží v osnově výš a na klaviatuře víc vpravo. Klávesu [c] najdeš vždy hned vlevo od dvojice černých kláves.','kUAkUhUQ3KE'],
+['První noty na osnově',35,'Osnova má pět linek a počítají se odspodu. Noty na linkách jsou [e¹], [g¹], [h¹], [d²] a [f²]. Noty v mezerách jsou [f¹], [a¹], [c²] a [e²]. Pod osnovou leží ještě [d¹] a na krátké pomocné lince [c¹].','lyOs16dndrI'],
+['Od malého [g] po [c³]',45,'Pod [c¹] leží malé [h], malé [a] a malé [g]. Nad horní linkou, kde je [f²], leží [g²], [a²], [h²] a [c³]. Vždy říkej název i oktávu, třeba „malé g“, „g jednočárkované“ nebo „g dvoučárkované“.','yu0T7gnpns4'],
+['Délky not a pomlky',35,'Délka se počítá na doby. Tady počítáme v taktu 4/4, kde čtvrťová nota trvá jednu dobu. Pomlka je ticho, které trvá stejně dlouho jako nota se stejným názvem.\nCelá a půlová pomlka vypadají podobně. Celá visí pod čtvrtou linkou odspodu, půlová leží na třetí lince. Tečka přidá polovinu původní délky.','ZwyHJaTJWdM','celá|4 doby;půlová|2 doby;čtvrťová|1 doba;osminová|½ doby;šestnáctinová|¼ doby;půlová s tečkou|3 doby;čtvrťová s tečkou|1½ doby'],
+['Takty a repetice',30,'Dvě čísla na začátku osnovy říkají, co se vejde do jednoho taktu. Horní je počet not, spodní jejich druh. Čtyřka znamená čtvrťovou notu, osmička osminovou. Takt 3/4 má tři čtvrťové noty, takt 6/8 šest osminových.\nRepetice ohraničují úsek, který se hraje dvakrát.','iwDw1WnC4sg','24|dvě čtvrťové noty v taktu;34|tři čtvrťové noty v taktu;44|čtyři čtvrťové noty v taktu;68|šest osminových not v taktu;repeatStart|začátek úseku, který se hraje dvakrát;repeatEnd|konec úseku, který se hraje dvakrát'],
+['Rytmická ozvěna',45,'Poslechni si krátký rytmus a zpaměti ho vytleskej.','iwDw1WnC4sg'],
+['Půltóny a posuvky',25,'Půltón je vzdálenost mezi dvěma nejbližšími klávesami, bílými i černými. Dva půltóny jsou celý tón. Mezi [e] a [f] a mezi [h] a [c] není černá klávesa, takže jsou od sebe jen půltón.\nPosuvka je značka před notou, která její výšku změní o půltón.','bwZfw93h8SA','Křížek|zvýší tón o půltón;Béčko|sníží tón o půltón;Odrážka|zruší křížek nebo béčko;zvýšené f|fis;snížené h|b;snížené e|es;zvýšené c|cis'],
+['Durové stupnice',55,'','cQNuTK45Tuo'],
+['Dur, nebo moll?',40,'U zkoušky zazní akord, tedy několik tónů najednou, a ty řekneš, jestli je dur, nebo moll. Pusť si oba a porovnej, jak zní.','xQxCE-Lk9Kw'],
+['Kolik tónů slyšíš?',35,'Zazní několik tónů najednou. Poznej, jestli jsou dva, nebo tři.','Ul7m2qpzYBk'],
+['Jednotlivé tóny souzvuku',60,'Zazní dva nebo tři tóny najednou. Najdi je na klaviatuře po jednom.','Ul7m2qpzYBk'],
+['Dvojhlas',45,'Zazní dvě melodie najednou. Sleduj jen vrchní, nebo jen spodní.'],
+['Melodická paměť',45,'Zazní krátká melodie. Zapamatuj si její tóny i rytmus.','NljSFmMFbQk'],
+['Stejná melodie od jiného tónu',30,'V první osnově začíná melodie na [c¹]. Ve druhé je celá posunutá o celý tón výš a začíná na [d¹]. Vzdálenosti mezi tóny zůstaly stejné, proto je to pořád stejná melodie.'],
+['Dynamika a způsob hry',30,'Dynamické značky říkají, jak hlasitě se hraje. Způsob hry říká, jestli jsou tóny spojené, krátké, nebo držené. U zkoušky řekni italský název a co znamená česky.',null,'pp|velmi slabě;p|slabě;mp|středně slabě;mf|středně silně;f|silně;ff|velmi silně;crescendo|postupně zesilovat;decrescendo|postupně zeslabovat;legato|vázaně;staccato|krátce, odděleně;portamento|plynule sklouznout z tónu na tón;tenuto|držet tón po celou jeho délku'],
+['Italská tempa',25,'Tempo říká, jak rychle se hraje. Slova jsou tu seřazená od nejpomalejšího po nejrychlejší. Grave, largo, lento a adagio jsou všechna pomalá, proto si u nich pamatuj hlavně český význam.',null,'grave|vážně a velmi pomalu;largo|široce a pomalu;lento|pomalu;adagio|zvolna a klidně;andante|krokem;allegretto|mírně rychle;allegro|rychle a živě;vivace|velmi živě;presto|velmi rychle'],
+['Hlasy a seskupení',20,'Ženské hlasy jsou od nejvyššího soprán, mezzosoprán a alt. Mužské jsou od nejvyššího tenor, baryton a bas. Název seskupení říká, kolik lidí hraje nebo zpívá.',null,'soprán|vysoký ženský hlas;mezzosoprán|střední ženský hlas;alt|hluboký ženský hlas;tenor|vysoký mužský hlas;baryton|střední mužský hlas;bas|hluboký mužský hlas;sólista|1 interpret;duo|2 interpreti;trio|3 interpreti;kvarteto|4 interpreti;kvinteto|5 interpretů;sexteto|6 interpretů;noneto|9 interpretů'],
+['Zkouška nanečisto',30,'Deset otázek ze všech pěti okruhů bez nápovědy. Zvuk si můžeš pustit víckrát. Na konci uvidíš výsledek a u každé chyby vysvětlení.']]
+// Only explicitly marked names are pitches. The Czech conjunction “a” stays plain.
+for (const lesson of L) {
+  lesson[0]=Noty.text(lesson[0])
+  lesson[2]=Noty.text(lesson[2])
+}
+const day=()=>Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'}))/86400000,end=Date.UTC(2027,0,11)/86400000,done=i=>S.marks[i]?.done,ratio=i=>done(i)?1:Math.min(.9,(S.marks[i]?.ok||0)/5),remain=()=>Math.ceil(L.reduce((a,l,i)=>a+l[1]*(1-ratio(i)),0))
+function pace(){
+let d=end-day(),left=remain(),need=Math.ceil(left/d),past=Math.min(3,day()-S.start),avg=past>0?(left===0?0:((S.log[Object.keys(S.log).map(Number).filter(x=>x>=day()-past).sort((a,b)=>a-b)[0]]??left)-left)/past):Infinity
+$('#alert').innerHTML=!left?'':d<=0?'Termín přípravy uplynul. Lekce zůstávají otevřené.':need>S.budget||past>=2&&avg<need?'⚠️ <b>Hrozí, že přípravu nestihneš.</b> '+(need>S.budget?'Nastavený čas nestačí.':'Poslední postup je pomalejší, než je potřeba.')+' Zbývá asi '+left+' minut. Do 10. 1. včetně počítej průměrně s '+need+' minutami denně.':''
+}
+function save(){S.start??=day();S.log[day()]??=remain();persist();pace()}
+function btn(t,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+t+'</button>'}
+function home(){Guide.stop();Chords.stop();Major.stop();Rhythm.stop();silence();clearTimeout(timer);let n=L.filter((_,i)=>done(i)).length,next=S.last!=null&&!done(S.last)?S.last:L.findIndex((_,i)=>!done(i));if(next<0)next=17
+main.innerHTML='<section class=hero><svg viewBox="0 0 300 210">'+[0,1,2,3,4].map(i=>'<path d="M0 '+(80+i*15)+'h310" stroke="#8475be"/>').join('')+'<path d="M86 145V50L208 32V127" stroke="#ccbbff" stroke-width="8" fill="none"/><path d="M86 56L208 38" stroke="#ccbbff" stroke-width="18"/><ellipse cx="70" cy="145" rx="21" ry="15" fill="#cdf394"/><ellipse cx="192" cy="127" rx="21" ry="15" fill="#cdf394"/></svg><div class=tag>Pražská konzervatoř · HDU · 2. etapa</div><h1>Hudební nauka<br>a sluch</h1>'+btn(n===18?'Zopakovat zkoušku':S.last==null?'Začít první lekci →':'Pokračovat →','openL('+next+')')+'<progress max=18 value="'+L.reduce((a,_,i)=>a+ratio(i),0)+'"></progress><div class=row><span>Splněno '+n+' z 18</span><span>Odhad zbývající práce · '+remain()+' min</span></div></section>'+HDU.map()+'<details><summary>Hlídání tempa · '+S.budget+' min denně</summary><p>Kolik minut denně máš na přípravu? <input type=number min=1 max=1440 value="'+S.budget+'" onchange="S.budget=Math.max(1,Math.min(1440,Math.round(+this.value)));save();home()"></p>Aplikace počítá, jestli do 10. ledna stihneš zbývající lekce. Pokud ti to nevychází, nahoře se objeví upozornění. Sleduje splněné úlohy, ne čas strávený u obrazovky.</details><h2>Všechny lekce</h2><p>V každé lekci je nejdřív vysvětlení s ukázkami a pak procvičování s otázkami. V části „U zkoušky“ najdeš zadání podobná těm, která můžeš dostat od komise. Lekce můžeš procházet v libovolném pořadí.</p><div class=grid>'+L.map((l,i)=>btn('<span class="badge '+(done(i)?'ok':'')+'">'+(done(i)?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+l[0]+'<small class=subject>'+HDU.area(i)+'</small><small>'+l[1]+' min · '+(done(i)?'Zvládnuto':S.marks[i]?.ok?'Správně '+S.marks[i].ok+'/5':Guide.goals[i])+'</small></span>','openL('+i+')','card')).join('')+'</div>';scrollTo(0,0);pace()}
+function piano(flats=false){
+  const white=steps.map((v,i)=>`<button data-note="${v}">${i===7?'c²':names[i]+'¹'}</button>`)
+  const black=[1,3,6,8,10].map((v,i)=>`<button class=black data-note="${v}" style="left:${[1,2,4,5,6][i]*12.5-4}%">${(flats?['des','es','ges','as','b']:['cis','dis','fis','gis','ais'])[i]}</button>`)
+  return '<div class=keys>'+white.concat(black).join('')+'</div>'
+}
+function pairs(i){return i===7?scales.map((x,j)=>[x+' dur',key(j)]):L[i][4]?.split(';').map(x=>x.split('|'))||[]}
+function openL(i){Guide.stop();Chords.stop();Major.stop();silence();clearTimeout(timer);Study.begin();HDU.reset();locked=false;idx=S.last=i;Rhythm.stop();S.marks[i]??={ok:0};save();let [name,m]=L[i];exam=i===17?[pick([1,2]),pick([3,4]),5,7,8,pick([11,13]),12,10,pick([14,15]),16]:[];score=0;miss=[]
+main.innerHTML=btn('← Všechny lekce','home()')+'<article id="lesson"><div class=tag>Lekce '+(i+1)+' · asi '+m+' min</div><h1>'+name+'</h1>'+
+  HDU.context(i)+'<div id="stages"></div><section id="guide"></section><section id="test" hidden></section><section id="oral" hidden></section></article>'+lessonLinks(i)
+Guide.start()
+scrollTo(0,0)
+}
+function lessonLinks(i){
+  const next=i+1<L.length ? btn('Další lekce','openL('+(i+1)+')','go') : ''
+  return '<nav class="choices" aria-label="Navigace mezi lekcemi">'+
+    btn('Všechny lekce','home()')+next+'</nav>'
+}
+function examResult(){
+  return '<h2>Výsledek kvízu '+score+'/10</h2><p>Výsledek je jen orientační. Skutečná zkouška je ústní.</p>'+(score>=8?'Máš splněno, stačilo 8 správných odpovědí.':'Pro splnění potřebuješ 8 správných odpovědí.')+
+    (miss.length?'<p>Tady jsou otázky, které nevyšly. Rozbal si je a podívej se na řešení s vysvětlením.</p>'+miss.map(Help.review).join(''):'<p>Všechno správně. Teď si projdi ústní nácvik a odpovídej nahlas.</p>')+
+    '<div class=choices>'+btn('Zkusit znovu','openL(17);Guide.practice()','go')+btn('Zkusit ústně','Guide.show(3)')+'</div>'
+}
+const feedbackTime={simple:1000,detail:2000}
+function answer(j){Study.answer(j)}
+save();home();setInterval(pace,60000)
+</script></html>

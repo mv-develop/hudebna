@@ -1,0 +1,134 @@
+// The same requirements drive the overview, lesson headings and oral practice.
+const HDU=(()=>{
+  const topics=[
+    ['Smysl pro rytmus','Zopakovat krátký rytmus',[
+      [5,'Reprodukce rytmického motivu','Zazní krátký rytmus. Poslechni si ho celý a pak ho zpaměti vytleskej.']
+    ]],
+    ['Výškové slyšení','Jednotlivý tón, souzvuky a dvojhlas',[
+      [0,'Opakování předehraného tónu','Klavír zahraje jeden tón a ty ho máš zopakovat. Tady trénuješ sluch tím, že stejný tón najdeš na klaviatuře.'],
+      [9,'Počet tónů v souzvuku','Zazní několik tónů najednou. Řekni, jestli byly dva, nebo tři.'],
+      [10,'Dvojzvuk','Zazní dva tóny najednou. Zopakuj oba v zadaném pořadí, nebo jen vrchní, nebo jen spodní.'],
+      [10,'Trojzvuk','Zazní tři tóny najednou. Zopakuj všechny zdola nahoru nebo shora dolů, nebo jen spodní, prostřední či vrchní.'],
+      [11,'Vrchní a spodní hlas','Zazní dvě melodie najednou. Zopakuj jen tóny vrchní, nebo jen tóny spodní.']
+    ]],
+    ['Hudební paměť','Melodie a melodicko-rytmický motiv',[
+      [12,'Jednoduchá melodie','Zazní krátká melodie. Zopakuj ji zpaměti.'],
+      [12,'Melodie s rytmem','Zazní krátká melodie, ve které nejsou všechny tóny stejně dlouhé. Zopakuj tóny i rytmus.']
+    ]],
+    ['Tonální cvičení','Dur, moll a změna výchozího tónu',[
+      [8,'Sluchové rozlišení dur a moll','Zazní akord. Řekni, jestli je dur, nebo moll.'],
+      [13,'Stejná melodie od různých tónů','Příprava sluchu na píseň od různých tónů. Poznáš, že melodie zůstává stejná, i když začne jinde.',true]
+    ]],
+    ['Hudební teorie','Noty, značky, stupnice a názvosloví',[
+      [1,'Čtení not na osnově','Uvidíš notu a řekneš její název i s oktávou, třeba „g jednočárkované“.'],
+      [2,'Celý rozsah od malého [g] po [c³]','Stejný úkol, ale i s notami pod osnovou a nad ní. Nejnižší je malé [g], nejvyšší [c³].'],
+      [3,'Hodnoty not a pomlky','Uvidíš notu nebo pomlku. Řekni, jak se jmenuje a kolik dob trvá.'],
+      [4,'Označení a rozlišení taktů','Uvidíš označení taktu, třeba 3/4. Řekni, jak se takt jmenuje a jaké noty se do něj vejdou.'],
+      [4,'Repetice','Uvidíš repetici. Řekni, který úsek se hraje dvakrát.'],
+      [6,'Příprava na durové stupnice','Křížky a béčka nejsou v požadavcích uvedené samostatně. Potřebuješ je ale k durovým stupnicím.',true],
+      [7,'Durové stupnice','Vyjmenuj tóny stupnice, třeba [G dur], a řekni, jaké má předznamenání.'],
+      [14,'Dynamická znaménka','Uvidíš značku, třeba mf. Řekni její italský název a co znamená.'],
+      [14,'Italské názvosloví · způsob hry','Vysvětli, co znamená legato, staccato, portamento a tenuto.'],
+      [15,'Italské názvosloví · tempo','Vysvětli, co znamená grave, largo, lento, adagio, andante, allegretto, allegro, vivace a presto.'],
+      [16,'Pěvecké hlasy','U každého hlasu řekni, jestli je ženský, nebo mužský, a jestli je vysoký, střední, nebo hluboký.'],
+      [16,'Seskupení interpretů','Řekni, kolik lidí je sólista, duo, trio, kvarteto, kvinteto, sexteto a noneto.']
+    ]]
+  ]
+  const group=i=>topics.find(t=>t[2].some(r=>r[0]===i))
+  const area=i=>i===17?'Opakování všech pěti okruhů':group(i)[0]
+  const rows=i=>group(i)?.[2].filter(r=>r[0]===i)||[]
+  const title=i=>i===17?'Ústní nácvik a kontrolní kvíz':Noty.text(rows(i).map(r=>r[1]).join(' · '))
+  const number=i=>String(i+1).padStart(2,'0')
+  function map(){
+    return '<details class="examMap" id="examMap"><summary><span>2. etapa HDU · Pražská konzervatoř</span><b>Co mě čeká u zkoušky?</b></summary>'+
+    '<p>Zkouška je jen ústní, písemný test z teorie nebude. Tady je pět okruhů, které aplikace procvičuje. Zpěv v ní není.</p>'+
+    topics.map(([area,description,entries])=>'<details class="topic"><summary><b>'+area+'</b><small>'+description+'</small></summary>'+
+      entries.map(([i,t,goal,support])=>'<div class="requirement"><div><b>'+Noty.text(t)+'</b><div>'+Noty.text(goal)+'</div></div>'+
+        '<div>'+btn((support?'Pomůcka ':'Lekce ')+number(i)+' · '+L[i][0],'openL('+i+')')+
+        btn('Zkusit zadání','openL('+i+');Guide.show(3);HDU.focusTask('+JSON.stringify(taskStart[t]??0)+')','outline')+'</div></div>').join('')+'</details>').join('')+
+    '<p class="source">Okruhy odpovídají požadavkům školy pro 2. etapu. Konkrétní příklady jsou cvičné, u zkoušky budou jiné.</p>'+
+    '<a href="https://prazskakonzervator.cz/pro-uchazece/" target="_blank" rel="noopener">Požadavky Pražské konzervatoře ↗</a></details>'
+  }
+  function context(i){
+    if(i===17) return '<div class="examLink"><b>2. etapa HDU · Ústní zkouška</b>Vyber si ústní nácvik, nebo kvíz s deseti otázkami.</div>'
+    const list=rows(i)
+    return '<details class="examLink"><summary>2. etapa HDU · '+area(i)+(list[0][3]?' · pomůcka':'')+'<b>'+title(i)+'</b></summary>'+
+      list.map(r=>'<p>'+Noty.text(r[2])+'</p>').join('')+btn('Vyzkoušet zadání','Guide.show(3)')+' '+btn('Všechny požadavky','HDU.overview()','outline')+'</details>'
+  }
+  function overview(){home();$('#examMap').open=true;$('#examMap').scrollIntoView()}
+  const taskStart={'Trojzvuk':4,'Melodie s rytmem':1,'Repetice':4,'Italské názvosloví · způsob hry':8,'Seskupení interpretů':6}
+  const keys=[0,2,4,5,7,9,11,12]
+  const scaleName=n=>'['+note[3+keys.indexOf(n)]+']'
+  const chord=ns=>ns.map(n=>[n,0])
+  const seq=(ns,times)=>ns.map((n,j)=>[n,times?times[j]:j*.72])
+  const exercise=(prompt,play,answer,solution,image='',keys=false)=>({prompt,play,answer,solution,image,keys})
+  const repeat=(prompt,play,ns,times)=>exercise(prompt,play,ns.length>1?'Správné tóny jsou '+ns.map(scaleName).join(' → ')+'.':'Správný tón je '+scaleName(ns[0])+'.',seq(ns,times),'',true)
+  const spoken=n=>n<3?'malé '+note[n]:note[n].slice(0,-1)+' '+{'¹':'jednočárkované','²':'dvoučárkované','³':'tříčárkované'}[note[n].slice(-1)]
+  function bank(i){
+    if(i===0) return [7,2,12,4,0,9,5,11].map(p=>repeat('Zazní jeden tón. Najdi na klaviatuře stejný.',[[p,0]],[p]))
+    if(i===1||i===2) return (i===1?[5,6,7,8,9,10,11,12,13,3,4]:[2,1,0,3,14,15,16,17,4,5,6,7,8,9,10,11,12,13]).map(j=>
+      exercise('Jak se jmenuje tahle nota? Řekni i oktávu.',null,'['+note[j]+'], '+spoken(j)+'. '+Guide.location(j)+'.',[[Guide.pitches[j],0]],Noty.pitch(j)))
+    if(i===5) return [[0,2,4,6],[0,2,3,4,6],[0,1,2,4,6],[0,2,4,5,6],[0,1,3,4,6]].map(grid=>{
+      const audio=grid.map(k=>[0,k*.43])
+      return exercise('Zazní krátký rytmus. Až dohraje, vytleskej ho zpaměti.',audio,'Tleskni na tučné slabiky, na ostatních jen počítej. '+counts(grid),audio)
+    })
+    if(i===7) return [0,1,8,2,9,3,10,4,11,5,12,6,13,7,14].map(j=>{
+      const scale=Major.model(j)
+      return exercise('Vyjmenuj tóny stupnice ['+scales[j]+' dur] a řekni, jaké má předznamenání.',null,
+        scale.notes.map(n=>'['+n.name+']').join(' ')+'<br>'+(j?'Za klíčem je '+scale.changes.map(n=>'['+n+']').join(' ')+'.':'Bez předznamenání.')+Noty.diagram(7,j),seq(scale.notes.map(n=>n.pitch)))
+    })
+    if(i===8) return [[2,5,9],[0,4,7],[5,9,12],[0,3,7],[2,6,9],[4,7,11]].map(ns=>exercise('Zazní akord. Je dur, nebo moll?',chord(ns),ns[1]-ns[0]===4?'Dur.':'Moll.',seq(ns)))
+    if(i===9) return [[0,7],[2,5,9],[0,4,7],[2,9],[5,12],[5,9,12]].map(ns=>exercise('Zazní několik tónů najednou. Kolik jich bylo?',chord(ns),ns.length===2?'Dva tóny.':'Tři tóny.',seq(ns)))
+    if(i===10){
+      const orders=[[[0,1],[1,0],[1],[0]],[[0,1,2],[2,1,0],[2],[0],[1]]]
+      const words=ns=>[ns.length===2?'oba, nejdřív spodní a potom vrchní':'všechny tři zdola nahoru',ns.length===2?'oba, nejdřív vrchní a potom spodní':'všechny tři shora dolů','jen vrchní','jen spodní','jen prostřední']
+      return [[0,7],[0,4,7],[2,9],[2,5,9]].flatMap((ns,j)=>orders[j%2].map((order,k)=>
+        repeat('Zazní '+(ns.length===2?'dva':'tři')+' tóny najednou. Zahraj na klaviatuře '+words(ns)[k]+'.',chord(ns),order.map(n=>ns[n]))))
+    }
+    if(i===11) return [[[0,2,4],[11,9,7]],[[4,2,0],[7,9,12]],[[0,4,2],[9,7,11]]].flatMap(([lo,hi])=>
+      [hi,lo].map(part=>repeat('Zazní dvě melodie najednou. Zahraj na klaviatuře jen '+(part===hi?'vrchní':'spodní')+'.',seq(lo).concat(seq(hi)),part)))
+    if(i===12) return [[[0,2,4,2]],[[7,7,4,2],[0,.34,.68,1.36]],[[2,5,4,0]],[[0,4,2,5,4],[0,.68,1.02,1.36,2.04]]].map(([ns,times])=>
+      repeat(times?'Zazní krátká melodie. Zahraj ji zpaměti na klaviatuře i se správným rytmem.':'Zazní krátká melodie. Zahraj ji zpaměti na klaviatuře.',seq(ns,times),ns,times))
+    if(i===13) return [[0,5],[5,0],[0,7],[7,5]].map(([a,b])=>
+      repeat('Zazní tři tóny a po pauze jeden nový. Zahraj stejnou melodii tak, aby začínala tím novým tónem.',seq([a,a+2,a],[0,.6,1.2]).concat([[b,2.65]]),[b,b+2,b]))
+    return pairs(i).flatMap(([term,answer],j)=>(i===3?[false,true]:[false]).map(rest=>{
+      const question={3:'Jak se jmenuje tahle '+(rest?'pomlka':'nota')+' a kolik dob trvá?',4:j<4?'Jak se jmenuje tenhle takt a jaké noty se do něj vejdou?':'Co znamená tahle značka?',6:j<3?'Jak se jmenuje značka před notou a co dělá?':'Jak se jmenuje tenhle tón?',14:'Jak se tahle značka řekne italsky a co znamená?',15:'Co znamená tohle tempo?',16:'Co znamená „'+term+'“?'}[i]
+      const name=i===14?Noty.italian(term):i===4?['Dvoučtvrťový takt','Tříčtvrťový takt','Čtyřčtvrťový takt','Šestiosminový takt','Začátek repetice','Konec repetice'][j]:i===3?term.replace(/^\S+/,w=>w+(rest?' pomlka':' nota')):i===6&&j>=3?Noty.text(term.replace(/ ([a-h])$/,' [$1]')):term
+      return exercise(question,null,name+' · '+Noty.option(i,answer),null,i===16?'':Noty.diagram(i,j,false,rest))
+    }))
+  }
+  function counts(grid){
+    return '<div class="count">'+['raz','a','dva','a','tři','a','čtyři'].map((s,k)=>grid.includes(k)?'<b>'+s+'</b>':s).join(' ')+'</div>'
+  }
+  let tasks=[],at=0
+  function reset(){tasks=[];at=0}
+  function show(){
+    if(!tasks.length){
+      if(idx===17){
+        const plan=[[5,1],[0,1],[9,1],[10,0],[10,1],[10,2],[10,3],[10,4],[10,5],[10,6],[10,7],[10,8],[11,0],[11,1],[12,0],[12,1],[8,0],[13,0],[1,3],[2,2],[2,7],[3,0],[3,3],[4,2],[4,5],[7,1],[14,5],[14,9],[15,3],[16,1],[16,9]]
+        tasks=plan.map(([i,j])=>({...bank(i)[j],i}))
+      }else tasks=bank(idx).map(t=>({...t,i:idx}))
+    }
+    focusTask(at,false)
+  }
+  function focusTask(n,move=true){
+    if(n<0||n>=tasks.length) return
+    silence()
+    at=n
+    const t=tasks[at]
+    const end=at===tasks.length-1
+    $('#oral').innerHTML='<div class="oralTop"><small>'+area(t.i)+' · '+(n+1)+' z '+tasks.length+'</small><small>Bez známkování</small></div>'+
+      '<h2>'+Noty.text(t.prompt)+'</h2>'+t.image+
+      (t.play?btn('▶ Poslechnout zadání','HDU.play(false)','go'):'')+
+      (t.keys?piano():'')+
+      '<details class="tip"><summary>Ukázat řešení</summary><p>'+Noty.text(t.answer)+'</p>'+
+      (t.solution?btn('▶ Přehrát řešení','HDU.play(true)'):'')+'</details>'+
+      '<nav class="stepNav">'+btn(n?'Předchozí':'Zpět k výkladu',n?'HDU.focusTask('+(n-1)+')':'Guide.show(0)')+
+      btn(end?'Znovu od začátku':'Další zadání','HDU.focusTask('+(end?0:n+1)+')')+'</nav>'+
+      (idx===17?btn('Vysvětlit v lekci '+number(t.i),'openL('+t.i+')','outline'):
+       btn('Procvičovat s nápovědou','Guide.practice()','outline'))
+    if(move) $('#oral').scrollIntoView({block:'nearest'})
+  }
+  function play(check){const x=tasks[at];sound(check?x.solution:x.play,{rhythm:x.i===5})}
+  return {context,map,area,title,overview,show,reset,focusTask,play,counts}
+})()

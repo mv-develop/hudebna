@@ -1,0 +1,42 @@
+.score{color:#211f34;height:auto;max-width:100%;flex-shrink:1;overflow:visible}
+#test>.score{margin:8px auto 22px}
+.examples{margin:18px 0}
+.example{display:flex;align-items:center;gap:clamp(16px,4vw,36px);padding:11px 0;border-top:1px solid #e9e6f0}
+.example>.score{margin:0;flex-shrink:0}
+.example b{display:block}
+.example .meaning{color:#514e68}
+.durations{display:flex;gap:14px;text-align:center}
+.durations small{display:block;margin-top:-4px}
+.samples{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:16px;margin:18px auto}
+.samples figure{margin:0;text-align:center;max-width:100%}
+.samples figcaption{font-size:1rem;font-weight:600}
+#answers:has(svg){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#answers[hidden]{display:none}
+#answers button:has(svg){min-width:0;padding:6px}
+#feedback .score{display:inline-block;vertical-align:middle;margin-left:10px}
+@media(max-width:620px){
+ .example:has(svg){flex-direction:column;align-items:flex-start;gap:5px;padding:14px 0}
+ .example>.score,.durations{align-self:center}
+ .example:has(svg)>div:last-child{align-self:center;text-align:center}
+ .samples{flex-direction:column}
+ .durations>div{min-width:0}
+}
+.pitch-name,.keys button,.score text:not([style]){
+ font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic;letter-spacing:normal
+}
+.pitch-name{
+ display:inline-block;white-space:nowrap;line-height:1.12;min-width:1.23em;
+ font-size:1.15em;text-align:center;padding:.02em .28em .1em;
+ background:#eeeaff;color:#402688;border-radius:.3em;vertical-align:baseline
+}
+h1 .pitch-name,h2 .pitch-name,.card .pitch-name{font-size:1em}
+.example .meaning:has(.pitch-name){margin-top:5px;line-height:1.95}
+.keys button:not(.black){font-size:1.22rem;color:#402688}
+.keys button.black{font-size:clamp(.8rem,2.7vw,1.05rem)}
+#answers button:has(.pitch-name){background:#f6f3ff;border-color:#d6ccfa}
+#answers button:has(.pitch-name):hover{background:#e5ddff}
+#answers .pitch-name{font-size:1.44rem;background:transparent}
+@media(max-width:400px){#answers:has(svg){grid-template-columns:1fr}}
+
+.italianTerm{font-family:Georgia,"Times New Roman",serif;color:#402688}
+.example .italianTerm{font-size:1.2rem}
