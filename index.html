@@ -9,7 +9,7 @@ nav.choices button{flex:1 1 8.5rem}
 <link rel=stylesheet href="akordy.css">
 <link rel=stylesheet href="pruvodce.css">
 <link rel=stylesheet href="cviceni.css">
-<header><strong onclick="home()" style="cursor:pointer">♫ Hudebna</strong><small>HDU · Zkouška 11. 1. 2027</small></header><div id=alert class=warn></div><div id=soundStatus role=status></div><main></main><footer><span id="storageHint">Pokrok se ukládá v tomto prohlížeči.</span> · <a target=_blank href="https://prazskakonzervator.cz/pro-uchazece/">Požadavky školy ↗</a><br>Klavír · <a target=_blank rel=noopener href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> od Alexandera Holma · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · zkráceno, vyrovnána hlasitost a upraveno ladění<br>Tlesknutí · <a target=_blank rel=noopener href="https://freesound.org/s/404550/">Clap, Single 3, 8, 11 a 13</a> od InspectorJ (jshaw.co.uk), Freesound.org · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · zkráceno a vyrovnána hlasitost<br>Notové písmo · <a href="Bravura-LICENSE.txt" target="_blank" rel="noopener">Bravura · Steinberg · SIL OFL</a></footer>
+<header><strong onclick="home()" style="cursor:pointer">♫ Hudebna</strong><small>HDU · Zkouška 11. 1. 2027</small></header><div id=alert class=warn></div><div id=soundStatus role=status></div><main></main><footer><span id="storageHint">Pokrok se ukládá v tomto prohlížeči.</span> <button class="plain" onclick="clearProgress()">Smazat výsledky</button> · <a target=_blank href="https://prazskakonzervator.cz/pro-uchazece/">Požadavky školy ↗</a><br>Klavír · <a target=_blank rel=noopener href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a> od Alexandera Holma · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · zkráceno, vyrovnána hlasitost a upraveno ladění<br>Tlesknutí · <a target=_blank rel=noopener href="https://freesound.org/s/404550/">Clap, Single 3, 8, 11 a 13</a> od InspectorJ (jshaw.co.uk), Freesound.org · <a target=_blank rel=noopener href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · zkráceno a vyrovnána hlasitost<br>Notové písmo · <a href="Bravura-LICENSE.txt" target="_blank" rel="noopener">Bravura · Steinberg · SIL OFL</a></footer>
 <script src="bravura.js"></script>
 <script src="noty.js"></script>
 <script src="zvuk.js"></script>
@@ -30,6 +30,11 @@ function readProgress(){
 function persist(){
   try{localStorage.setItem('hdu27',JSON.stringify(S))}
   catch{document.querySelector('#storageHint').textContent='Pokrok zůstane jen do zavření nebo obnovení této stránky.'}
+}
+function clearProgress(){
+  if(!confirm('Opravdu smazat výsledky všech lekcí? Nejde to vzít zpět.')) return
+  try{localStorage.removeItem('hdu27')}catch{}
+  location.reload()
 }
 let S=JSON.parse(readProgress()||'{"budget":90,"marks":{},"bad":[],"log":{}}'),idx,q,locked,exam=[],score=0,miss=[],timer,round=0,lastChord
 const names='c d e f g a h c²'.split(' '),steps=[0,2,4,5,7,9,11,12],note='g a h c¹ d¹ e¹ f¹ g¹ a¹ h¹ c² d² e² f² g² a² h² c³'.split(' ')

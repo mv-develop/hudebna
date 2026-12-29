@@ -103,3 +103,4 @@
 .taskBar .full{background:#cdf394}
 .taskBar .now{background:#fff}
 #lesson .taskHead+h2{margin-top:18px}
+footer .plain{font-size:inherit;padding:4px 0}
