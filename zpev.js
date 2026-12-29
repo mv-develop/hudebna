@@ -26,12 +26,14 @@ function detectPitch(samples,rate){
 // Follow the wanted tones one by one. Only a held tone counts, slides do not.
 // `quick` follows a song at a natural pace: shorter tones count, a few may be
 // swallowed, and a longer pause means starting over.
-// An unschooled voice wavers, so anything closer than a semitone is taken as right.
+// Meant for a slightly trained voice: `near` is how far off a tone may be and `calm`
+// how much a held tone may waver, both in semitones.
 class SungTones {
   constructor(targets,quick=false){
     this.quick=quick
     this.hold=quick?170:300
-    this.near=.8
+    this.near=.6
+    this.calm=1.2
     this.skipped=0
     this.targets=targets
     this.at=0
@@ -70,7 +72,7 @@ class SungTones {
     // with what was really sung, which may lie between two neighbouring tones.
     const neighbours=previous!=null&&Math.abs(SungTones.offset(previous,target))<=1
     if(previous!=null&&!this.fresh&&Math.abs(SungTones.offset(short.value,this.quick?previous:this.sung))<=(neighbours?.5:.6)) return {state:'next'}
-    const steady=short.full&&short.spread<=1.5,close=to=>Math.abs(SungTones.offset(short.value,to))<=this.near
+    const steady=short.full&&short.spread<=this.calm,close=to=>Math.abs(SungTones.offset(short.value,to))<=this.near
     const later=this.quick&&this.at&&this.skipped<Math.floor(this.targets.length/4)&&this.at+1<this.targets.length
     const skip=steady&&!close(target)&&later&&close(this.targets[this.at+1])
     if(steady&&(close(target)||skip)){

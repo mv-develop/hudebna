@@ -90,7 +90,7 @@
 .gauge[hidden]{display:none}
 .gauge span:last-child{text-align:right}
 .gauge::before{content:"";position:absolute;inset:10px 0 auto;height:12px;border-radius:6px;background:#e3def1}
-.gauge i{position:absolute;left:41.2%;width:17.6%;top:10px;height:12px;background:#9acc63}
+.gauge i{position:absolute;left:43.4%;width:13.2%;top:10px;height:12px;background:#9acc63}
 .gauge b{position:absolute;top:4px;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:#42238a;transition:left .08s linear}
 .gauge b[hidden]{display:none}
 .taskHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;margin:16px 0 0;padding:8px 14px 10px;border-radius:12px;background:#312958;color:#fff}
