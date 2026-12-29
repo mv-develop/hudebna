@@ -335,7 +335,7 @@ const Guide=(()=>{
     const rows=Noty.exampleRows(idx)
     const overview=[0,1,2,13].includes(idx)?Noty.intro(idx):''
     return (overview||rows?'<details class="tip"><summary>'+(rows?'Přehled všech příkladů':'Přehled not na osnově')+'</summary><p>'+L[idx][2]+'</p>'+overview+rows+'</details>':'')+
-      (video?'<a class="film" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+video+'">▷ Video k lekci ↗</a>':'')
+      '<p class="film"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+video[0]+'">▷ Video: '+video[1]+' ↗</a><small>'+video[2]+' · '+video[3]+'</small>'+video[4]+'</p>'
   }
   function show(k,move=true){
     if(waiting||stage===k) return
@@ -354,7 +354,7 @@ const Guide=(()=>{
       box.innerHTML='<h2>Ústní nácvik</h2><p>Projdeš si zadání ze všech pěti okruhů. Na teorii odpovídej nahlas, rytmus vytleskej a tóny najdi na klaviatuře. Pak si otevři řešení a porovnej ho se svou odpovědí. Nic se tu neznámkuje.</p>'+
         btn('Začít ústní nácvik','Guide.show(3)','go')+
         '<h2>Kvíz</h2><p>'+L[17][2]+' Otázku můžeš přeskočit a vrátit se k ní před koncem. Hotovou odpověď už změnit nejde.</p>'+
-        btn(round?'Zpět ke kvízu':'Začít kvíz','Guide.practice()')
+        btn(round?'Zpět ke kvízu':'Začít kvíz','Guide.practice()')+extra()
     }else if(idx===7){
       if(!$('#major')){
         box.innerHTML='<section id="major"></section>'+extra()

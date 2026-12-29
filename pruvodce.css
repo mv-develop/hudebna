@@ -41,7 +41,9 @@
 .advance{justify-content:space-between;margin:20px auto}
 .advance .go{margin-left:auto}
 .back{color:#493493;background:none;border-color:transparent}
-.film{font-size:.94rem;display:inline-block;margin-top:8px}
+#lesson .film{font-size:.94rem;margin:14px 0 0;max-width:68ch}
+.film a{font-weight:600}
+.film small{display:block;color:#5b5668}
 .tip{border-radius:15px;background:#f5f2fc;padding:13px 17px;overflow-wrap:anywhere}
 .tip summary{font-weight:600;color:#49368b;font-size:1rem}
 .tip[open]>summary{margin-bottom:13px}

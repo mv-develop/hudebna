@@ -35,28 +35,49 @@ const names='c d e f g a h c²'.split(' '),steps=[0,2,4,5,7,9,11,12],note='g a h
 const scales='C G D A E H Fis Cis F B Es As Des Ges Ces'.split(' '),sharp='fis cis gis dis ais eis his'.split(' '),flat='b es as des ges ces fes'.split(' ')
 function key(i){return i===0?'bez předznamenání':(i<8?sharp.slice(0,i):flat.slice(0,i-7)).join(', ')}
 const L=[
-['Opakování tónu',30,'V osnově vidíš tóny bílých kláves od [c¹] po [c²]. Vyšší tón leží v osnově výš a na klaviatuře víc vpravo. Klávesu [c] najdeš vždy hned vlevo od dvojice černých kláves.','kUAkUhUQ3KE'],
-['První noty na osnově',35,'Osnova má pět linek a počítají se odspodu. Noty na linkách jsou [e¹], [g¹], [h¹], [d²] a [f²]. Noty v mezerách jsou [f¹], [a¹], [c²] a [e²]. Pod osnovou leží ještě [d¹] a na krátké pomocné lince [c¹].','lyOs16dndrI'],
-['Od malého [g] po [c³]',45,'Pod [c¹] leží malé [h], malé [a] a malé [g]. Nad horní linkou, kde je [f²], leží [g²], [a²], [h²] a [c³]. Vždy říkej název i oktávu, třeba „malé g“, „g jednočárkované“ nebo „g dvoučárkované“.','yu0T7gnpns4'],
-['Délky not a pomlky',35,'Délka se počítá na doby. Tady počítáme v taktu 4/4, kde čtvrťová nota trvá jednu dobu. Pomlka je ticho, které trvá stejně dlouho jako nota se stejným názvem.\nCelá a půlová pomlka vypadají podobně. Celá visí pod čtvrtou linkou odspodu, půlová leží na třetí lince. Tečka přidá polovinu původní délky.','ZwyHJaTJWdM','celá|4 doby;půlová|2 doby;čtvrťová|1 doba;osminová|½ doby;šestnáctinová|¼ doby;půlová s tečkou|3 doby;čtvrťová s tečkou|1½ doby'],
+['Opakování tónu',30,'V osnově vidíš tóny bílých kláves od [c¹] po [c²]. Vyšší tón leží v osnově výš a na klaviatuře víc vpravo. Klávesu [c] najdeš vždy hned vlevo od dvojice černých kláves.',null],
+['První noty na osnově',35,'Osnova má pět linek a počítají se odspodu. Noty na linkách jsou [e¹], [g¹], [h¹], [d²] a [f²]. Noty v mezerách jsou [f¹], [a¹], [c²] a [e²]. Pod osnovou leží ještě [d¹] a na krátké pomocné lince [c¹].',null],
+['Od malého [g] po [c³]',45,'Pod [c¹] leží malé [h], malé [a] a malé [g]. Nad horní linkou, kde je [f²], leží [g²], [a²], [h²] a [c³]. Vždy říkej název i oktávu, třeba „malé g“, „g jednočárkované“ nebo „g dvoučárkované“.',null],
+['Délky not a pomlky',35,'Délka se počítá na doby. Tady počítáme v taktu 4/4, kde čtvrťová nota trvá jednu dobu. Pomlka je ticho, které trvá stejně dlouho jako nota se stejným názvem.\nCelá a půlová pomlka vypadají podobně. Celá visí pod čtvrtou linkou odspodu, půlová leží na třetí lince. Tečka přidá polovinu původní délky.',null,'celá|4 doby;půlová|2 doby;čtvrťová|1 doba;osminová|½ doby;šestnáctinová|¼ doby;půlová s tečkou|3 doby;čtvrťová s tečkou|1½ doby'],
 ['Takty a repetice',30,'Dvě čísla na začátku osnovy říkají, co se vejde do jednoho taktu. Horní je počet not, spodní jejich druh. Čtyřka znamená čtvrťovou notu, osmička osminovou. Takt 3/4 má tři čtvrťové noty, takt 6/8 šest osminových.\nRepetice ohraničují úsek, který se hraje dvakrát.',null,'24|dvě čtvrťové noty v taktu;34|tři čtvrťové noty v taktu;44|čtyři čtvrťové noty v taktu;68|šest osminových not v taktu;repeatStart|začátek úseku, který se hraje dvakrát;repeatEnd|konec úseku, který se hraje dvakrát'],
-['Rytmická ozvěna',45,'Poslechni si krátký rytmus a zpaměti ho vytleskej.','iwDw1WnC4sg'],
-['Půltóny a posuvky',25,'Půltón je vzdálenost mezi dvěma nejbližšími klávesami, bílými i černými. Dva půltóny jsou celý tón. Mezi [e] a [f] a mezi [h] a [c] není černá klávesa, takže jsou od sebe jen půltón.\nPosuvka je značka před notou, která její výšku změní o půltón.','bwZfw93h8SA','Křížek|zvýší tón o půltón;Béčko|sníží tón o půltón;Odrážka|zruší křížek nebo béčko;zvýšené f|fis;snížené h|b;snížené e|es;zvýšené c|cis'],
-['Durové stupnice',55,'','cQNuTK45Tuo'],
-['Dur, nebo moll?',40,'U zkoušky zazní akord, tedy několik tónů najednou, a ty řekneš, jestli je dur, nebo moll. Pusť si oba a porovnej, jak zní.','xQxCE-Lk9Kw'],
+['Rytmická ozvěna',45,'Poslechni si krátký rytmus a zpaměti ho vytleskej.',null],
+['Půltóny a posuvky',25,'Půltón je vzdálenost mezi dvěma nejbližšími klávesami, bílými i černými. Dva půltóny jsou celý tón. Mezi [e] a [f] a mezi [h] a [c] není černá klávesa, takže jsou od sebe jen půltón.\nPosuvka je značka před notou, která její výšku změní o půltón.',null,'Křížek|zvýší tón o půltón;Béčko|sníží tón o půltón;Odrážka|zruší křížek nebo béčko;zvýšené f|fis;snížené h|b;snížené e|es;zvýšené c|cis'],
+['Durové stupnice',55,'',null],
+['Dur, nebo moll?',40,'U zkoušky zazní akord, tedy několik tónů najednou, a ty řekneš, jestli je dur, nebo moll. Pusť si oba a porovnej, jak zní.',null],
 ['Kolik tónů slyšíš?',35,'Zazní několik tónů najednou. Poznej, jestli jsou dva, nebo tři.'],
 ['Jednotlivé tóny souzvuku',60,'Zazní dva nebo tři tóny najednou. Najdi je na klaviatuře po jednom.'],
 ['Dvojhlas',45,'Zazní dvě melodie najednou. Sleduj jen vrchní, nebo jen spodní.'],
-['Melodická paměť',45,'Zazní krátká melodie. Zapamatuj si její tóny i rytmus.','NljSFmMFbQk'],
+['Melodická paměť',45,'Zazní krátká melodie. Zapamatuj si její tóny i rytmus.',null],
 ['Stejná melodie od jiného tónu',30,'V první osnově začíná melodie na [c¹]. Ve druhé je celá posunutá o celý tón výš a začíná na [d¹]. Vzdálenosti mezi tóny zůstaly stejné, proto je to pořád stejná melodie.'],
 ['Dynamika a způsob hry',30,'Dynamické značky říkají, jak hlasitě se hraje. Způsob hry říká, jestli jsou tóny spojené, krátké, nebo držené. U zkoušky řekni italský název a co znamená česky.',null,'pp|velmi slabě;p|slabě;mp|středně slabě;mf|středně silně;f|silně;ff|velmi silně;crescendo|postupně zesilovat;decrescendo|postupně zeslabovat;legato|vázaně;staccato|krátce, odděleně;portamento|plynule sklouznout z tónu na tón;tenuto|držet tón po celou jeho délku'],
 ['Italská tempa',25,'Tempo říká, jak rychle se hraje. Slova jsou tu seřazená od nejpomalejšího po nejrychlejší. Grave, largo, lento a adagio jsou všechna pomalá, proto si u nich pamatuj hlavně český význam.',null,'grave|vážně a velmi pomalu;largo|široce a pomalu;lento|pomalu;adagio|zvolna a klidně;andante|krokem;allegretto|mírně rychle;allegro|rychle a živě;vivace|velmi živě;presto|velmi rychle'],
 ['Hlasy a seskupení',20,'Ženské hlasy jsou od nejvyššího soprán, mezzosoprán a alt. Mužské jsou od nejvyššího tenor, baryton a bas. Název seskupení říká, kolik lidí hraje nebo zpívá.',null,'soprán|vysoký ženský hlas;mezzosoprán|střední ženský hlas;alt|hluboký ženský hlas;tenor|vysoký mužský hlas;baryton|střední mužský hlas;bas|hluboký mužský hlas;sólista|1 interpret;duo|2 interpreti;trio|3 interpreti;kvarteto|4 interpreti;kvinteto|5 interpretů;sexteto|6 interpretů;noneto|9 interpretů'],
 ['Zkouška nanečisto',30,'Deset otázek ze všech pěti okruhů bez nápovědy. Zvuk si můžeš pustit víckrát. Na konci uvidíš výsledek a u každé chyby vysvětlení.']]
+// One video per lesson: id, title, language, length, what to watch for.
+const films=[
+['ZFyppAmXmYI','Higher, Lower, or Same?','anglicky','10 min','Zazní dva tóny. Řekni, jestli je druhý výš (higher), níž (lower), nebo stejný (same). Pak uvidíš odpověď na klaviatuře.'],
+['jwuC9XtD5mY','Jak číst noty? Základy čtení not','česky','14 min','Vysvětluje osnovu, houslový klíč a názvy not. V druhé půlce jsou i délky not, ty přijdou v lekci 4.'],
+['uOR7xLQa0Hg','Pomocné linky','česky','9 min','Pomocné linky a potom postupně jednočárkovaná, dvoučárkovaná a malá oktáva.'],
+['mfTlQRSu4_Q','Délky not a pomlk','česky','7 min','Krátké vysvětlení, jak se která nota a pomlka píše a jak je dlouhá.'],
+['A8wuXAHp_08','Takt a repetice','česky','11 min','Učitelka ukazuje takty i repetici na písničkách. Sleduj, odkud se úsek hraje znovu.'],
+['PeAycXz6PAo','Rhythm Clap Along','anglicky','4 min','Poslechni si rytmus a vytleskej ho zpátky. Jsou tu tři úrovně. Slova k tomu nepotřebuješ.'],
+['VGIwIQuWGXI','Půltón a celý tón','česky','6 min','Půltóny a celé tóny na klaviatuře a jak se z nich složí stupnice C dur.'],
+['MZ7-TaU0Plo','Durová stupnice','česky','5 min','Stejný postup jako v lekci: kroky 2 2 1 2 2 2 1 od C, od D a od Es.'],
+['TmJ696fMiJo','Major or Minor Chords?','anglicky','4 min','Deset akordů pro začátečníky. Major je dur, minor je moll.'],
+['63D_WY6F4VM','How Many Notes Can You Hear?','anglicky','2 min','Řekni, kolik tónů zní. Video jde od jednoho do čtyř, u zkoušky budou dva, nebo tři.'],
+['ME6VmIXzrio','Sing the Lower Note','anglicky','1 min','Tři vzorové úlohy k australské hudební zkoušce. Hledáš spodní ze dvou tónů. Místo zpívání ho můžeš najít na klaviatuře.'],
+['_WU5fBlg9ZE','Upper and Lower Parts','anglicky','12 min','Učitelka hraje dva hlasy najednou. Sleduj vrchní (upper), nebo spodní (lower). Je to těžší než v lekci, stačí začátek.'],
+['byDgwcedq4I','Repeat the Melody','anglicky','5 min','Dvacet krátkých melodií. Při „Listen carefully“ poslouchej, při „Repeat the melody“ ji zopakuj, třeba na klaviatuře.'],
+['Cwailb5VsUU','Transposing a Melody into Another Key','anglicky','5 min','Učitel přepisuje melodii tak, aby začínala jiným tónem. Sleduj, že vzdálenosti mezi tóny zůstávají stejné.'],
+['-6vcp8EkO7w','Dynamická znaménka','česky','3 min','Každou značku uslyšíš zahranou na trubku. Způsob hry ve videu není, ten si projdi tady v lekci.'],
+['Po4gzmsyELc','Tempo 101','anglicky','6 min','Šest hlavních temp od largo po presto. Grave, lento, allegretto a vivace si doplň tady v lekci.'],
+['hLfvkwTnJVM','Opera’s voice types','anglicky','6 min','Zpěváci z Královské opery v Londýně předvedou hlasy od basu po soprán. Seskupení ve videu nejsou, ta si projdi tady v lekci.'],
+['Hbbl2Ua7J3M','Talentová zkouška: všeobecná hudebnost','česky','4 min','Konzervatoř Pardubice ukazuje, jak zkoušení u klavíru probíhá. V Praze se může lišit, ale uděláš si představu.']]
 // Only explicitly marked names are pitches. The Czech conjunction “a” stays plain.
 for (const lesson of L) {
   lesson[0]=Noty.text(lesson[0])
   lesson[2]=Noty.text(lesson[2])
+  lesson[3]=films[L.indexOf(lesson)]
 }
 const day=()=>Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'}))/86400000,end=Date.UTC(2027,0,11)/86400000,done=i=>S.marks[i]?.done,ratio=i=>done(i)?1:Math.min(.9,(S.marks[i]?.ok||0)/5),remain=()=>Math.ceil(L.reduce((a,l,i)=>a+l[1]*(1-ratio(i)),0))
 function pace(){
