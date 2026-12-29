@@ -46,7 +46,7 @@ class SungTones {
   push(time,pitch){
     if(pitch==null){
       if(time-this.last>140){this.frames=[];this.fresh=true}
-      if(this.quick&&this.at&&time-this.last>1300){
+      if(this.quick&&this.at&&time-this.last>2000){
         const stopped=this.at
         this.at=this.skipped=0
         return {state:'restart',stopped}

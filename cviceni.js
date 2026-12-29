@@ -86,7 +86,7 @@ const Study=(()=>{
     const head=examMode?HDU.taskHead('Otázka',round,10,HDU.area(i),j=>items[j].solved,10,cursor):
       done(idx)?HDU.taskHead('✓ Lekce splněna','',0,'Procvičuješ navíc',()=>true,5):
       HDU.taskHead('Správně',m.ok,5,'Ještě '+(5-m.ok)+' a máš splněno',j=>j<m.ok,5)
-    const replay=(audio.length&&i!==5?btn('▶ Přehrát','sound(q.audio)','go'):'')+(examMode&&!q.sing?'':extra)+(q.tried&&!examMode?q.help:'')
+    const replay=(audio.length&&i!==5?btn('▶ Přehrát',i===13?'Songs.ask(q.audio)':'sound(q.audio)','go'):'')+(examMode&&!q.sing?'':extra)+(q.tried&&!examMode?q.help:'')
     const listen=replay?'<div class="replay">'+replay+'</div>':''
     let work=''
     if(locked){

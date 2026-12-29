@@ -98,9 +98,9 @@ const Tasks=(()=>{
       const kept=song.notes.map((_,j)=>j).filter(j=>!j||song.notes[j]!==song.notes[j-1])
       const target=kept.map(j=>song.notes[j]+d),names=spell(target,kept.map(j=>song.steps[j])),start=song.notes[0]+d
       return {key:song.name,about:song.name,t:'Zazpívej začátek písně „'+song.name+'“ od nového tónu.',quick:true,
-        how:level===2?'Zazní jen tón, od kterého máš začít. Písničku zazpívej celou a plynule.':'Zazní začátek písničky a potom nový tón. Zazpívej ji plynule od něj.',
-        visual:'<p class="lyrics">'+song.text+'</p>',audio:level===2?[[start,0]]:[...Songs.events(song),[start,+(Songs.length(song)+.7).toFixed(3)]],
-        extra:level===2?btn('▶ Připomenout písničku','Songs.play('+Songs.list.indexOf(song)+')'):'',
+        how:level===2?'Zazní jen tón, od kterého máš začít. Písničku zazpívej celou a plynule.':'Zazní začátek písničky, pak pauza a nový tón. Zazpívej písničku plynule od něj.',
+        visual:'<p class="lyrics">'+song.text+'</p>'+(level===2?'':'<p class="songCue" role="status"></p>'),audio:level===2?[[start,0,2]]:Songs.question(song,start),
+        extra:level===2?btn('▶ Připomenout písničku','Songs.play('+Songs.list.indexOf(song)+')'):btn('▶ Jen nový tón','sound([['+start+',0,2]])'),
         sing:target,names,melody:Songs.events(song,d),
         why:'Píseň začíná na '+names[0]+', o '+semitones(Math.abs(d))+(d>0?' výš':' níž')+' než v ukázce. O stejný kus se posunou všechny tóny. Melodie jde '+names.join(' ')+'.'}
     }

@@ -145,6 +145,6 @@ const HDU=(()=>{
     if(t.sing) Sing.mount('#singOral',t.sing,t.names.map(Noty.text),{quick:t.quick})
     if(move) $('#oral').scrollIntoView({block:'nearest'})
   }
-  function play(check){const x=tasks[at];sound(check?x.solution:x.play,{rhythm:x.i===5})}
+  function play(check){const x=tasks[at];if(x.i===13&&!check) Songs.ask(x.play);else sound(check?x.solution:x.play,{rhythm:x.i===5})}
   return {taskHead,context,map,area,title,overview,show,reset,begin,again,focusTask,play,counts}
 })()

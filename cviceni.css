@@ -124,3 +124,4 @@ footer .plain{font-size:inherit;padding:4px 0}
 .songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:14px 0 22px}
 .songs button{text-align:left;font-size:.9rem;padding:10px 12px}
 #oral>.replay{margin:12px 0}
+.songCue{min-height:1.6em;margin:0 0 10px;font-weight:600;color:#42238a}
