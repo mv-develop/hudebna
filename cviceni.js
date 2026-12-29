@@ -1,35 +1,34 @@
 // Keep the generated exercise (including audio and shuffled choices) for both directions.
 const Study=(()=>{
-  let items=[],cursor=-1,pinned=null,finished=false
+  let items=[],again=[],cursor=-1,pinned=null,finished=false
   const levelNames=['Lehká','Střední','Těžší']
   const range=[
-    ['Jeden tón od malého [g] po [g²]','Dva tóny po sobě, blízko u sebe','Dva tóny po sobě, daleko od sebe'],
-    ['Pět not od [c¹] po [g¹]','Noty od [c¹] po [c²]','Celá osnova od [c¹] po [g²]'],
-    ['Od malého [g] po [d¹]','Horní noty od [c²] po [c³]','Všechny noty od malého [g] po [c³]'],
-    ['Celá, půlová a čtvrťová','Navíc osminová a šestnáctinová','Navíc noty a pomlky s tečkou'],
-    ['Takty 2/4, 3/4 a 4/4','Navíc takt 6/8','Všechny takty a repetice'],
+    ['Tóny uprostřed, od malého [a] po [c²]','Širší rozsah, od malého [g] po [g²]','Krajní tóny, přenes si je do své polohy'],
+    ['Pět not od [c¹] po [g¹], vybíráš z možností','Noty od [c¹] po [c²], odpovídáš nahlas','Celá osnova od [c¹] po [g²], odpovídáš nahlas'],
+    ['Od malého [g] po [d¹], vybíráš z možností','Horní noty od [c²] po [c³], odpovídáš nahlas','Všechny noty od malého [g] po [c³], odpovídáš nahlas'],
+    ['Noty a pomlky bez tečky, vybíráš z možností','Noty a pomlky bez tečky, odpovídáš nahlas','I s tečkou, odpovídáš nahlas'],
+    ['Takty 2/4, 3/4 a 4/4, vybíráš z možností','Navíc takt 6/8, odpovídáš nahlas','Všechny takty a repetice, odpovídáš nahlas'],
     ['Pomalu, tři nebo čtyři údery','Pomalu, čtyři nebo pět úderů','Rychleji, pět nebo šest úderů'],
-    ['Půltóny a celé tóny na klaviatuře','Křížek, béčko, odrážka a názvy tónů','Všechno dohromady'],
-    ['[C dur], [G dur] a [F dur]','Navíc [D dur] a [B dur]','Všech 15 durových stupnic'],
+    ['Posuvky a názvy tónů, vybíráš z možností','Nejčastější názvy, odpovídáš nahlas','I [eis], [his], [ces] a [fes], odpovídáš nahlas'],
+    ['[C dur], [G dur] a [F dur], vybíráš z možností','Stupnice do tří křížků a tří béček, odpovídáš nahlas','Všech 15 durových stupnic, odpovídáš nahlas'],
     ['Akordy od bílých kláves, můžeš si je pustit i po tónech','Akordy i od černých kláves, můžeš si je pustit i po tónech','Akordy i od černých kláves, zazní jen najednou'],
-    ['Durové souzvuky, tóny si můžeš pustit i po jednom','Durové i mollové, tóny si můžeš pustit i po jednom','Všechny souzvuky, tóny zazní jen najednou'],
-    ['Dva tóny, můžeš si je pustit i po jednom','Tři tóny, můžeš si je pustit i po jednom','Dva nebo tři tóny, zazní jen najednou'],
-    ['Melodie daleko od sebe, můžeš si je pustit zvlášť','Melodie blíž u sebe, pomalu','Melodie blíž u sebe, rychleji'],
-    ['Tři tóny','Čtyři tóny','Čtyři nebo pět tónů, některé delší'],
-    ['Tři tóny, začínáš výš','Tři tóny, začínáš výš nebo níž','Čtyři tóny od různých kláves'],
-    ['Šest značek od pp po ff','Zesilování, zeslabování a způsob hry','Všechno dohromady'],
-    ['Pět odlišných temp','Sedm temp','Všech devět temp'],
-    ['Pěvecké hlasy','Názvy seskupení','Hlasy i seskupení']
+    ['Dva tóny, nebo durový akord','Dva tóny, nebo durový či mollový akord','Všechny druhy souzvuků'],
+    ['Dva tóny','Tři tóny','Dva nebo tři tóny, všechny druhy souzvuků'],
+    ['Melodie daleko od sebe, pomalu','Melodie blíž u sebe','Melodie blíž u sebe, rychleji'],
+    ['Tři tóny','Čtyři tóny','Čtyři nebo pět tónů i s rytmem, porovnáš se s nahrávkou'],
+    ['Uslyšíš písničku i nový tón','Uslyšíš písničku i nový tón, větší posun','Uslyšíš jen nový tón'],
+    ['Šest značek od pp po ff, vybíráš z možností','Zesilování, zeslabování a způsob hry, odpovídáš nahlas','Všechno dohromady, odpovídáš nahlas'],
+    ['Pět odlišných temp, vybíráš z možností','Sedm temp, odpovídáš nahlas','Všech devět temp, odpovídáš nahlas'],
+    ['Pěvecké hlasy, vybíráš z možností','Názvy seskupení, odpovídáš nahlas','Hlasy i seskupení, odpovídáš nahlas']
   ]
   // Other lessons describe each kind of question separately.
   const instructions={
     10:'Zazní souzvuk. Zazpívej tóny, které jsou v zadání, jeden po druhém. Každý chvíli drž. Jiná oktáva nevadí.',
     11:'Zazní dvě melodie najednou. Zazpívej jen tu ze zadání a každý tón chvíli drž. Jiná oktáva nevadí.',
-    12:'Poslechni si celou melodii a zazpívej ji zpaměti. Každý tón chvíli drž. Jiná oktáva nevadí.',
-    13:'Zazní melodie a po pauze jeden nový tón. Zazpívej stejnou melodii tak, aby začínala tím novým tónem.'
+    12:'Poslechni si celou melodii a zazpívej ji zpaměti. Každý tón chvíli drž. Jiná oktáva nevadí.'
   }
   function begin(){
-    items=[];cursor=-1;pinned=null;finished=false;round=0;q=null
+    items=[];again=[];cursor=-1;pinned=null;finished=false;round=0;q=null
   }
   const automatic=()=>Math.min(2,Math.floor(S.marks[idx].ok/2))
   function stop(){
@@ -61,7 +60,11 @@ const Study=(()=>{
     if(idx===17&&n===items.length){summary();return}
     stop()
     round=n+1
-    if(n===items.length)items.push(Tasks.next(idx,pinned??automatic()))
+    if(n===items.length){
+      // A question the learner did not know returns after a while.
+      const due=again.findIndex(r=>r.at<=n)
+      items.push(due<0?Tasks.next(idx,pinned??automatic()):again.splice(due,1)[0].task)
+    }
     cursor=n;q=items[n]
     draw(move)
   }
@@ -82,14 +85,19 @@ const Study=(()=>{
     const m=S.marks[idx]
     const head=examMode?HDU.taskHead('Otázka',round,10,HDU.area(i),j=>items[j].solved,10,cursor):
       HDU.taskHead('Úloha',round,0,done(idx)?'✓ Lekce splněna':'Správně '+m.ok+' z 5',j=>done(idx)||j<m.ok,5)
-    const listen=audio.length&&i!==5?'<div class="replay">'+btn('▶ Přehrát','sound(q.audio)','go')+extra+'</div>':''
+    const replay=(audio.length&&i!==5?btn('▶ Přehrát','sound(q.audio)','go'):'')+(examMode&&!q.sing?'':extra)+(q.tried&&!examMode?q.help:'')
+    const listen=replay?'<div class="replay">'+replay+'</div>':''
     let work=''
     if(locked){
-      work='<div class="past">Už jsi odpověděla.'+(i===5||q.sing?'':' Tvoje volba · '+q.chosen)+'</div>'+(examMode?'':Help.coach(q))
+      work='<div class="past">Už jsi odpověděla.'+(i===5||q.sing?'':' '+(q.say?'':'Tvoje volba · ')+q.chosen)+'</div>'+(examMode?'':Help.coach(q))
+    }else if(q.say){
+      work=(q.open?revealed():'<div class="say"><p>'+(q.audio.length?'Zazpívej ji nahlas, potom se porovnej s nahrávkou.':'Odpověz nahlas, jako u zkoušky. Potom si ukaž odpověď.')+'</p>'+
+        btn(q.audio.length?'▶ Porovnat s nahrávkou':'Ukázat odpověď','Study.reveal()','go')+'</div>')+
+        '<div id=coach>'+(examMode||q.open?'':Help.coach(q))+'</div><div id=answers hidden></div><div id=feedback role=status></div>'
     }else{
       const choices=i===5||q.sing?'':opts.map((x,j)=>btn(x,'answer('+j+')')).join('')
-      work=(q.sing?'<div id="singTest"></div>'+(i===12&&q.level===2?'<p class="doThis">Mikrofon hodnotí jen výšku tónů. Rytmus si porovnej s přehrávkou.</p>':''):'')+'<div id=coach>'+(examMode?'':Help.coach(q,q.tried))+'</div>'+
-        (q.sing?'<details class="tip"><summary>Zpívám bez mikrofonu</summary><p>Zazpívej odpověď nahlas. Potom si pusť řešení a porovnej ji.</p>'+btn('▶ Přehrát řešení','Study.solution()')+' '+btn('Zazpívala jsem to správně','Study.sung()')+'</details>':'')+
+      work=(q.sing?'<div id="singTest"></div>'+(q.help&&!q.tried&&!examMode?'<div id="afterMiss" class="replay" hidden>'+q.help+'</div>':''):'')+'<div id=coach>'+(examMode?'':Help.coach(q,q.tried))+'</div>'+
+        (q.sing?'<details class="tip"><summary>Ohodnotit se bez mikrofonu</summary><p>Zazpívej odpověď nahlas. Potom si pusť řešení a porovnej ji.</p>'+btn('▶ Přehrát řešení','Study.solution()')+' '+btn('Zazpívala jsem to správně','Study.rate(true)')+' '+btn('Nepovedlo se','Study.rate(false)')+'</details>':'')+
         '<div class=choices id=answers>'+choices+'</div><div id=feedback role=status></div>'
     }
     $('#test').innerHTML=(examMode?'':'<div id="levels">'+levels()+'</div>')+
@@ -97,7 +105,7 @@ const Study=(()=>{
       (examMode||locked||!(q.how??instructions[i])?'':'<p class="doThis">'+Noty.text(q.how??instructions[i])+'</p>')+
       (locked&&i===5?'':visual)+listen+(i===8&&q.tried&&!examMode?Help.contrast(q):'')+work+nav()
     if(i===5&&!locked) Rhythm.draw()
-    if(q.sing&&!locked) Sing.mount('#singTest',q.sing,q.names.map(Noty.text),finishSinging)
+    if(q.sing&&!locked) Sing.mount('#singTest',q.sing,q.names.map(Noty.text),{done:finishSinging,missed,quick:q.quick})
     if(move) $('#test').scrollIntoView({block:'start'})
   }
   // The microphone heard every wanted tone, or the learner compared her own singing.
@@ -106,7 +114,33 @@ const Study=(()=>{
     q.first=first
     answer(0)
   }
-  function solution(){sound(q.sing.map((n,j)=>[n,j*.72]))}
+  // A wrong tone makes the helping buttons available.
+  function missed(){
+    if(idx===17) return
+    q.tried=true
+    if($('#afterMiss')) $('#afterMiss').hidden=false
+  }
+  const melody=()=>q.melody??q.sing.map((n,j)=>[n,j*.72])
+  function solution(){sound(melody())}
+  function revealed(){
+    return '<div class="say"><b>Správná odpověď</b><div class="answer">'+Noty.text(q.say)+'</div>'+(q.audio.length?'<div class="replay">'+btn('▶ Pustit znovu','Study.solution()')+'</div>':'<p>'+Noty.text(q.why)+'</p>')+
+      '<p><b>'+(q.audio.length?'Zazpívala jsi ji stejně?':'Věděla jsi to?')+'</b></p><div class="choices">'+btn('Ano','Study.rate(true)','go')+btn('Ne','Study.rate(false)')+'</div></div>'
+  }
+  function reveal(){
+    if(locked||!q?.say) return
+    q.open=true
+    draw(false)
+    if(q.audio.length) solution()
+  }
+  // The learner judges her own answer.
+  function rate(right){
+    if(locked||!(q?.say||q?.sing)) return
+    if(right){q.sing?finishSinging():answer(0);return}
+    if(q.say||idx===17){answer(-1);return}
+    q.tried=true
+    Sing.stop();silence()
+    draw(false)
+  }
   function complete(){
     stop();locked=true
     const pending=items.findIndex(x=>!x.solved)
@@ -142,13 +176,16 @@ const Study=(()=>{
     S.log[day()]??=remain()
     const right=q.opts[j]===q.ans,m=S.marks[idx],examMode=idx===17
     const completed=!examMode&&right&&!m.done&&m.ok===4
-    q.tried=true;q.right=right;q.chosen=q.opts[j];q.solved=right||examMode
+    q.tried=true;q.right=right;q.solved=right||examMode||!!q.say
+    q.chosen=q.say||q.sing?(right?'Zvládla jsi to.':'Tohle nevyšlo.'):q.opts[j]
+    if(q.say&&!right&&!examMode) again.push({at:items.length+2,task:{...q,solved:false,tried:false,open:false}})
     if(q.i===5)q.rhythmError=Rhythm.message()
     if(right&&!examMode&&!m.done){
       m.ok++;if(completed)m.done=true
     }
-    const detail=right?(q.sing&&q.first<q.sing.length&&q.sing.length>1?'✓ Správně! Napoprvé '+q.first+' z '+q.sing.length+' tónů.':''):q.i===5?q.rhythmError:examMode?'Správně je <b>'+q.ans+'</b>.':'Zkus to ještě jednou s nápovědou.'
+    const detail=right?(q.sing&&q.first<q.sing.length&&q.sing.length>1?'✓ Správně! Napoprvé '+q.first+' z '+q.sing.length+' tónů.':''):q.i===5?q.rhythmError:q.say?(examMode?'Zapsáno.':'Nevadí. Za chvíli se k tomu vrátíš.'):q.sing?'Zapsáno. Řešení uvidíš na konci.':examMode?'Správně je <b>'+q.ans+'</b>.':'Zkus to ještě jednou s nápovědou.'
     $('#answers').hidden=true
+    if($('#test .say')) $('#test .say').hidden=true
     $('#coach').hidden=true
     const feedback=$('#feedback')
     feedback.className=right?'ok':'warn'
@@ -164,5 +201,5 @@ const Study=(()=>{
       go(cursor+1)
     },detail?feedbackTime.detail:feedbackTime.simple)
   }
-  return {begin,start,go,step,answer,setLevel,finish,solution,sung:()=>finishSinging()}
+  return {begin,start,go,step,answer,setLevel,finish,solution,reveal,rate}
 })()

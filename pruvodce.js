@@ -14,7 +14,7 @@ const Guide=(()=>{
     'Zazpívej jednotlivé tóny souzvuku',
     'Zazpívej vrchní, nebo spodní melodii',
     'Zazpívej zpaměti krátkou melodii',
-    'Zazpívej melodii od jiného tónu',
+    'Zazpívej písničku od jiného tónu',
     'Nauč se značky a italské názvy',
     'Nauč se devět italských temp',
     'Nauč se hlasy a názvy seskupení',
@@ -83,7 +83,7 @@ const Guide=(()=>{
     show(0,false)
   }
   function tabs(){
-    const names=idx===17?['Začátek','Kvíz','Ústní nácvik']:['Výklad','Procvičování','U zkoušky']
+    const names=idx===17?['Začátek','Nanečisto','Ústní nácvik']:['Výklad','Procvičování','U zkoušky']
     const order=idx===17?[0,2,1]:[0,1,2]
     return '<nav class="stepTabs" aria-label="Části lekce">'+order.map((k,j)=>
       '<button '+(stage===k?'aria-current="step"':'')+' onclick="Guide.show('+k+')"><span>'+(j+1)+'</span>'+names[k]+'</button>').join('')+'</nav>'
@@ -95,16 +95,15 @@ const Guide=(()=>{
   function explanation(){
     if(idx===17) return '<h2>Ústní nácvik</h2><p>Projdeš si zadání ze všech pěti okruhů. Na teorii odpovídej nahlas, rytmus vytleskej a tóny zazpívej. Pak si otevři řešení a porovnej ho se svou odpovědí. Nic se tu neznámkuje.</p>'+
       btn('Začít ústní nácvik','Guide.show(2)','go')+
-      '<h2>Kvíz</h2><p>'+L[17][2]+' Otázku můžeš přeskočit a vrátit se k ní před koncem. Hotovou odpověď už změnit nejde.</p>'+
-      btn('Začít kvíz','Guide.practice()')+film()
-    if(idx===7) return '<section id="major"></section>'+film()
+      '<h2>Zkouška nanečisto</h2><p>'+L[17][2]+' Otázku můžeš přeskočit a vrátit se k ní před koncem. Hotovou odpověď už změnit nejde.</p>'+
+      btn('Začít zkoušku nanečisto','Guide.practice()')+film()
     return '<h2>Co potřebuješ vědět</h2>'+L[idx][2].split('\n').map(p=>'<p>'+p+'</p>').join('')+
-      Noty.intro(idx)+Noty.exampleRows(idx,listen)+film()+
+      (idx===7?'<section id="major">'+Major.view(0)+'</section>':Noty.intro(idx)+Noty.exampleRows(idx,listen))+film()+
       '<div class="advance">'+btn('Začít procvičovat →','Guide.practice()','go')+'</div>'
   }
   function show(k,move=true){
     if(waiting||stage===k) return
-    Chords.stop();Major.stop();Rhythm.stop();Sing.stop();silence()
+    Chords.stop();Rhythm.stop();Sing.stop();silence()
     stage=k
     const box=$('#guide')
     box.hidden=k!==0
@@ -113,10 +112,7 @@ const Guide=(()=>{
     $('#stages').innerHTML=tabs()
     if(k===2) HDU.show()
     else if(k===1) Study.start()
-    else if(!box.innerHTML){
-      box.innerHTML=HDU.context(idx)+explanation()
-      if(idx===7) Major.show(0,0,false)
-    }else if(idx===7) Major.resume()
+    else if(!box.innerHTML) box.innerHTML=HDU.context(idx)+explanation()
     if(move) $('#stages').scrollIntoView({block:'start'})
   }
   return {start,show,practice:()=>show(1),lock,unlock,goals,reflect,location,pitches}

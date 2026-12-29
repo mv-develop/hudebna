@@ -24,8 +24,14 @@ function detectPitch(samples,rate){
 }
 
 // Follow the wanted tones one by one. Only a held tone counts, slides do not.
+// `quick` follows a song at a natural pace: shorter tones count, a few may be
+// swallowed, and a longer pause means starting over.
 class SungTones {
-  constructor(targets){
+  constructor(targets,quick=false){
+    this.quick=quick
+    this.hold=quick?170:300
+    this.near=quick?.6:.5
+    this.skipped=0
     this.targets=targets
     this.at=0
     this.missed=new Set()
@@ -40,6 +46,11 @@ class SungTones {
   push(time,pitch){
     if(pitch==null){
       if(time-this.last>140){this.frames=[];this.fresh=true}
+      if(this.quick&&this.at&&time-this.last>1300){
+        const stopped=this.at
+        this.at=this.skipped=0
+        return {state:'restart',stopped}
+      }
       return {state:'quiet'}
     }
     this.last=time
@@ -50,11 +61,15 @@ class SungTones {
       const part=this.frames.filter(f=>time-f[0]<=span).map(f=>SungTones.offset(f[1],pitch)).sort((a,b)=>a-b)
       return {value:pitch+part[part.length>>1],spread:part.at(-1)-part[0],full:time-this.frames[0][0]>=span*.85}
     }
-    const short=middle(300),long=middle(450)
+    const short=middle(this.hold),long=middle(450)
     const offset=SungTones.offset(middle(130).value,target)
     // The finished tone may still sound before the voice moves on.
     if(previous!=null&&!this.fresh&&Math.abs(SungTones.offset(short.value,previous))<=.6) return {state:'next'}
-    if(short.full&&short.spread<=1.5&&Math.abs(SungTones.offset(short.value,target))<=.5){
+    const steady=short.full&&short.spread<=1.5,close=to=>Math.abs(SungTones.offset(short.value,to))<=this.near
+    const later=this.quick&&this.at&&this.skipped<Math.floor(this.targets.length/4)&&this.at+1<this.targets.length
+    const skip=steady&&!close(target)&&later&&close(this.targets[this.at+1])
+    if(steady&&(close(target)||skip)){
+      if(skip){this.skipped++;this.missed.add(this.at++)}
       this.at++
       this.frames=[]
       this.fresh=false
@@ -72,11 +87,12 @@ class SungTones {
 const Sing=(()=>{
   let root=null,task=null,mic=null,revision=0,timeout,loop
   const part=name=>root?.querySelector('.'+name)
-  // Draw the panel. `done` receives the number of tones sung right at first try.
-  function mount(selector,targets,labels,done){
+  // Draw the panel. `done` receives the number of tones sung right at first try,
+  // `missed` is called when a wrong tone was held.
+  function mount(selector,targets,labels,{done,missed,quick=false}={}){
     stop()
     root=$(selector)
-    task={targets,labels,done}
+    task={targets,labels,done,missed,quick}
     root.className='sing'
     root.innerHTML='<div class="singTones">'+targets.map((_,j)=>'<span>'+(j+1)+'</span>').join('')+'</div>'+
       '<div class="gauge" aria-hidden="true" hidden><i></i><b></b><span>níž</span><span>správně</span><span>výš</span></div>'+
@@ -146,9 +162,9 @@ const Sing=(()=>{
   }
   function follow(analyser,rate,token){
     const samples=new Float32Array(analyser.fftSize)
-    const singer=new SungTones(task.targets)
+    const singer=new SungTones(task.targets,task.quick)
     const count=task.targets.length
-    const ask=()=>count===1?'Teď zpívej a tón chvíli drž.':'Zpívej '+(singer.at+1)+'. tón a chvíli ho drž.'
+    const ask=()=>task.quick?'Zpívej plynule, vlastním tempem.':count===1?'Teď zpívej a tón chvíli drž.':'Zpívej '+(singer.at+1)+'. tón a chvíli ho drž.'
     const quiet=()=>{
       clearTimeout(timeout)
       timeout=setTimeout(()=>stop('Neslyším tě. Zkus to blíž k mikrofonu.'),15000)
@@ -166,15 +182,24 @@ const Sing=(()=>{
       const pitch=detectPitch(samples,rate)
       if(pitch!=null) quiet()
       const at=singer.at
-      const {state,offset}=singer.push(now,pitch)
-      needle(state==='quiet'||state==='next'?null:offset)
+      const {state,offset,stopped}=singer.push(now,pitch)
+      needle(state==='quiet'||state==='next'||state==='restart'?null:offset)
+      const chips=[...root.querySelectorAll('.singTones>span')]
+      if(state==='restart'){
+        chips.forEach((el,j)=>{el.className='';el.textContent=j+1})
+        hint('Zastavilo se to u '+(stopped+1)+'. tónu. Zazpívej to znovu od začátku.','low')
+        task.missed?.()
+      }
       if(state==='miss'){
+        task.missed?.()
         hint(Math.abs(offset)>4.5?'To je hodně jiný tón. Poslechni si zadání znovu.':offset>0?'Zpíváš výš. Zkus to níž.':'Zpíváš níž. Zkus to výš.',offset>0?'high':'low')
       }
       if(state==='hit'||state==='done'){
-        const chip=root.querySelectorAll('.singTones>span')[at]
-        chip.className='sung'
-        chip.innerHTML='✓ '+task.labels[at]
+        const until=state==='done'?count:singer.at
+        for(let j=at;j<until;j++){
+          chips[j].className='sung'
+          chips[j].innerHTML='✓ '+task.labels[j]
+        }
         hint(ask(),'ok')
       }
       if(state==='done'){

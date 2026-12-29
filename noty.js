@@ -197,15 +197,8 @@ const Noty = (() => {
     if(i===6) return '<div class="keyPair">'+[['Půltón z [e¹] na [f¹]',[4,5]],['Celý tón z [c¹] na [d¹], [cis] přeskočíš',[0,2]]].map(([title,ns])=>'<figure>'+piano(false,ns,true)+'<figcaption>'+text(title)+'</figcaption></figure>').join('')+'</div>'
     if(i===8) return Chords.lesson()
     if(i===11) return group(sample('Vrchní melodie klesá, spodní stoupá',duet()))
-    if(i===13) return group(sample('Původní melodie',run(3,5)),sample('O celý tón výš',sequence([4,5,6],['d¹','e¹','fis¹'],0,{2:'sharp'})))
+    if(i===13) return Songs.catalogue()
     return ''
-  }
-  function option(i,value){
-    if(i===1||i===2||(i===6&&['fis','b','es','cis'].includes(value))) return name(value)
-    if(i!==7) return value
-    if(value.endsWith(' dur')) return name(value)
-    const index=scales.findIndex((_,j)=>key(j)===value)
-    return keyStaff(index)
   }
   function duet(){
     return staff(16,[0,1,2].map(j=>{
@@ -214,5 +207,5 @@ const Noty = (() => {
       return ledger(x,y)+sign('black',x,y,true)+line(x-.53,y+.16,x-.53,y+3.45)+tone(x,2+j*.5,4,'',false,-1.5+j*.5)
     }).join(''),'Dvě současné melodie',16,-2,9)
   }
-  return {pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,option,name,text,bar,repeats,altered,keySignature:keyStaff}
+  return {pitch,diagram,italian,sequence,scaleStaff,exampleRows,intro,name,text,bar,repeats,altered,keySignature:keyStaff}
 })()

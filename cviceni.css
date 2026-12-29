@@ -112,3 +112,15 @@ footer .plain{font-size:inherit;padding:4px 0}
 .together{white-space:nowrap}
 .contrast{background:#f8f6ff;border:1px solid #e4dff4;border-radius:16px;padding:14px 16px;margin:14px 0}
 .contrast p{margin:4px 0 10px}
+.say{border:1px solid #e4dff4;border-radius:16px;background:#f8f6ff;padding:16px;margin:16px 0}
+.say[hidden]{display:none}
+.say p{margin:0 0 12px}
+.say>.go{width:100%}
+.answer{font:normal 1.45rem/1.6 Georgia;margin:6px 0 10px;color:#2f2554}
+.say .score{display:block;margin:10px 0 0}
+.lyrics{font:italic 1.25rem/1.5 Georgia;color:#42238a;margin:4px 0 16px}
+#afterMiss{margin:12px 0}
+#afterMiss[hidden]{display:none}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:14px 0 22px}
+.songs button{text-align:left;font-size:.9rem;padding:10px 12px}
+#oral>.replay{margin:12px 0}

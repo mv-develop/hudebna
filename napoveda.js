@@ -14,7 +14,7 @@ const Help=(()=>{
     'Pusť si souzvuk několikrát. Nejsnáz uslyšíš vrchní tón, potom spodní. Prostřední hledej nakonec. Tón si nejdřív představ, pak ho zazpívej.',
     'Zachyť první tón melodie, kterou máš zpívat, a jdi jen za ní. Když tě druhá melodie ruší, pusť si zadání ještě jednou a sleduj zase jen tu svou.',
     'Nejdřív si řekni, kudy melodie jde, jestli nahoru, nebo dolů. Zazpívej první dva tóny, potom přidávej další.',
-    'Zazpívej si nejdřív původní melodii. Pak zazpívej nový tón a pokračuj stejnými kroky. Kde šla melodie nahoru, jdi nahoru o stejný kus.',
+    'Nejdřív si písničku zazpívej tak, jak ji znáš. Pak poslouchej nový tón, představ si na něm první slabiku a teprve potom začni.',
     'Piano znamená slabě, forte silně a mezzo středně. Dvě stejná písmena znamenají „velmi“. Rozevírající se značka zesiluje, zavírající se zeslabuje.',
     'Od nejpomalejšího po nejrychlejší jdou takhle: grave, largo, lento, adagio, andante, allegretto, allegro, vivace, presto.',
     'Ženské hlasy jsou od nejvyššího soprán, mezzosoprán a alt. Mužské tenor, baryton a bas. U ostatních slov jde o počet lidí.'
@@ -56,8 +56,9 @@ const Help=(()=>{
       return HDU.counts(on)+btn('▶ Pomalu','Rhythm.slowDemo('+JSON.stringify(on)+')')
     }
     if(!a.length) return ''
+    if(x.say) return hear('Melodie',x.melody)
     let buttons=hear('Zadání',audio)
-    if(x.sing) return '<div class="replay">'+buttons+hear('Řešení',line(x.sing))+'</div><p>Na klaviatuře si můžeš tóny zkontrolovat.</p>'+piano()
+    if(x.sing) return '<div class="replay">'+buttons+hear('Řešení',x.melody??line(x.sing))+'</div><p>Na klaviatuře si můžeš tóny zkontrolovat.</p>'+piano()
     if(i>=8&&i<=10) buttons+=hear('Zdola',line(c))+hear('Shora',line(c.slice().reverse()))
     if(i===8) buttons+=versions(x)
     if(i===11) buttons+=hear('Spodní hlas',line(a.slice(0,3)))+hear('Vrchní hlas',line(a.slice(3,6)))+hear('Po pauze',line(a.slice(6)))
@@ -73,7 +74,7 @@ const Help=(()=>{
     return '<div class="contrast"><b>V čem je rozdíl?</b><p>Pusť si stejný akord v obou podobách. Mění se jen prostřední tón.</p><div class="replay">'+versions(x)+'</div></div>'
   }
   function solution(x){
-    return '<p>'+Noty.text(x.why)+'</p>'+listen(x)+(x.i===5||x.sing?'':'<div class="worked">Řešení · '+x.ans+'</div>')
+    return (x.say?'<p><b>'+Noty.text(x.say)+'</b></p>':'')+'<p>'+Noty.text(x.why)+'</p>'+listen(x)+(x.i===5||x.sing||x.say?'':'<div class="worked">Řešení · '+x.ans+'</div>')
   }
   function coach(x,opened=false){
     return '<details class="tip" '+(opened?'open':'')+'><summary>Jak na to?</summary><p>'+Noty.text(x.hint??hints[x.i])+'</p>'+
@@ -81,7 +82,7 @@ const Help=(()=>{
   }
   function review(x,j){
     return '<details class="tip"><summary>'+(x.solved?'':'Přeskočeno · ')+L[x.i][0]+'</summary><b>'+x.t+'</b>'+(x.i===5?'':x.visual)+
-      (!x.solved?'':x.i===5?'<p>'+x.rhythmError+'</p>':'<div>Tvá volba · '+x.chosen+'</div>')+solution(x)+
+      (!x.solved||x.sing||x.say?'':x.i===5?'<p>'+x.rhythmError+'</p>':'<div>Tvá volba · '+x.chosen+'</div>')+solution(x)+
       btn('Vrátit se k výkladu','openL('+x.i+')')+'</details>'
   }
   return {coach,review,contrast,label,fact}
