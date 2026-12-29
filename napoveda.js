@@ -9,7 +9,7 @@ const Help=(()=>{
     'Počítej nahlas „raz a dva a tři a čtyři a“ a všímej si, na kterých slabikách zazní tlesknutí. Začni v pomalém tempu.',
     'Křížek zvyšuje, na klaviatuře jdeš o klávesu doprava. Béčko snižuje, jdeš o klávesu doleva. Odrážka křížek nebo béčko zruší.',
     '[C dur] nemá nic, [G dur] má jeden křížek [fis] a [F dur] jedno béčko [b]. Křížky přibývají v pořadí stupnic [G], [D], [A], [E], [H], [Fis], [Cis]. Béčka v pořadí [F], [B], [Es], [As], [Des], [Ges], [Ces].',
-    'Pusť si neznámý akord se vzorem dur a potom se vzorem moll. Jednou uslyšíš dvakrát totéž a to je odpověď.',
+    'Poslechni si akord a řekni si, jestli zní spíš vesele, nebo smutně. Když si nejsi jistá, zazpívej si spodní a prostřední tón. V dur jsou od sebe dál, v moll blíž.',
     'Najdi v souzvuku nejnižší a nejvyšší tón. Pokud mezi nimi slyšíš ještě jeden, jsou tři.',
     'Pusť si souzvuk několikrát. Nejsnáz uslyšíš vrchní tón, potom spodní. Prostřední hledej nakonec. Tón si nejdřív představ, pak ho zazpívej.',
     'Zachyť první tón melodie, kterou máš zpívat, a jdi jen za ní. Když tě druhá melodie ruší, pusť si zadání ještě jednou a sleduj zase jen tu svou.',
@@ -59,9 +59,18 @@ const Help=(()=>{
     let buttons=hear('Zadání',audio)
     if(x.sing) return '<div class="replay">'+buttons+hear('Řešení',line(x.sing))+'</div><p>Na klaviatuře si můžeš tóny zkontrolovat.</p>'+piano()
     if(i>=8&&i<=10) buttons+=hear('Zdola',line(c))+hear('Shora',line(c.slice().reverse()))
+    if(i===8) buttons+=versions(x)
     if(i===11) buttons+=hear('Spodní hlas',line(a.slice(0,3)))+hear('Vrchní hlas',line(a.slice(3,6)))+hear('Po pauze',line(a.slice(6)))
     if(i===12||i===13) buttons+=hear('První melodie',audio.slice(0,3))+hear('Druhá melodie',audio.slice(3).map(([v,t])=>[v,+(t-audio[3][1]).toFixed(2)]))
     return '<div class="replay">'+buttons+'</div>'
+  }
+  // The same chord in both versions, offered once the learner has answered.
+  function versions(x){
+    const form=(name,third)=>hear(name,[0,third,7].map(n=>[x.c[0]+n,0]))
+    return form('Tenhle akord jako dur',4)+form('Tenhle akord jako moll',3)
+  }
+  function contrast(x){
+    return '<div class="contrast"><b>V čem je rozdíl?</b><p>Pusť si stejný akord v obou podobách. Mění se jen prostřední tón.</p><div class="replay">'+versions(x)+'</div></div>'
   }
   function solution(x){
     return '<p>'+Noty.text(x.why)+'</p>'+listen(x)+(x.i===5||x.sing?'':'<div class="worked">Řešení · '+x.ans+'</div>')
@@ -75,5 +84,5 @@ const Help=(()=>{
       (!x.solved?'':x.i===5?'<p>'+x.rhythmError+'</p>':'<div>Tvá volba · '+x.chosen+'</div>')+solution(x)+
       btn('Vrátit se k výkladu','openL('+x.i+')')+'</details>'
   }
-  return {coach,review,label,fact}
+  return {coach,review,contrast,label,fact}
 })()

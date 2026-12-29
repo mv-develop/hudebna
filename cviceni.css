@@ -110,3 +110,5 @@ footer .plain{font-size:inherit;padding:4px 0}
 .gap b{display:inline-block;min-width:2.2em;border:1px dashed #8b75cf;border-radius:8px;color:#42238a}
 #answers .score{display:block;margin:auto}
 .together{white-space:nowrap}
+.contrast{background:#f8f6ff;border:1px solid #e4dff4;border-radius:16px;padding:14px 16px;margin:14px 0}
+.contrast p{margin:4px 0 10px}

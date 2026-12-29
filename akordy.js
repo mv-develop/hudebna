@@ -22,22 +22,6 @@ const Chords=(()=>{
     </div>
     <div id="demoNow" class="nowPlaying" role="status"></div>`
   }
-  function exercise(ok){
-    const advice=ok<2?'Pusť si neznámý akord. Potom ho porovnej s oběma vzory. Ten, který zní stejně, je správná odpověď.':
-        ok===2?'Oba vzory začínají na stejném tónu jako neznámý akord, takže je můžeš přímo porovnat. Všímej si hlavně prostředního tónu.':
-        'Zkus odpovědět hned po poslechu. Když si nejsi jistá, otevři si porovnání se vzorem.'
-    return `<div class="chordTask">
-      <p>${advice}</p>
-      <button class="go" onclick="Chords.compare()">▶ Neznámý akord</button>
-      <details ${ok<3?'open':''}><summary>Porovnat se vzorem</summary>
-        <p>Nejdřív zazní vzor, potom neznámý akord. Poslouchej, jestli jsou stejné.</p>
-        <div class="chordRow"><button onclick="Chords.compare('dur')">▶ Vzor dur a neznámý akord</button>
-          <button onclick="Chords.compare('moll')">▶ Vzor moll a neznámý akord</button></div>
-      </details>
-      <div class="nowPlaying" id="compareNow" role="status"></div>
-      <b>Moje odpověď</b>
-    </div>`
-  }
   const tones=(root,type)=>[root,root+(type==='dur'?4:3),root+7]
   async function play(id,parts){
     stop()
@@ -65,11 +49,5 @@ const Chords=(()=>{
   function demo(type){
     return play('#demoNow',[{notes:tones(0,type),at:0,label:type==='dur'?'Dur':'Moll',highlight:'#'+type+'Demo'}])
   }
-  function compare(type){
-    if(locked || idx!==8) return
-    const parts=type?[{notes:tones(q.c[0],type),at:0,label:'Vzor · '+type}]:[]
-    parts.push({notes:q.c,at:type?1.55:0,label:'Neznámý akord'})
-    return play('#compareNow',parts)
-  }
-  return {lesson,exercise,stop,demo,compare}
+  return {lesson,stop,demo}
 })()

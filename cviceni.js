@@ -11,7 +11,7 @@ const Study=(()=>{
     ['Pomalu, tři nebo čtyři údery','Pomalu, čtyři nebo pět úderů','Rychleji, pět nebo šest úderů'],
     ['Půltóny a celé tóny na klaviatuře','Křížek, béčko, odrážka a názvy tónů','Všechno dohromady'],
     ['[C dur], [G dur] a [F dur]','Navíc [D dur] a [B dur]','Všech 15 durových stupnic'],
-    ['Akordy od bílých kláves, se vzorem k porovnání','Akordy i od černých kláves, se vzorem k porovnání','Akordy i od černých kláves, vzor si otevřeš jen v nouzi'],
+    ['Akordy od bílých kláves, můžeš si je pustit i po tónech','Akordy i od černých kláves, můžeš si je pustit i po tónech','Akordy i od černých kláves, zazní jen najednou'],
     ['Durové souzvuky, tóny si můžeš pustit i po jednom','Durové i mollové, tóny si můžeš pustit i po jednom','Všechny souzvuky, tóny zazní jen najednou'],
     ['Dva tóny, můžeš si je pustit i po jednom','Tři tóny, můžeš si je pustit i po jednom','Dva nebo tři tóny, zazní jen najednou'],
     ['Melodie daleko od sebe, můžeš si je pustit zvlášť','Melodie blíž u sebe, pomalu','Melodie blíž u sebe, rychleji'],
@@ -82,7 +82,7 @@ const Study=(()=>{
     const m=S.marks[idx]
     const head=examMode?HDU.taskHead('Otázka',round,10,HDU.area(i),j=>items[j].solved,10,cursor):
       HDU.taskHead('Úloha',round,0,done(idx)?'✓ Lekce splněna':'Správně '+m.ok+' z 5',j=>done(idx)||j<m.ok,5)
-    const listen=audio.length&&i!==5&&(idx!==8||locked)?'<div class="replay">'+btn('▶ Přehrát','sound(q.audio)','go')+extra+'</div>':''
+    const listen=audio.length&&i!==5?'<div class="replay">'+btn('▶ Přehrát','sound(q.audio)','go')+extra+'</div>':''
     let work=''
     if(locked){
       work='<div class="past">Už jsi odpověděla.'+(i===5||q.sing?'':' Tvoje volba · '+q.chosen)+'</div>'+(examMode?'':Help.coach(q))
@@ -95,7 +95,7 @@ const Study=(()=>{
     $('#test').innerHTML=(examMode?'':'<div id="levels">'+levels()+'</div>')+
       head+'<h2>'+t.replace(/(<span class="pitch-name">[^<]*<\/span>)([?.,])/g,'<span class="together">$1$2</span>')+'</h2>'+
       (examMode||locked||!(q.how??instructions[i])?'':'<p class="doThis">'+Noty.text(q.how??instructions[i])+'</p>')+
-      (locked&&(i===5||idx===8)?'':visual)+listen+work+nav()
+      (locked&&i===5?'':visual)+listen+(i===8&&q.tried&&!examMode?Help.contrast(q):'')+work+nav()
     if(i===5&&!locked) Rhythm.draw()
     if(q.sing&&!locked) Sing.mount('#singTest',q.sing,q.names.map(Noty.text),finishSinging)
     if(move) $('#test').scrollIntoView({block:'start'})

@@ -304,7 +304,8 @@ const Tasks=(()=>{
       let c,major
       do{major=Math.random()<.5;const root=between(-5,16);c=[root,root+(major?4:3),root+7]}while(!level&&!whites.includes((c[0]+12)%12))
       const names=spell(c,[0,2,4])
-      return {key:c.join(),t:'Jaký akord slyšíš?',c,audio:row(c,0),ans:major?'dur':'moll',opts:['dur','moll'],visual:exam?'':Chords.exercise(level*2),
+      return {key:c.join(),t:'Jaký akord slyšíš?',c,audio:row(c,0),ans:major?'dur':'moll',opts:['dur','moll'],how:'Zazní akord. Vyber, jestli je durový, nebo mollový.',
+        extra:!exam&&level<2?btn('▶ Po jednotlivých tónech','sound(q.c.map((n,j)=>[n,j*.72]))'):'',
         why:'Zazněly tóny '+names.join(' ')+'. Mezi spodním a prostředním jsou '+(major?'čtyři':'tři')+' půltóny, proto je to '+(major?'dur':'moll')+'.'}
     }}),
     9:level=>({count:()=>{

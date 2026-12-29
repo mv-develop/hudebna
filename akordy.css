@@ -7,17 +7,10 @@
 .moods em{margin-top:auto;font-size:.95rem}
 .moods button:hover,.moods button.chordPlaying{border-color:currentColor}
 .moods button.chordPlaying{box-shadow:0 0 0 3px #8f7fee33}
-.chordRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.chordTask details{border-radius:16px;background:#f6f3ff;padding:14px 18px}
-.chordTask summary{font-size:1rem;font-weight:600;color:#463393}
-.chordTask .chordRow button{flex:auto}
-.chordTask .go{width:100%}
 .nowPlaying{min-height:1.6em;color:#493297;font-weight:600}
-.chordTask .nowPlaying{margin-bottom:10px}
 @media(max-width:550px){
  .moods{grid-template-columns:1fr;gap:10px}
  .moods button{padding:14px;gap:4px;display:grid;grid-template-columns:1fr auto;align-items:center}
  .moods button strong{font-size:1.3rem}
  .moods span,.moods em{grid-column:1/-1}
- .chordTask details{padding:12px}
 }
