@@ -5,17 +5,20 @@
 .examMap>summary b{display:block;font:normal 1.6rem/1.2 Georgia;margin-top:4px}
 .topic{border-top:1px solid #e6e2ed;padding:12px 0;margin:0}
 .topic summary{font-size:1rem;color:#352771}
-.topic small,.examLink summary b,.examSteps small{display:block}
+.topic small,.examSteps small{display:block}
 .requirement{display:grid;grid-template-columns:1fr minmax(180px,34%);gap:18px;margin:10px 0;padding:14px;background:#f8f6ff;border-radius:13px;font-size:.95rem;align-items:center}
 .requirement button{display:block;width:100%;font-size:.92rem;padding:9px}
 .requirement .outline{margin-top:5px}
 .requirement b{display:block;margin-bottom:4px}
 .source{font-size:.93rem;color:#554e6a}
-.examLink{margin:-6px 0 16px;padding:10px 14px;border-left:4px solid #9acc63;border-radius:0 12px 12px 0;background:#f4f9eb}
-.examLink>summary{font-size:.9rem;color:#46543b}
-.examLink b{font-size:1rem;color:#303d27;display:block}
-.examLink[open] summary{margin-bottom:10px}
-.examLink button{margin-top:5px}
+.why{margin:-6px 0 18px;padding:14px 18px;border-left:4px solid #9acc63;border-radius:0 12px 12px 0;background:#f4f9eb;color:#303d27}
+.why small{color:#46543b}
+.why>b{display:block;font-size:1.1rem}
+#lesson .why p{margin:5px 0 10px;max-width:68ch}
+.why strong{font:inherit;font-weight:700}
+.why details{margin:0}
+.why summary{font-size:.95rem;color:#46543b}
+.why button{margin-top:5px}
 #oral{scroll-margin:20px}
 .oralTop,.levelRow,.levelWhy,.stepNav,.ways,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .oralTop,.levelRow,.levelWhy,.stepNav{justify-content:space-between}

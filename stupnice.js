@@ -82,7 +82,7 @@ const Major = (() => {
   function compare(){
     const examples=[
       [],
-      [['Půltón · [e] a [f]',[4,5]],['Celý tón · [c] a [d]',[0,2]],['Přes černou',[0,1,2]]],
+      [['Půltón · [e] a [f]',[4,5]],['Celý tón · [c] a [d]',[0,2]]],
       [['S bílou klávesou',[16,17,19]],['S černou klávesou',[16,18,19]]],
       [['S bílou klávesou',[5,7,9,11]],['S černou klávesou',[5,7,9,10]]],
       [['První křížek',[5,6]],['Druhý křížek',[12,13]]],
@@ -101,7 +101,7 @@ const Major = (() => {
     const [title,intro,explanation]=instructions[page]
     const notes=data.notes
     const labels=notes.map(n=>n.label)
-    const steps=page===1?'<div class="scaleGaps">'+[2,2,1,2,2,2,1].map(n=>'<span class="'+(n===1?'smallGap':'')+'">'+n+'</span>').join('')+'</div><small>Čísla mezi tóny udávají počet půltónů.</small>':''
+    const steps=page===1?'<div class="scaleGaps">'+[2,2,1,2,2,2,1].map(n=>'<span class="'+(n===1?'smallGap':'')+'">'+n+'</span>').join('')+'</div><small>1 je půltón, 2 je celý tón.</small>':''
     const link=page===5?'Procvičovat':pages[page+1]
     $('#major').innerHTML=`
       <div class="scaleSteps" aria-label="Kroky lekce">${pages.map((p,j)=>`<button onclick="Major.show(${j})" ${page===j?'aria-current="step"':''}>${j+1}. ${p}</button>`).join('')}</div>

@@ -49,11 +49,33 @@ const HDU=(()=>{
     '<p class="source">Okruhy odpovídají požadavkům školy pro 2. etapu. Konkrétní příklady jsou cvičné, u zkoušky budou jiné.</p>'+
     '<a href="https://prazskakonzervator.cz/pro-uchazece/" target="_blank" rel="noopener">Požadavky Pražské konzervatoře ↗</a></details>'
   }
+  // Shown before every lesson: why it matters and what it builds on.
+  const purpose=[
+    'Zopakovat zahraný tón je přímo v požadavcích. Nejdřív proto potřebuješ slyšet, jestli je jiný tón výš, níž, nebo stejně. Když to poznáš, umíš se rychle opravit. Stejnou dovednost využiješ u souzvuků a melodií v lekcích 10 až 14.',
+    'Názvy not jsou přímo v požadavcích. Zkouška je ústní, takže je musíš umět přečíst a říct nahlas. Začneš notami na osnově, protože se vyskytují nejčastěji. Budeš je potřebovat i u stupnic v lekci 8.',
+    'Požadavky určují přesný rozsah not, od malého [g] po [c³]. Noty na osnově už znáš z lekce 2. Tady přidáš ty pod ní a nad ní a budeš umět celý požadovaný rozsah.',
+    'Hodnoty not a pomlky jsou přímo v požadavcích. Jsou také základem rytmu. Když víš, kolik dob nota trvá, porozumíš taktům v lekci 5 a snáz si rozpočítáš rytmus v lekci 6.',
+    'Označení taktů a repetice jsou přímo v požadavcích. Navazují na délky not z lekce 4. Takt ti řekne, do kolika máš počítat a kde je důraz. To ti pomůže i s rytmem v lekci 6.',
+    'Zopakovat rytmus je přímo v požadavcích. Noty k tomu nepotřebuješ, rozhoduje sluch a paměť. Naučíš se rytmus rozpočítat, aby sis ho zapamatovala přesně. Hodí se to i u melodií v lekci 13.',
+    'Tahle lekce není samostatný požadavek ke zkoušce. Je to příprava na durové stupnice v lekci 8, které v požadavcích jsou. Každá durová stupnice je složená z půltónů a celých tónů. Když je poznáš, dokážeš si stupnici odvodit a nemusíš se ji učit zpaměti. Půltón navíc rozhoduje o tom, jestli je akord dur, nebo moll.',
+    'Durové stupnice jsou přímo v požadavcích. Využiješ tu půltóny, křížky a béčka z lekce 7. Všechny durové stupnice mají stejnou stavbu. Když ji pochopíš na [C dur], dokážeš odvodit i ostatní.',
+    'Rozlišit dur a moll sluchem je přímo v požadavcích. O rozdílu rozhoduje jediný tón posunutý o půltón, který znáš z lekce 7. Pro herečku je to užitečné i jinak. Dur a moll často určují náladu scény.',
+    'Poznat, jestli zní dva tóny, nebo tři, je přímo v požadavcích. Je to také první krok k lekci 11. Nejdřív musíš slyšet, kolik tónů v souzvuku je. Teprve potom je můžeš hledat po jednom.',
+    'Zopakovat tóny dvojzvuku a trojzvuku je přímo v požadavcích. Můžeš dostat za úkol všechny v určitém pořadí, nebo jen jeden z nich. Navazuje to na lekci 10. Tam jsi tóny počítala, tady je od sebe oddělíš.',
+    'Zopakovat vrchní, nebo spodní tóny dvojhlasu je přímo v požadavcích. Naučíš se soustředit na jednu melodii, i když zároveň zní druhá. To se ti bude hodit všude, kde hraje nebo zpívá víc lidí najednou.',
+    'Hudební paměť je samostatný okruh zkoušky. Máš zopakovat jednoduchou melodii a krátký motiv s rytmem. Tady se naučíš sledovat zvlášť tóny a zvlášť rytmus, aby ti při opakování nic neuteklo.',
+    'Tahle lekce je příprava. V požadavcích je píseň od různých tónů a její zpěv se v aplikaci netrénuje. Procvičíš si tu ale sluch. Poznáš, že melodie zůstává stejná, i když začne výš nebo níž.',
+    'Dynamická znaménka i způsob hry jsou přímo v požadavcích. Říkají, jak má hudba znít, podobně jako poznámky ve scénáři říkají, jak má znít replika. I na jevišti šeptáš, voláš, mluvíš plynule nebo úsečně.',
+    'Všech devět názvů temp je přímo v požadavcích. Tempo mění náladu hudby stejně, jako rychlost řeči a chůze mění postavu na jevišti. Když si ke slovu představíš pohyb, lépe si ho zapamatuješ.',
+    'Šest pěveckých hlasů a sedm názvů seskupení je přímo v požadavcích. Je to jen třináct slov, takže se je naučíš rychle. Setkáš se s nimi i v divadle, třeba při obsazování rolí v muzikálu.',
+    'Tady si vyzkoušíš všech pět okruhů dohromady. U zkoušky musíš umět přejít od rytmu ke sluchu a k teorii. Zjistíš, co už umíš a ke které lekci se ještě vrátit.'
+  ]
   function context(i){
-    if(i===17) return '<div class="examLink"><b>2. etapa HDU · Ústní zkouška</b>Vyber si ústní nácvik, nebo kvíz s deseti otázkami.</div>'
     const list=rows(i)
-    return '<details class="examLink"><summary>2. etapa HDU · '+area(i)+(list[0][3]?' · pomůcka':'')+'<b>'+title(i)+'</b></summary>'+
-      list.map(r=>'<p>'+Noty.text(r[2])+'</p>').join('')+btn('Vyzkoušet zadání','Guide.show(3)')+' '+btn('Všechny požadavky','HDU.overview()','outline')+'</details>'
+    return '<section class="why"><small>'+area(i)+'</small><b>K čemu je tahle lekce</b><p>'+Noty.text(purpose[i])+'</p>'+
+      (i===17?'':'<details><summary>'+(list[0][3]?'Jak souvisí se zkouškou':'Co přesně máš u zkoušky umět')+'</summary>'+
+      list.map(r=>'<p><strong>'+Noty.text(r[1])+'.</strong> '+Noty.text(r[2])+'</p>').join('')+
+      btn('Vyzkoušet zadání','Guide.show(3)')+' '+btn('Všechny požadavky','HDU.overview()','outline')+'</details>')+'</section>'
   }
   function overview(){home();$('#examMap').open=true;$('#examMap').scrollIntoView()}
   const taskStart={'Trojzvuk':4,'Melodie s rytmem':1,'Repetice':4,'Italské názvosloví · způsob hry':8,'Seskupení interpretů':6}

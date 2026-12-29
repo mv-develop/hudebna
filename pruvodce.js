@@ -63,15 +63,22 @@ const Guide=(()=>{
       const anchor=i===1&&!next?3:n<=3?3:n<10?5:13
       const path=Array.from({length:Math.abs(n-anchor)+1},(_,j)=>anchor+Math.sign(n-anchor)*j)
       const tip=path.length===1?'Od téhle noty se dobře počítají ostatní.':
-          'Od ['+note[anchor]+'] počítej '+(n>anchor?'nahoru':'dolů')+' po linkách a mezerách až k ['+note[n]+'].'
-      return item('['+note[n]+']',location(n)+'. '+tip,tones(path),Noty.pitch(n))
+        'Od ['+note[anchor]+'] počítej '+(n>anchor?'nahoru':'dolů')+'. '+path.map(k=>'['+note[k]+']').join(' ')
+      return {...item('['+note[n]+']',location(n)+'. '+tip,tones([n]),Noty.pitch(n)),marks:[pitches[n]]}
     })
+    const row=(name,why,ns)=>item(name,why,tones(ns),Noty.sequence(ns,ns.map(n=>note[n])))
+    if(i===1&&next) items.unshift(
+      row('Na linkách','Pět linek odspodu. Mezi sousedními linkami vždy jeden tón přeskočíš.',[5,7,9,11,13]),
+      row('V mezerách','Čtyři mezery odspodu. Také tady vždy jeden tón přeskočíš.',[6,8,10,12]))
+    if(i===2&&!next) items.unshift(
+      row('Pod osnovou','Od [c¹] dolů přes malé [h] a malé [a] až k malému [g].',[3,2,1,0]),
+      row('Nad osnovou','Od [f²] na horní lince nahoru až k [c³].',[13,14,15,16,17]))
     if(i===1) return next?
-      page('Noty na linkách a v mezerách','Na linkách leží odspodu [e¹], [g¹], [h¹], [d²] a [f²]. V mezerách leží odspodu [f¹], [a¹], [c²] a [e²]. Když se naučíš tyhle dvě řady, nemusíš každou notu odpočítávat.',items,'Bez dívání řekni nahlas noty na linkách odspodu. Pak noty v mezerách. Nakonec si je tady zkontroluj.'):
+      page('Noty na linkách a v mezerách','Na linkách leží odspodu [e¹], [g¹], [h¹], [d²] a [f²]. V mezerách leží odspodu [f¹], [a¹], [c²] a [e²]. Když se naučíš tyhle dvě řady, nemusíš každou notu odpočítávat.',items,'Pusť si „Na linkách“ a říkej názvy nahlas. Pak to samé zkus s „V mezerách“. Nakonec obě řady řekni zpaměti.'):
       page('Jak se čte osnova','Osnova má pět linek a počítají se odspodu. Nota leží buď na lince, nebo v mezeře mezi linkami. Čím výš leží, tím vyšší je tón. Číslice u názvu znamená oktávu. [c¹] se čte „c jednočárkované“, [c²] „c dvoučárkované“.',items,'Klepni postupně na [c¹], [d¹] a [e¹]. Každá další nota leží o jednu pozici výš. [c¹] má vlastní krátkou linku pod osnovou, [d¹] je těsně pod spodní linkou a [e¹] na spodní lince.',true)
     return next?
       page('Celý rozsah od malého [g] po [c³]','U zkoušky máš znát názvy všech těchhle not. Pod [c¹] leží malé [h], malé [a] a malé [g]. Nad horní linkou, kde je [f²], leží [g²], [a²], [h²] a [c³].',items,'Vyber si notu a řekni nahlas její název i s oktávou, třeba „malé a“ nebo „a dvoučárkované“. Tyhle dvě se jmenují podobně, ale jedna leží pod osnovou a druhá nad ní.'):
-      page('Noty pod osnovou a nad ní','Příliš vysoké a příliš nízké tóny se na osnovu nevejdou. Píšou se na krátké pomocné linky pod ní nebo nad ní. Pod [c¹] leží malé [h], [a] a [g]. Patří do malé oktávy a píšou se bez číslice.',items,'Klepni na [c¹] a pak na [h], [a] a [g]. Sleduj, jak nota klesá. Potom si projdi horní noty od [f²] po [c³].')
+      page('Noty pod osnovou a nad ní','Příliš vysoké a příliš nízké tóny se na osnovu nevejdou. Píšou se na krátké pomocné linky pod ní nebo nad ní. Pod [c¹] leží malé [h], [a] a [g]. Patří do malé oktávy a píšou se bez číslice.',items,'Pusť si „Pod osnovou“ a sleduj, jak noty klesají. Potom si pusť „Nad osnovou“. Názvy říkej nahlas. Jednotlivé noty si pak projdi po jedné.')
   }
   function lengths(next){
     const index=[2,1,0,3,4,5,6]
@@ -79,14 +86,17 @@ const Guide=(()=>{
       const [name,meaning]=pairs(3)[j], value=[4,2,1,.5,.25,3,1.5][j]
       const rest=next,unit=.68
       const why=['Prázdná hlavička bez nožky.','Prázdná hlavička s nožkou.','Plná hlavička s nožkou.','Jeden praporek. Za dobu se vejdou dvě.','Dva praporky. Za dobu se vejdou čtyři.','Dvě doby plus jedna za tečku.','Jedna doba plus půl doby za tečku.'][j]
-      const cells=rest?[beat('tón',7,unit,unit),beat('ticho',[],unit*value),beat('tón',7,unit)]:
-        value<1?Array.from({length:2/value},(_,k)=>beat(String(k+1),7,unit*value)):
-        Array.from({length:Math.ceil(value)},(_,k)=>beat(k===0?'hraj':k>=value-.5?'½':'drž',k===0?7:[],unit*Math.min(1,value-k),unit*value-.04))
+      // A low knock marks every beat, so that a length can be counted.
+      const knock=cell=>({...cell,pulse:true})
+      const parts=Array.from({length:Math.ceil(value)},(_,k)=>unit*Math.min(1,value-k))
+      const cells=rest?[knock(beat('tón',7,unit,unit)),...parts.map(span=>knock(beat('ticho',[],span))),{...beat('tón',7,unit),pulse:value>=1&&value%1===0}]:
+        value<1?Array.from({length:2/value},(_,k)=>({...beat(k%(1/value)?(value===.5?'a':'·'):String(1+k*value),7,unit*value),pulse:k%(1/value)===0})):
+        parts.map((span,k)=>knock(beat(k===0?'hraj':span<unit?'½':'drž',k===0?7:[],span,unit*value-.04)))
       const cue=rest?['Visí pod čtvrtou linkou odspodu. Celý takt je ticho.','Leží na třetí lince odspodu.','Má tvar zalomené čárky.','Má jeden háček.','Má dva háčky.','Tečka přidá jednu dobu ticha.','Tečka přidá půl doby ticha.'][j]:why
       return item(name,meaning+'. '+cue,cells,Noty.diagram(3,j,false,rest))
     })
-    return next?page('Pomlky','Pomlka znamená ticho. Trvá stejně dlouho jako nota se stejným názvem. V ukázce zazní tón, potom je ticho podle zvolené pomlky a pak zazní druhý tón.',examples,'Během ticha si v duchu počítej doby. Zkus tlesknout přesně ve chvíli, kdy se klavír znovu ozve.'):
-      page('Kolik dob trvá nota','Doba je jeden pravidelný úder, jako krok při chůzi. Čtvrťová nota trvá jednu dobu, půlová dvě a celá čtyři. Osminová a šestnáctinová jsou kratší než jedna doba.',examples,'Pravidelně klepej nohou. Pusť si čtvrťovou, půlovou a celou notu a počítej, kolik klepnutí každá trvá. Pak si pusť osminy. Na jedno klepnutí se vejdou dvě. Šestnáctin se vejdou čtyři.')
+    return next?page('Pomlky','Pomlka znamená ticho. Trvá stejně dlouho jako nota se stejným názvem. V ukázce zazní tón, potom je ticho podle zvolené pomlky a pak zazní druhý tón. Hluboké klepání udává doby.',examples,'Během ticha si v duchu počítej doby. Zkus tlesknout přesně ve chvíli, kdy se klavír znovu ozve.'):
+      page('Kolik dob trvá nota','Doba je jeden pravidelný úder, jako krok při chůzi. Čtvrťová nota trvá jednu dobu, půlová dvě a celá čtyři. Osminová a šestnáctinová jsou kratší než jedna doba. V ukázce udává doby hluboké klepání, vyšší tón je nota.',examples,'Pusť si čtvrťovou, půlovou a celou notu a počítej, kolik klepnutí každá trvá. Pak si pusť osminy. Na jedno klepnutí se vejdou dvě. Šestnáctin se vejdou čtyři.')
   }
   function meterPage(next){
     const items=['2/4','3/4','4/4','6/8'].map((name,j)=>{
@@ -146,7 +156,9 @@ const Guide=(()=>{
       item('Střídání','Zazní dva tóny, potom tři a znovu dva. Tři tóny zní plněji, ale ne hlasitěji.',[chord([0,7],'dva'),chord(triad,'tři'),chord([0,7],'dva')],'',minor)
     ],'Pusť si „Střídání“ se zavřenýma očima. Při každém souzvuku ukaž na prstech, kolik tónů slyšíš.',true)
     const items=next?triad.map((k,j)=>item(labels[j],['Nejnižší tón souzvuku.','Tón mezi spodním a vrchním.','Nejvyšší tón souzvuku.'][j],[chord(triad),beat(labels[j],k,1.2),pause(),...split])):
-      [item('Zdola','Zazní souzvuk a pak jeho tóny od nejnižšího po nejvyšší.',[chord(triad),...split]),item('Shora','Zazní souzvuk a pak jeho tóny od nejvyššího po nejnižší.',[chord(triad),...split.slice().reverse()])]
+      [[[0,7],[split[0],split[2]],'Dva tóny'],[triad,split,'Tři tóny']].flatMap(([keys,parts,name])=>[
+        item(name+' zdola','Zazní souzvuk a pak jeho tóny od nejnižšího po nejvyšší.',[chord(keys),...parts]),
+        item(name+' shora','Zazní souzvuk a pak jeho tóny od nejvyššího po nejnižší.',[chord(keys),...parts.slice().reverse()])])
     return page(next?'Jeden tón ze tří':'Tóny souzvuku po jednom',next?'U zkoušky můžeš dostat za úkol zopakovat jen spodní, jen prostřední, nebo jen vrchní tón. Vyber si jeden z nich. Zazní souzvuk, potom ten jeden tón a nakonec všechny tři zdola nahoru.':'U zkoušky uslyšíš souzvuk a máš zopakovat jeho tóny po jednom, zdola nahoru nebo shora dolů. Spodní tón leží na klaviatuře vlevo, vrchní vpravo.',items,next?'Pusť si ukázku a hned po souzvuku ji zastav. Najdi vybraný tón na klaviatuře. Potom si ukázku pusť celou a zkontroluj se.':'Pusť si ukázku a sleduj, které klávesy svítí. Pak zahraj stejné tóny ve stejném pořadí sama.',true)
   }
   function voices(next){
@@ -164,26 +176,28 @@ const Guide=(()=>{
       ],'Pusť si „Oba hlasy“ dvakrát. Poprvé sleduj jen spodní melodii, podruhé jen vrchní.')
   }
   function melody(i,next){
-    const trans=i===13, base=run([0,2,4],['[c]','[d]','[e]'])
-    const original=Noty.sequence([3,4,5],['c¹','d¹','e¹'])
+    const trans=i===13, uneven=i===12&&!next, spans=uneven?[1,.5,1]:[.7,.7,.7]
+    const base=[0,2,4].map((k,j)=>beat(['[c]','[d]','[e]'][j],k,spans[j]))
+    const original=Noty.sequence([3,4,5],['c¹','d¹','e¹'],0,{},uneven?[2,4,2]:[])
+    const both=(last,signs)=>Noty.sequence([3,4,5,4,5,6],['c¹','d¹','e¹','d¹','e¹',last],0,signs,[],3)
     const shifted=Noty.sequence([4,5,6],['d¹','e¹','fis¹'],0,{2:'sharp'})
     const alt=trans?run([2,4,6],['[d]','[e]','[fis]']):run([0,4,4],['[c]','[e]','[e]'])
     const compare=(cells)=>[...base,pause(.55),...cells]
     if(trans) return page(next?'Stejná, nebo trochu jiná?':'Stejná melodie od jiného tónu',next?'Obě druhé melodie začínají výš a jdou nahoru. Jen jedna je ale stejná jako ta první. Rozhoduje, jak daleko od sebe její tóny jsou.':'Stejná melodie může začít od jiného tónu. Celá pak zní výš nebo níž, ale vzdálenosti mezi tóny i rytmus zůstávají. Odborně se tomu říká transpozice.',next?[
-      item('Stejná','Všechny tři tóny jsou o dva půltóny výš. Vzdálenosti mezi nimi zůstaly stejné.',compare(alt),shifted),
-      item('Pozměněná','Z [e] na [f] je jen půltón. V první melodii byl na stejném místě celý tón.',compare(run([2,4,5],['[d]','[e]','[f]'])),Noty.sequence([4,5,6],['d¹','e¹','f¹']))
+      item('Stejná','Všechny tři tóny jsou o dva půltóny výš. Vzdálenosti mezi nimi zůstaly stejné.',compare(alt),both('fis¹',{5:'sharp'})),
+      item('Pozměněná','Z [e] na [f] je jen půltón. V první melodii byl na stejném místě celý tón.',compare(run([2,4,5],['[d]','[e]','[f]'])),both('f¹',{}))
     ]:[
       item('Od [c]','Z [c] na [d] je celý tón, z [d] na [e] také.',base,original),
       item('Od [d]','Z [d] na [e] je celý tón. Druhý krok musí být také celý tón, proto končí na [fis], ne na [f].',alt,shifted),
-      item('Obě verze','Nejdřív zazní melodie od [c], po pauze stejná od [d].',compare(alt))
-    ],next?'Zahraj [d], [e], [fis] a potom [d], [e], [f]. Která z nich zní jako začátek [c], [d], [e]?':'Zahraj na klaviatuře [c], [d], [e] a potom [d], [e], [fis]. Poslouchej, že je to stejná melodie, jen o kousek výš.',true)
+      item('Obě verze','Nejdřív zazní melodie od [c], po pauze stejná od [d].',compare(alt),both('fis¹',{5:'sharp'}))
+    ],next?'Zahraj [d], [e], [fis] a potom [d], [e], [f]. Která z nich je stejná melodie jako [c], [d], [e]?':'Zahraj na klaviatuře [c], [d], [e] a potom [d], [e], [fis]. Poslouchej, že je to stejná melodie, jen o kousek výš.',true)
     return page(next?'Je podruhé stejná?':'Zapamatuj si tři tóny',next?'Zazní krátká melodie a po pauze zazní znovu. Buď je úplně stejná, nebo má jeden jiný tón, nebo jiný rytmus. Pusť si všechny tři možnosti.':'U zkoušky uslyšíš krátkou melodii a máš ji zopakovat. Musíš si zapamatovat tóny i rytmus. Krátké melodii se říká také motiv.',next?[
       item('Stejná melodie','Stejné tóny ve stejném rytmu.',compare(base)),
       item('Jiný tón','Druhý tón je výš než poprvé. Místo [d] zní [e].',compare(alt)),
       item('Jiný rytmus','Tóny jsou stejné. Druhý ale přijde dřív a na třetí se čeká déle.',compare([beat('[c]',0,.35),beat('[d]',2,1.05),base[2]]))
     ]:[
-      item('Melodie','Tři tóny, které jdou nahoru.',base,original),
-      item('Samotný rytmus','Stejný rytmus jako u melodie, ale jen na jednom tónu.',run([0,0,0])),
+      item('Melodie','Tři tóny, které jdou nahoru. První a třetí jsou dlouhé, prostřední je krátký.',base,original),
+      item('Samotný rytmus','Stejný rytmus jako u melodie, ale jen na jednom tónu. Dlouze, krátce, dlouze.',spans.map((s,j)=>beat(['dlouze','krátce','dlouze'][j],0,s)),Noty.sequence([3,3,3],['c¹','c¹','c¹'],0,{},[2,4,2])),
       item('Dvakrát','Melodie zazní, po pauze zazní znovu.',compare(base))
     ],next?'Pusť si ukázky se zavřenýma očima. Po každé řekni, jestli byla melodie stejná, nebo co se v ní změnilo.':'Pusť si melodii a pak ji zpaměti zahraj na klaviatuře. Začíná na [c].',true)
   }
@@ -357,7 +371,7 @@ const Guide=(()=>{
         btn(k?(round?'Zpět k úloze →':'Chci to zkusit sama →'):'Zkusíme spolu →','Guide.show('+(k+1)+')','go')+'</div>'+extra()
       if(!custom) select(selection[k])
     }
-    if(move) $('#lesson').scrollIntoView({block:'start'})
+    if(move) $('#stages').scrollIntoView({block:'start'})
   }
   let ear=-1
   function earTraining(){
@@ -400,7 +414,7 @@ const Guide=(()=>{
     $('#work [data-slot="'+n+'"]').classList.add('sounding')
     if(model.keys) for(const key of cell.keys) $('#work [data-note="'+key+'"]')?.classList.add('sounding')
   }
-  function events(cell,t){return cell.keys.map(n=>[n,t,cell.hold,cell.level])}
+  function events(cell,t){return (cell.pulse?[[-5,t,.15,.4]]:[]).concat(cell.keys.map(n=>[n,t,cell.hold,cell.level]))}
   function single(n){
     stop()
     light(n)

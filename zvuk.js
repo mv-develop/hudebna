@@ -5,12 +5,21 @@ const tuning = [-0.8, 1.5, -1, 2.8, -1.6, -3.5, -3.3, -4.7, -7.2, -8.8]
 const voices = new Set()
 let bank, ctx, generation = 0, playingKeys = false
 
+// One dropped connection must not leave a lesson silent.
+async function download(request, attempts = 3) {
+  try {
+    const response = await request()
+    if (!response.ok) throw new Error('Zvuk ' + response.status)
+    return await response.arrayBuffer()
+  } catch (error) {
+    if (attempts <= 1) throw error
+    await new Promise(resolve => setTimeout(resolve, 300))
+    return download(request, attempts - 1)
+  }
+}
+
 function loadPiano() {
-  return bank ??= fetch('klavir.mp3')
-    .then(response => {
-      if (!response.ok) throw new Error('Klavír ' + response.status)
-      return response.arrayBuffer()
-    })
+  return bank ??= download(() => fetch('klavir.mp3'))
     .then(bytes => new OfflineAudioContext(2, 1, 44100).decodeAudioData(bytes))
     .catch(error => {
       bank = null // allow another attempt after a network interruption
@@ -23,11 +32,7 @@ loadPiano().catch(() => {})
 // Four trimmed claps, 0.3 s apart. The order is fixed so that equal rhythms sound equal.
 let clapBank, clapTurn = 0
 function loadClaps() {
-  return clapBank ??= fetch('tlesknuti.wav')
-    .then(response => {
-      if (!response.ok) throw new Error('Tlesknutí ' + response.status)
-      return response.arrayBuffer()
-    })
+  return clapBank ??= download(() => fetch('tlesknuti.wav'))
     .then(bytes => new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes))
     .catch(error => {
       clapBank = null

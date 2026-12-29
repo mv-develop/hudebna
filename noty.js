@@ -81,15 +81,17 @@ const Noty = (() => {
   function keyStaff(index) {
     return staff(14.5,signature(index),key(index),11)
   }
-  function sequence(indices,labels,keyIndex=0,alterations={}) {
-    const start=keyIndex?6.6:alterations[0]?6.6:5,step=indices.length>5?2.45:indices.length===2?4.6:3.3
+  function sequence(indices,labels,keyIndex=0,alterations={},values=[],split=0) {
+    const start=keyIndex?6.6:alterations[0]?6.6:5,step=split?3:indices.length>5?2.45:indices.length===2?4.6:3.3,gap=split?1.6:0
     let ink=signature(keyIndex)
     indices.forEach((n,j)=>{
-      const x=start+j*step
-      ink+=tone(x,pitchY(n),4,alterations[j])
+      const x=start+j*step+(split&&j>=split?gap:0)
+      ink+=tone(x,pitchY(n),values[j]??4,alterations[j])
       ink+=`<text x="${x}" y="8.45" font-size="1.37" text-anchor="middle" fill="#534199">${labels[j]}</text>`
     })
-    return staff(start+step*(indices.length-1)+1.55,ink,labels.join(' '),14,-2.85,9.1)
+    // A bar line keeps two compared phrases apart.
+    if(split) ink+=line(start+step*(split-.5)+gap/2,0,start+step*(split-.5)+gap/2,4,.16)
+    return staff(start+step*(indices.length-1)+gap+1.55,ink,labels.join(' '),14,-2.85,9.1)
   }
   // Key signatures occupy additional horizontal space before the first note.
   function scaleStaff(index,first,labels) {
