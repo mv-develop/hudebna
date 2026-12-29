@@ -15,6 +15,7 @@ nav.choices button{flex:1 1 8.5rem}
 <script src="zvuk.js"></script>
 <script src="tleskani.js"></script>
 <script src="rytmus.js"></script>
+<script src="zpev.js"></script>
 <script src="stupnice.js"></script>
 <script src="akordy.js"></script>
 <script src="pruvodce.js"></script>
@@ -35,7 +36,7 @@ const names='c d e f g a h c²'.split(' '),steps=[0,2,4,5,7,9,11,12],note='g a h
 const scales='C G D A E H Fis Cis F B Es As Des Ges Ces'.split(' '),sharp='fis cis gis dis ais eis his'.split(' '),flat='b es as des ges ces fes'.split(' ')
 function key(i){return i===0?'bez předznamenání':(i<8?sharp.slice(0,i):flat.slice(0,i-7)).join(', ')}
 const L=[
-['Opakování tónu',30,'Vyšší tón leží na klaviatuře víc vpravo a v osnově výš. Nižší leží víc vlevo a níž.\nKdyž hledáš zahraný tón, zahraj nejdřív libovolnou klávesu. Řekni si, jestli je hledaný tón výš, nebo níž, a posouvej se tím směrem, dokud nezní stejně.\nKlávesu [c] najdeš vždy hned vlevo od dvojice černých kláves.',null],
+['Opakování tónu',30,'Uslyšíš jeden tón a zazpíváš ho. Nejdřív ho celý poslouchej a představ si ho v hlavě. Potom ho zazpívej, třeba na „ná“, a chvíli ho drž.\nZpívej ve své poloze. Když je zahraný tón moc vysoko nebo nízko, zazpívej stejný tón v jiné oktávě.\nMikrofon ti ukáže, jestli zpíváš správně, výš, nebo níž. Klaviatura je tu jen pro kontrolu. Vyšší tóny na ní leží vpravo, nižší vlevo.',null],
 ['První noty na osnově',35,'Osnova má pět linek a počítají se odspodu. Nota leží buď na lince, nebo v mezeře mezi linkami. Pod osnovou leží ještě [d¹] a na krátké pomocné lince [c¹].\nČíslice u názvu znamená oktávu. [c¹] se čte „c jednočárkované“, [c²] „c dvoučárkované“.\nNauč se zpaměti tyhle dvě řady. Pak nemusíš každou notu odpočítávat.',null],
 ['Od malého [g] po [c³]',45,'Příliš vysoké a příliš nízké tóny se na osnovu nevejdou. Píšou se na krátké pomocné linky nad ní nebo pod ní.\nPod [c¹] leží malé [h], malé [a] a malé [g]. Píšou se bez číslice. Nad horní linkou, kde je [f²], leží [g²], [a²], [h²] a [c³].\nVždy říkej název i oktávu, třeba „malé g“, „g jednočárkované“ nebo „g dvoučárkované“.',null],
 ['Délky not a pomlky',35,'Délka se počítá na doby. Doba je jeden pravidelný úder, jako krok při chůzi. Pomlka je ticho, které trvá stejně dlouho jako nota se stejným názvem.\nCelá a půlová pomlka vypadají podobně. Celá visí pod čtvrtou linkou odspodu, půlová leží na třetí lince. Tečka přidá polovinu původní délky.\nKdyž si notu pustíš, hluboké klepání udává doby.',null,'celá|4 doby;půlová|2 doby;čtvrťová|1 doba;osminová|½ doby;šestnáctinová|¼ doby;půlová s tečkou|3 doby;čtvrťová s tečkou|1½ doby'],
@@ -45,17 +46,17 @@ const L=[
 ['Durové stupnice',55,'',null],
 ['Dur, nebo moll?',40,'Durový a mollový akord od stejného tónu se liší jen prostředním tónem. V moll je o půltón níž. [C dur] má tóny [c], [e] a [g], [c moll] má [c], [es] a [g].\nTakhle oba zní. Nálada je jen pomůcka a každý ji může slyšet trochu jinak.',null],
 ['Kolik tónů slyšíš?',35,'Když zní několik tónů najednou, říká se tomu souzvuk. U zkoušky řekneš, jestli má dva tóny, nebo tři.\nNajdi nejdřív nejnižší a nejvyšší tón. Potom poslouchej, jestli mezi nimi zní ještě jeden. Tři tóny zní plněji, ale ne hlasitěji.'],
-['Jednotlivé tóny souzvuku',60,'Zazní dva nebo tři tóny najednou a ty je najdeš po jednom. Spodní je nejnižší a leží na klaviatuře vlevo. Vrchní je nejvyšší a leží vpravo. Prostřední je mezi nimi.\nNejsnáz se hledají krajní tóny. Začni jimi a prostřední si nech nakonec.'],
-['Dvojhlas',45,'Zazní dvě melodie najednou. Vrchní tvoří vyšší tóny, spodní nižší. Říká se jim také vrchní a spodní hlas.\nZachyť první tón melodie, kterou máš sledovat, a poslouchej, kam jde dál. Druhé si nevšímej.'],
-['Melodická paměť',45,'Krátké melodii se říká také motiv. Zapamatuj si z něj dvě věci. Tóny, tedy jestli melodie stoupá, nebo klesá, a rytmus, tedy které tóny jsou dlouhé a které krátké.\nKdyž si nejsi jistá, vytleskej si nejdřív jen rytmus. Potom teprve porovnávej tóny.',null],
-['Stejná melodie od jiného tónu',30,'Stejná melodie může začít od jiného tónu. Celá pak zní výš nebo níž, ale vzdálenosti mezi tóny i rytmus zůstávají. Odborně se tomu říká transpozice.\nV první osnově začíná melodie na [c¹]. Ve druhé je celá posunutá o celý tón výš a začíná na [d¹]. Kroky jsou v obou stejně velké, proto končí na [fis], ne na [f].'],
+['Jednotlivé tóny souzvuku',60,'Zazní dva nebo tři tóny najednou a ty je zazpíváš po jednom. Spodní je nejnižší, vrchní nejvyšší a prostřední je mezi nimi.\nNejsnáz uslyšíš krajní tóny. Začni jimi a prostřední si nech nakonec. Tón si nejdřív představ, teprve potom ho zazpívej.'],
+['Dvojhlas',45,'Zazní dvě melodie najednou a ty zazpíváš jen jednu z nich. Vrchní tvoří vyšší tóny, spodní nižší. Říká se jim také vrchní a spodní hlas.\nZachyť první tón melodie, kterou máš zpívat, a poslouchej, kam jde dál. Druhé si nevšímej.'],
+['Melodická paměť',45,'Uslyšíš krátkou melodii a zpaměti ji zazpíváš. Krátké melodii se říká také motiv.\nZapamatuj si dvě věci. Kudy melodie jde, tedy jestli stoupá, nebo klesá, a které tóny jsou dlouhé a které krátké.',null],
+['Stejná melodie od jiného tónu',30,'Stejná melodie může začít od jiného tónu. Celá pak zní výš nebo níž, ale vzdálenosti mezi tóny i rytmus zůstávají. Odborně se tomu říká transpozice.\nV první osnově začíná melodie na [c¹]. Ve druhé je celá posunutá o celý tón výš a začíná na [d¹]. Kroky jsou v obou stejně velké, proto končí na [fis], ne na [f].\nTy uslyšíš melodii a potom nový tón. Od něj zazpíváš stejnou melodii.'],
 ['Dynamika a způsob hry',30,'Dynamické značky říkají, jak hlasitě se hraje. Vycházejí ze dvou italských slov. Piano znamená slabě, forte silně. Mezzo znamená středně a dvě stejná písmena „velmi“.\nZpůsob hry říká, jestli jsou tóny spojené, krátké, nebo držené. U zkoušky řekni italský název a co znamená česky.',null,'pp|velmi slabě;p|slabě;mp|středně slabě;mf|středně silně;f|silně;ff|velmi silně;crescendo|postupně zesilovat;decrescendo|postupně zeslabovat;legato|vázaně;staccato|krátce, odděleně;portamento|plynule sklouznout z tónu na tón;tenuto|držet tón po celou jeho délku'],
 ['Italská tempa',25,'Tempo říká, jak rychle se hraje. Slova jsou tu seřazená od nejpomalejšího po nejrychlejší. První čtyři jsou pomalá, andante a allegretto střední a poslední tři rychlá.\nRychlosti v ukázkách jsou jen přibližné. Důležité je znát slovo a jeho význam.',null,'grave|vážně a velmi pomalu;largo|široce a pomalu;lento|pomalu;adagio|zvolna a klidně;andante|krokem;allegretto|mírně rychle;allegro|rychle a živě;vivace|velmi živě;presto|velmi rychle'],
 ['Hlasy a seskupení',20,'Ženské hlasy jsou od nejvyššího soprán, mezzosoprán a alt. Mužské jsou od nejvyššího tenor, baryton a bas.\nInterpret je člověk, který hraje nebo zpívá. Název seskupení říká, kolik jich vystupuje společně.',null,'soprán|vysoký ženský hlas;mezzosoprán|střední ženský hlas;alt|hluboký ženský hlas;tenor|vysoký mužský hlas;baryton|střední mužský hlas;bas|hluboký mužský hlas;sólista|1 interpret;duo|2 interpreti;trio|3 interpreti;kvarteto|4 interpreti;kvinteto|5 interpretů;sexteto|6 interpretů;noneto|9 interpretů'],
 ['Zkouška nanečisto',30,'Deset otázek ze všech pěti okruhů bez nápovědy. Zvuk si můžeš pustit víckrát. Na konci uvidíš výsledek a u každé chyby vysvětlení.']]
 // One video per lesson: id, title, language, length, what to watch for.
 const films=[
-['ZFyppAmXmYI','Higher, Lower, or Same?','anglicky','10 min','Zazní dva tóny. Řekni, jestli je druhý výš (higher), níž (lower), nebo stejný (same). Pak uvidíš odpověď na klaviatuře.'],
+['ZFyppAmXmYI','Higher, Lower, or Same?','anglicky','10 min','Nejdřív se nauč slyšet rozdíl. Zazní dva tóny, řekni, jestli je druhý výš (higher), níž (lower), nebo stejný (same). Pak uvidíš odpověď na klaviatuře.'],
 ['jwuC9XtD5mY','Jak číst noty? Základy čtení not','česky','14 min','Vysvětluje osnovu, houslový klíč a názvy not. V druhé půlce jsou i délky not, ty přijdou v lekci 4.'],
 ['uOR7xLQa0Hg','Pomocné linky','česky','9 min','Pomocné linky a potom postupně jednočárkovaná, dvoučárkovaná a malá oktáva.'],
 ['mfTlQRSu4_Q','Délky not a pomlk','česky','7 min','Krátké vysvětlení, jak se která nota a pomlka píše a jak je dlouhá.'],
@@ -65,9 +66,9 @@ const films=[
 ['MZ7-TaU0Plo','Durová stupnice','česky','5 min','Stejný postup jako v lekci: kroky 2 2 1 2 2 2 1 od C, od D a od Es.'],
 ['TmJ696fMiJo','Major or Minor Chords?','anglicky','4 min','Deset akordů pro začátečníky. Major je dur, minor je moll.'],
 ['63D_WY6F4VM','How Many Notes Can You Hear?','anglicky','2 min','Řekni, kolik tónů zní. Video jde od jednoho do čtyř, u zkoušky budou dva, nebo tři.'],
-['ME6VmIXzrio','Sing the Lower Note','anglicky','1 min','Tři vzorové úlohy k australské hudební zkoušce. Hledáš spodní ze dvou tónů. Místo zpívání ho můžeš najít na klaviatuře.'],
+['ME6VmIXzrio','Sing the Lower Note','anglicky','1 min','Tři vzorové úlohy k australské hudební zkoušce. Hledáš spodní ze dvou tónů. Zazpívej ho.'],
 ['_WU5fBlg9ZE','Upper and Lower Parts','anglicky','12 min','Učitelka hraje dva hlasy najednou. Sleduj vrchní (upper), nebo spodní (lower). Je to těžší než v lekci, stačí začátek.'],
-['byDgwcedq4I','Repeat the Melody','anglicky','5 min','Dvacet krátkých melodií. Při „Listen carefully“ poslouchej, při „Repeat the melody“ ji zopakuj, třeba na klaviatuře.'],
+['byDgwcedq4I','Repeat the Melody','anglicky','5 min','Dvacet krátkých melodií. Při „Listen carefully“ poslouchej, při „Repeat the melody“ ji zazpívej.'],
 ['Cwailb5VsUU','Transposing a Melody into Another Key','anglicky','5 min','Učitel přepisuje melodii tak, aby začínala jiným tónem. Sleduj, že vzdálenosti mezi tóny zůstávají stejné.'],
 ['-6vcp8EkO7w','Dynamická znaménka','česky','3 min','Každou značku uslyšíš zahranou na trubku. Způsob hry ve videu není, ten si projdi tady v lekci.'],
 ['Po4gzmsyELc','Tempo 101','anglicky','6 min','Šest hlavních temp od largo po presto. Grave, lento, allegretto a vivace si doplň tady v lekci.'],
@@ -86,7 +87,7 @@ $('#alert').innerHTML=!left?'':d<=0?'Termín přípravy uplynul. Lekce zůstáva
 }
 function save(){S.start??=day();S.log[day()]??=remain();persist();pace()}
 function btn(t,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+t+'</button>'}
-function home(){Chords.stop();Major.stop();Rhythm.stop();silence();clearTimeout(timer);let n=L.filter((_,i)=>done(i)).length,next=S.last!=null&&!done(S.last)?S.last:L.findIndex((_,i)=>!done(i));if(next<0)next=17
+function home(){Chords.stop();Major.stop();Rhythm.stop();Sing.stop();silence();clearTimeout(timer);let n=L.filter((_,i)=>done(i)).length,next=S.last!=null&&!done(S.last)?S.last:L.findIndex((_,i)=>!done(i));if(next<0)next=17
 main.innerHTML='<section class=hero><svg viewBox="0 0 300 210">'+[0,1,2,3,4].map(i=>'<path d="M0 '+(80+i*15)+'h310" stroke="#8475be"/>').join('')+'<path d="M86 145V50L208 32V127" stroke="#ccbbff" stroke-width="8" fill="none"/><path d="M86 56L208 38" stroke="#ccbbff" stroke-width="18"/><ellipse cx="70" cy="145" rx="21" ry="15" fill="#cdf394"/><ellipse cx="192" cy="127" rx="21" ry="15" fill="#cdf394"/></svg><div class=tag>Pražská konzervatoř · HDU · 2. etapa</div><h1>Hudební nauka<br>a sluch</h1>'+btn(n===18?'Zopakovat zkoušku':S.last==null?'Začít první lekci →':'Pokračovat →','openL('+next+')')+'<progress max=18 value="'+L.reduce((a,_,i)=>a+ratio(i),0)+'"></progress><div class=row><span>Splněno '+n+' z 18</span><span>Odhad zbývající práce · '+remain()+' min</span></div></section>'+HDU.map()+'<details><summary>Hlídání tempa · '+S.budget+' min denně</summary><p>Kolik minut denně máš na přípravu? <input type=number min=1 max=1440 value="'+S.budget+'" onchange="S.budget=Math.max(1,Math.min(1440,Math.round(+this.value)));save();home()"></p>Aplikace počítá, jestli do 10. ledna stihneš zbývající lekce. Pokud ti to nevychází, nahoře se objeví upozornění. Sleduje splněné úlohy, ne čas strávený u obrazovky.</details><h2>Všechny lekce</h2><p>Každá lekce začíná krátkým výkladem. Potom následuje procvičování s otázkami. V části „U zkoušky“ najdeš zadání podobná těm, která můžeš dostat od komise. Lekce můžeš procházet v libovolném pořadí.</p><div class=grid>'+L.map((l,i)=>btn('<span class="badge '+(done(i)?'ok':'')+'">'+(done(i)?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+l[0]+'<small class=subject>'+HDU.area(i)+'</small><small>'+l[1]+' min · '+(done(i)?'Zvládnuto':S.marks[i]?.ok?'Správně '+S.marks[i].ok+'/5':Guide.goals[i])+'</small></span>','openL('+i+')','card')).join('')+'</div>';scrollTo(0,0);pace()}
 const keyName=(n,flats=false)=>steps.includes(n)?n===12?'c²':names[steps.indexOf(n)]+'¹':(flats?{1:'des',3:'es',6:'ges',8:'as',10:'b'}:{1:'cis',3:'dis',6:'fis',8:'gis',10:'ais'})[n]
 // Mark two compared keys and the single key skipped between them.
@@ -103,7 +104,7 @@ function distance([from,to]){
     'Mezi ['+keyName(from)+'] a ['+keyName(to)+'] už žádná klávesa neleží. Je to půltón.'
 }
 function pairs(i){return i===7?scales.map((x,j)=>[x+' dur',key(j)]):L[i][4]?.split(';').map(x=>x.split('|'))||[]}
-function openL(i){Chords.stop();Major.stop();silence();clearTimeout(timer);Study.begin();HDU.reset();locked=false;idx=S.last=i;Rhythm.stop();S.marks[i]??={ok:0};save();let [name,m]=L[i];exam=i===17?[pick([1,2]),pick([3,4]),5,7,8,pick([11,13]),12,10,pick([14,15]),16]:[];score=0;miss=[]
+function openL(i){Sing.stop();Chords.stop();Major.stop();silence();clearTimeout(timer);Study.begin();HDU.reset();locked=false;idx=S.last=i;Rhythm.stop();S.marks[i]??={ok:0};save();let [name,m]=L[i];exam=i===17?[pick([1,2]),pick([3,4]),5,7,8,pick([11,13]),12,10,pick([14,15]),16]:[];score=0;miss=[]
 main.innerHTML=btn('← Všechny lekce','home()')+'<article id="lesson"><div class=tag>Lekce '+(i+1)+' · asi '+m+' min</div><h1>'+name+'</h1>'+
   '<div id="stages"></div><section id="guide"></section><section id="test" hidden></section><section id="oral" hidden></section></article>'+lessonLinks(i)
 Guide.start()

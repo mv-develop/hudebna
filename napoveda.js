@@ -1,7 +1,7 @@
 // Hints cue a strategy. Worked examples and exam review use the actual question.
 const Help=(()=>{
   const hints=[
-    'Pusť si dvojici znovu a soustřeď se jen na druhý tón. Zní výš než první, níž, nebo úplně stejně?',
+    'Poslechni si tón, chvíli počkej a představ si ho v hlavě. Teprve potom ho zazpívej na „ná“. Když ukazatel hlásí níž, jdi hlasem kousek výš, a naopak.',
     'Spodní linka je [e¹], mezera nad ní [f¹], druhá linka [g¹]. Takhle počítej po jedné až k hledané notě.',
     'Pod osnovou počítej od [c¹] dolů. Jsou tam malé [h], [a] a [g]. Nad osnovou počítej od horní linky [f²] nahoru. Jsou tam [g²], [a²], [h²] a [c³].',
     'Prázdná nota bez nožky je celá, prázdná s nožkou půlová a plná s nožkou čtvrťová. Jeden praporek znamená osminovou, dva šestnáctinovou. Celá pomlka visí pod linkou, půlová na lince leží. Tečka přidá polovinu délky.',
@@ -11,28 +11,41 @@ const Help=(()=>{
     '[C dur] nemá nic, [G dur] má jeden křížek [fis] a [F dur] jedno béčko [b]. Křížky přibývají v pořadí stupnic [G], [D], [A], [E], [H], [Fis], [Cis]. Béčka v pořadí [F], [B], [Es], [As], [Des], [Ges], [Ces].',
     'Pusť si neznámý akord se vzorem dur a potom se vzorem moll. Jednou uslyšíš dvakrát totéž a to je odpověď.',
     'Najdi v souzvuku nejnižší a nejvyšší tón. Pokud mezi nimi slyšíš ještě jeden, jsou tři.',
-    'Porovnej tón po pauze s nejnižším tónem souzvuku. Není to on? Zkus nejvyšší. Když nesedí ani ten, je to prostřední.',
-    'Poslouchej hlavně první tón po pauze. Je to ten nižší, nebo ten vyšší z první dvojice?',
-    'Nejdřív si obě melodie vytleskej. Když mají stejný rytmus, porovnej prostřední tón. Právě ten se může změnit.',
-    'První tón je jiný vždycky, to nevadí. Porovnej, jak velký je krok z prvního tónu na druhý. Když je v obou melodiích stejný, odpověz ano.',
+    'Pusť si souzvuk několikrát. Nejsnáz uslyšíš vrchní tón, potom spodní. Prostřední hledej nakonec. Tón si nejdřív představ, pak ho zazpívej.',
+    'Zachyť první tón melodie, kterou máš zpívat, a jdi jen za ní. Když tě druhá melodie ruší, pusť si zadání ještě jednou a sleduj zase jen tu svou.',
+    'Nejdřív si řekni, kudy melodie jde, jestli nahoru, nebo dolů. Zazpívej první dva tóny, potom přidávej další.',
+    'Zazpívej si nejdřív původní melodii. Pak zazpívej nový tón a pokračuj stejnými kroky. Kde šla melodie nahoru, jdi nahoru o stejný kus.',
     'Piano znamená slabě, forte silně a mezzo středně. Dvě stejná písmena znamenají „velmi“. Rozevírající se značka zesiluje, zavírající se zeslabuje.',
     'Od nejpomalejšího po nejrychlejší jdou takhle: grave, largo, lento, adagio, andante, allegretto, allegro, vivace, presto.',
     'Ženské hlasy jsou od nejvyššího soprán, mezzosoprán a alt. Mužské tenor, baryton a bas. U ostatních slov jde o počet lidí.'
   ]
   const shortName=p=>['c','cis','d','es','e','f','fis','g','as','a','b','h'][(p+12)%12]+(p<0?'':p<12?'¹':p<24?'²':'³')
-  const label=p=>'['+shortName(p)+']'
-  const display=ns=>ns.map(label).join(' ')
+  // With a known tonic, black keys get the name used in that key.
+  function label(p,tonic){
+    const mark=p<0?'':p<12?'¹':p<24?'²':'³',k=(p+12)%12
+    const raised={1:'cis',3:'dis',6:'fis',8:'gis',10:'ais'}[k],lowered={1:'des',3:'es',6:'ges',8:'as',10:'b'}[k]
+    if(tonic==null||!raised) return '['+shortName(p)+']'
+    return '['+(!{1:1,3:1,6:1,8:1,10:1}[tonic]&&[2,4,7,9,11].includes((k-tonic+12)%12)?raised:lowered)+mark+']'
+  }
+  const display=ns=>ns.map(n=>label(n)).join(' ')
   const line=notes=>notes.map((n,j)=>[n,j*.72])
   const hear=(name,audio)=>btn('▶ '+name,'sound('+JSON.stringify(audio)+')')
   function reason(x){
     const {i,c,term,ans,audio}=x
     const j=pairs(i).findIndex(row=>row[0]===term)
     if(x.span) return distance(x.span)
+    if(x.sing){
+      const show=ns=>ns.map(n=>label(n,x.tonic)).join(' ')
+      const answer=(x.sing.length>1?'Správné tóny jsou ':'Správný tón je ')+show(x.sing)+'.'
+      const low=audio.slice(0,3).map(e=>e[0]),high=audio.slice(3).map(e=>e[0])
+      const size=Math.abs(x.shift),steps=size===1?'půltón':size+(size<5?' půltóny':' půltónů')
+      return (i===10?'Souzvuk má zdola tóny '+show(c)+'. ':i===11?'Spodní melodie je '+show(low)+', vrchní '+show(high)+'. ':
+        i===13?'Původní melodie je '+display(audio.slice(0,-1).map(e=>e[0]))+'. Nová začíná o '+steps+(x.shift>0?' výš':' níž')+', takže se o stejný kus posunou všechny tóny. ':'')+answer
+    }
     const a=audio.map(e=>e[0])
     // E major is the only generated chord whose black key is a sharp named gis.
     const spell=s=>c?.[0]===4&&c[1]===8?s.replaceAll('[as¹]','[gis¹]'):s
     switch(i){
-      case 0:return 'První tón je '+label(a[0])+', druhý '+label(a[1])+'. '+(a[0]===a[1]?'Je to dvakrát stejný tón.':'Druhý je '+(a[1]>a[0]?'vyšší, na klaviatuře leží víc vpravo.':'nižší, na klaviatuře leží víc vlevo.'))
       case 1:case 2:{
         const n=note.indexOf(ans)
         const anchor=n<10?5:13
@@ -76,14 +89,14 @@ const Help=(()=>{
     }
     if(!a.length) return ''
     let buttons=hear('Zadání',audio)
-    if(i===0) buttons+=hear('Pomaleji',[[a[0],0],[a[1],1.2]])
+    if(x.sing) return '<div class="replay">'+buttons+hear('Řešení',line(x.sing))+'</div><p>Na klaviatuře si můžeš tóny zkontrolovat.</p>'+piano()
     if(i>=8&&i<=10) buttons+=hear('Zdola',line(c))+hear('Shora',line(c.slice().reverse()))
     if(i===11) buttons+=hear('Spodní hlas',line(a.slice(0,3)))+hear('Vrchní hlas',line(a.slice(3,6)))+hear('Po pauze',line(a.slice(6)))
     if(i===12||i===13) buttons+=hear('První melodie',audio.slice(0,3))+hear('Druhá melodie',audio.slice(3).map(([v,t])=>[v,+(t-audio[3][1]).toFixed(2)]))
     return '<div class="replay">'+buttons+'</div>'
   }
   function solution(x){
-    return '<p>'+Noty.text(reason(x))+'</p>'+listen(x)+(x.i===5?'':'<div class="worked">Řešení · '+Noty.option(x.i,x.ans)+'</div>')
+    return '<p>'+Noty.text(reason(x))+'</p>'+listen(x)+(x.i===5||x.sing?'':'<div class="worked">Řešení · '+Noty.option(x.i,x.ans)+'</div>')
   }
   function coach(x,opened=false){
     return '<details class="tip" '+(opened?'open':'')+'><summary>Jak na to?</summary><p>'+Noty.text(x.span?'Leží mezi vyznačenými klávesami ještě nějaká další, bílá nebo černá? Když ne, je to půltón. Když jednu přeskočíš, je to celý tón.':hints[x.i])+'</p>'+
@@ -94,5 +107,5 @@ const Help=(()=>{
       (!x.solved?'':x.i===5?'<p>'+x.rhythmError+'</p>':'<div>Tvá volba · '+Noty.option(x.i,x.chosen)+'</div>')+solution(x)+
       btn('Vrátit se k výkladu','openL('+x.i+')')+'</details>'
   }
-  return {coach,review}
+  return {coach,review,label}
 })()

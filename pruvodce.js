@@ -1,7 +1,7 @@
 // A lesson has three steps: a page to read, scored practice and oral tasks.
 const Guide=(()=>{
   const goals=[
-    'Najdi tón, který slyšíš',
+    'Zazpívej tón, který slyšíš',
     'Pojmenuj noty na osnově',
     'Pojmenuj noty pod osnovou a nad ní',
     'Řekni, kolik dob trvá nota a pomlka',
@@ -11,17 +11,17 @@ const Guide=(()=>{
     'Vyjmenuj tóny a předznamenání',
     'Poznej durový a mollový akord',
     'Poznej, jestli zní dva tóny, nebo tři',
-    'Najdi jednotlivé tóny souzvuku',
-    'Sleduj vrchní, nebo spodní melodii',
-    'Zapamatuj si krátkou melodii',
-    'Poznej melodii, která začíná jinde',
+    'Zazpívej jednotlivé tóny souzvuku',
+    'Zazpívej vrchní, nebo spodní melodii',
+    'Zazpívej zpaměti krátkou melodii',
+    'Zazpívej melodii od jiného tónu',
     'Nauč se značky a italské názvy',
     'Nauč se devět italských temp',
     'Nauč se hlasy a názvy seskupení',
     '10 otázek a rozbor chyb'
   ]
   const reflect=[
-    'Zahraj na klaviatuře libovolný tón. Pak najdi jeden vyšší a jeden nižší.',
+    'Zahraj na klaviatuře libovolný tón a zazpívej ho.',
     'Vyjmenuj zpaměti noty na pěti linkách odspodu. Pak noty ve čtyřech mezerách.',
     'Vyjmenuj zpaměti noty od malého [g] nahoru po [c³] a potom zpátky dolů.',
     'Řekni zpaměti, kolik dob trvá celá, půlová, čtvrťová, osminová a šestnáctinová nota.',
@@ -31,10 +31,10 @@ const Guide=(()=>{
     'Vyjmenuj zpaměti tóny stupnice [G dur] a řekni, jaké má předznamenání.',
     'Vysvětli vlastními slovy, podle čeho poznáš dur a moll.',
     'V části „U zkoušky“ si pusť ještě jeden souzvuk a řekni, kolik má tónů.',
-    'Najdi na klaviatuře tóny [c¹], [e¹] a [g¹]. Zahraj je zdola nahoru a potom shora dolů.',
-    'V části „U zkoušky“ si pusť dvojhlas a sleduj v něm jen spodní melodii.',
-    'Zahraj na klaviatuře vlastní melodii ze tří tónů. Pak ji zpaměti zopakuj.',
-    'Zahraj tři tóny od [c¹] a potom stejnou melodii od [d¹].',
+    'Zahraj najednou [c¹], [e¹] a [g¹]. Pak zazpívej všechny tři zdola nahoru.',
+    'V části „U zkoušky“ si pusť dvojhlas a zazpívej jen spodní melodii.',
+    'Vymysli si melodii ze tří tónů a zazpívej ji dvakrát úplně stejně.',
+    'Zazpívej začátek písničky, kterou znáš. Potom ho zazpívej znovu od jiného tónu.',
     'Řekni zpaměti dynamické značky od nejslabší po nejsilnější.',
     'Řekni zpaměti všech devět temp od nejpomalejšího po nejrychlejší.',
     'Vyjmenuj zpaměti ženské a potom mužské hlasy, vždy od nejvyššího.'
@@ -93,7 +93,7 @@ const Guide=(()=>{
     return '<p class="film"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+video[0]+'">▷ Video: '+video[1]+' ↗</a><small>'+video[2]+' · '+video[3]+'</small>'+video[4]+'</p>'
   }
   function explanation(){
-    if(idx===17) return '<h2>Ústní nácvik</h2><p>Projdeš si zadání ze všech pěti okruhů. Na teorii odpovídej nahlas, rytmus vytleskej a tóny najdi na klaviatuře. Pak si otevři řešení a porovnej ho se svou odpovědí. Nic se tu neznámkuje.</p>'+
+    if(idx===17) return '<h2>Ústní nácvik</h2><p>Projdeš si zadání ze všech pěti okruhů. Na teorii odpovídej nahlas, rytmus vytleskej a tóny zazpívej. Pak si otevři řešení a porovnej ho se svou odpovědí. Nic se tu neznámkuje.</p>'+
       btn('Začít ústní nácvik','Guide.show(2)','go')+
       '<h2>Kvíz</h2><p>'+L[17][2]+' Otázku můžeš přeskočit a vrátit se k ní před koncem. Hotovou odpověď už změnit nejde.</p>'+
       btn('Začít kvíz','Guide.practice()')+film()
@@ -104,7 +104,7 @@ const Guide=(()=>{
   }
   function show(k,move=true){
     if(waiting||stage===k) return
-    Chords.stop();Major.stop();Rhythm.stop();silence()
+    Chords.stop();Major.stop();Rhythm.stop();Sing.stop();silence()
     stage=k
     const box=$('#guide')
     box.hidden=k!==0

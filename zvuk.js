@@ -93,6 +93,7 @@ function playNote(buffer, note, start, hold, release, level) {
 }
 
 async function sound(events, {manual = false, rhythm = false, follow = false, chords = false} = {}) {
+  Sing.stop('Mikrofon je při přehrávání vypnutý.')
   if (!manual || !playingKeys) silence()
   playingKeys = manual
   const request = generation
