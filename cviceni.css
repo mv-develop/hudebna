@@ -17,7 +17,7 @@
 .examLink[open] summary{margin-bottom:10px}
 .examLink button{margin-top:5px}
 #oral{scroll-margin:20px}
-.oralTop,.levelRow,.levelWhy,.stepNav,.ways,.earChoices,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oralTop,.levelRow,.levelWhy,.stepNav,.ways,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .oralTop,.levelRow,.levelWhy,.stepNav{justify-content:space-between}
 .oralTop{margin-top:20px}
 #oral>svg{margin:10px auto 16px}
@@ -43,10 +43,7 @@
 #earResult:not(:empty){margin-top:14px}
 .ways{margin-bottom:12px}
 .ways button{flex:auto}
-.earChoices{align-items:stretch}
-.earChoices>div{flex:1}
-.earChoices button{width:100%;margin-bottom:5px}
-.earChoices button[disabled],#clapButton[disabled]{opacity:.54;cursor:default}
+#clapButton[disabled]{opacity:.54;cursor:default}
 #clapButton{width:100%;margin:0 0 9px}
 #clapButton+small{display:block}
 #actionHint{font-weight:550}
@@ -71,7 +68,6 @@
  .levelWhy small{font-size:.86rem}
  .stepNav button{min-width:0;flex:auto;padding-inline:9px;font-size:.94rem}
  #levels{padding:10px;margin-inline:-5px}
- .earChoices button{padding-inline:3px}
 }
 @media(max-width:380px){
  .stepTabs button{font-size:.8rem}
