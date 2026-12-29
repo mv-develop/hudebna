@@ -26,11 +26,12 @@ function detectPitch(samples,rate){
 // Follow the wanted tones one by one. Only a held tone counts, slides do not.
 // `quick` follows a song at a natural pace: shorter tones count, a few may be
 // swallowed, and a longer pause means starting over.
+// An unschooled voice wavers, so anything closer than a semitone is taken as right.
 class SungTones {
   constructor(targets,quick=false){
     this.quick=quick
     this.hold=quick?170:300
-    this.near=quick?.6:.5
+    this.near=.8
     this.skipped=0
     this.targets=targets
     this.at=0
@@ -55,27 +56,32 @@ class SungTones {
     }
     this.last=time
     this.frames.push([time,pitch])
-    this.frames=this.frames.filter(f=>time-f[0]<=460)
+    this.frames=this.frames.filter(f=>time-f[0]<=870)
     const target=this.targets[this.at],previous=this.targets[this.at-1]
     const middle=span=>{
       const part=this.frames.filter(f=>time-f[0]<=span).map(f=>SungTones.offset(f[1],pitch)).sort((a,b)=>a-b)
-      return {value:pitch+part[part.length>>1],spread:part.at(-1)-part[0],full:time-this.frames[0][0]>=span*.85}
+      // One stray reading at either end does not spoil a held tone.
+      const cut=part.length>5?1:0
+      return {value:pitch+part[part.length>>1],spread:part.at(-1-cut)-part[cut],full:time-this.frames[0][0]>=span*.85}
     }
-    const short=middle(this.hold),long=middle(450)
+    const short=middle(this.hold),long=middle(850)
     const offset=SungTones.offset(middle(130).value,target)
-    // The finished tone may still sound before the voice moves on.
-    if(previous!=null&&!this.fresh&&Math.abs(SungTones.offset(short.value,previous))<=.6) return {state:'next'}
+    // The finished tone may still sound before the voice moves on. A held tone is compared
+    // with what was really sung, which may lie between two neighbouring tones.
+    const neighbours=previous!=null&&Math.abs(SungTones.offset(previous,target))<=1
+    if(previous!=null&&!this.fresh&&Math.abs(SungTones.offset(short.value,this.quick?previous:this.sung))<=(neighbours?.5:.6)) return {state:'next'}
     const steady=short.full&&short.spread<=1.5,close=to=>Math.abs(SungTones.offset(short.value,to))<=this.near
     const later=this.quick&&this.at&&this.skipped<Math.floor(this.targets.length/4)&&this.at+1<this.targets.length
     const skip=steady&&!close(target)&&later&&close(this.targets[this.at+1])
     if(steady&&(close(target)||skip)){
       if(skip){this.skipped++;this.missed.add(this.at++)}
       this.at++
+      this.sung=short.value
       this.frames=[]
       this.fresh=false
       return {state:this.at===this.targets.length?'done':'hit',offset}
     }
-    if(long.full&&long.spread<=1.5&&Math.abs(SungTones.offset(long.value,target))>.5){
+    if(long.full&&long.spread<=1.5&&Math.abs(SungTones.offset(long.value,target))>this.near){
       this.missed.add(this.at)
       return {state:'miss',offset:SungTones.offset(long.value,target)}
     }
