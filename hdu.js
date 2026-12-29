@@ -123,6 +123,12 @@ const HDU=(()=>{
   function counts(grid){
     return '<div class="count">'+['raz','a','dva','a','tři','a','čtyři'].map((s,k)=>grid.includes(k)?'<b>'+s+'</b>':s).join(' ')+'</div>'
   }
+  // A band above each task. Segments show what is finished, `now` marks the current one.
+  function taskHead(word,n,total,note,filled,segments,now=-1){
+    return '<div class="taskHead"><div class="taskName">'+word+' <b>'+n+'</b>'+(total?' <span>z '+total+'</span>':'')+'</div>'+
+      '<div class="taskNote">'+note+'</div><div class="taskBar" aria-hidden="true">'+
+      Array.from({length:segments},(_,j)=>'<i class="'+(j===now?'now':filled(j)?'full':'')+'"></i>').join('')+'</div></div>'
+  }
   let tasks=[],at=0
   function reset(){tasks=[];at=0}
   function show(){
@@ -141,7 +147,7 @@ const HDU=(()=>{
     at=n
     const t=tasks[at]
     const end=at===tasks.length-1
-    $('#oral').innerHTML='<div class="oralTop"><small>'+area(t.i)+' · '+(n+1)+' z '+tasks.length+'</small><small>Bez známkování</small></div>'+
+    $('#oral').innerHTML=taskHead('Zadání',n+1,tasks.length,area(t.i)+' · bez známkování',j=>j<n,tasks.length,n)+
       '<h2>'+Noty.text(t.prompt)+'</h2>'+t.image+
       (t.play?btn('▶ Poslechnout zadání','HDU.play(false)','go'):'')+
       (t.sing?'<div id="singOral"></div>':'')+
@@ -155,5 +161,5 @@ const HDU=(()=>{
     if(move) $('#oral').scrollIntoView({block:'nearest'})
   }
   function play(check){const x=tasks[at];sound(check?x.solution:x.play,{rhythm:x.i===5})}
-  return {context,map,area,title,overview,show,reset,focusTask,play,counts}
+  return {taskHead,context,map,area,title,overview,show,reset,focusTask,play,counts}
 })()

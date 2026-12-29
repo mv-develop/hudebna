@@ -238,7 +238,8 @@ const Study=(()=>{
     const {i,t,visual,audio,opts,extra}=q, examMode=idx===17
     locked=!!q.solved
     const m=S.marks[idx]
-    const progress=examMode?'Otázka '+round+' z 10 · '+HDU.area(i):'Úloha '+round+' · '+(done(idx)?'Lekce splněna':'Správně '+m.ok+' z 5')
+    const head=examMode?HDU.taskHead('Otázka',round,10,HDU.area(i),j=>items[j].solved,10,cursor):
+      HDU.taskHead('Úloha',round,0,done(idx)?'✓ Lekce splněna':'Správně '+m.ok+' z 5',j=>done(idx)||j<m.ok,5)
     const listen=audio.length&&i!==5&&(idx!==8||locked)?'<div class="replay">'+btn('▶ Přehrát','sound(q.audio)','go')+extra+'</div>':''
     let work=''
     if(locked){
@@ -250,7 +251,7 @@ const Study=(()=>{
         '<div class=choices id=answers>'+choices+'</div><div id=feedback role=status></div>'
     }
     $('#test').innerHTML=(examMode?'':'<div id="levels">'+levels()+'</div>')+
-      '<small>'+progress+'</small><h2>'+t+'</h2>'+
+      head+'<h2>'+t+'</h2>'+
       (examMode||locked||!instructions[i]?'':'<p class="doThis">'+Noty.text(q.span?'Na klaviatuře jsou vyznačené dvě klávesy. Vyber, jestli je mezi nimi půltón, nebo celý tón.':instructions[i])+'</p>')+
       (locked&&(i===5||idx===8)?'':visual)+listen+work+nav()
     if(i===5&&!locked) Rhythm.draw()

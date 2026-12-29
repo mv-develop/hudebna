@@ -20,9 +20,8 @@
 .why summary{font-size:.95rem;color:#46543b}
 .why button{margin-top:5px}
 #oral{scroll-margin:20px}
-.oralTop,.levelRow,.levelWhy,.stepNav,.ways,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.oralTop,.levelRow,.levelWhy,.stepNav{justify-content:space-between}
-.oralTop{margin-top:20px}
+.levelRow,.levelWhy,.stepNav,.ways,#earOptions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.levelRow,.levelWhy,.stepNav{justify-content:space-between}
 #oral>svg{margin:10px auto 16px}
 #oral .tip p{line-height:1.9}
 .stepNav{border-top:1px solid #e7e2ee;margin:22px 0 10px;padding-top:14px}
@@ -94,3 +93,13 @@
 .gauge i{position:absolute;left:44.5%;width:11%;top:10px;height:12px;background:#9acc63}
 .gauge b{position:absolute;top:4px;width:8px;height:24px;margin-left:-4px;border-radius:4px;background:#42238a;transition:left .08s linear}
 .gauge b[hidden]{display:none}
+.taskHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;margin:20px 0 0;padding:12px 20px 16px;border-radius:16px;background:#312958;color:#fff}
+.taskName{font:normal 1.5rem/1.2 Georgia}
+.taskName b{font-size:2.5rem;line-height:1;color:#cdf394;font-variant-numeric:lining-nums}
+.taskName span{font-size:1.1rem;color:#d6cef9}
+.taskNote{font-size:.98rem;font-weight:600;color:#e6e0fb}
+.taskBar{display:flex;gap:4px;width:100%;margin-top:8px}
+.taskBar i{flex:1;height:7px;border-radius:4px;background:#5d5288}
+.taskBar .full{background:#cdf394}
+.taskBar .now{background:#fff}
+#lesson .taskHead+h2{margin-top:18px}
